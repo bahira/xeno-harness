@@ -15,6 +15,8 @@ All notable changes to `xeno-harness` are documented here.
   gates, POSIX bench harness, SpearVM suite, penspear gauntlet, pomerado,
   superspear, omarchy-xeno, xeno-gpu, editable install, Python 3.13, online
   registry/drift, XENOV1 integrity).
+- Archived the v0.2.0 CI quick receipt (`receipts/ci-quick-v0.2-2026-12-24.json`,
+  Ubuntu run 51605642918: 6/6 PASS in 0.356 s, all repos pinned).
 
 ## 0.2.0 - 2026-12-24
 

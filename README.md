@@ -119,6 +119,7 @@ repo's `head`/`pin_match`/`dirty`):
 | `run --profile quick --repos-dir repos` → `receipts/local-quick-v0.2-2026-12-24.json` | PASS 6/6 in 1.80 s, hash valid |
 | `run --profile offline --repos-dir repos --jobs 2` → `receipts/local-offline-v0.2-2026-12-24.json` | PASS 49/49 in 234.51 s, hash valid |
 | heavy gates (`xeno.mppi_pendulum`, `xen0.lab_all`) → `receipts/local-full-heavy-v0.2-2026-12-24.json` | PASS 2/2 in 22.42 s, hash valid |
+| CI quick-pinned (Ubuntu py3.12, run `51605642918`) → `receipts/ci-quick-v0.2-2026-12-24.json` | PASS 6/6 in 0.356 s; all 4 repos `pin_match: true` |
 
 CI runs the hermetic selftest + unit tests on Ubuntu py3.12 and Windows
 py3.9/py3.12, and the pinned `quick` profile on Ubuntu on every push (badge
