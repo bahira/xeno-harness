@@ -1,0 +1,37 @@
+﻿python : WARNING: Ignoring invalid distribution - (c:\python310\lib\site-packages)
+Au caractère Ligne:1 : 165
++ ... env2"; $o = python -m pip --python "$venv\Scripts\python.exe" install ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Ignori...\site-packages):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: Ignoring invalid distribution -ip (c:\python310\lib\site-packages)
+WARNING: Ignoring invalid distribution -ransformers (c:\python310\lib\site-packages)
+WARNING: Ignoring invalid distribution -umpy (c:\python310\lib\site-packages)
+Obtaining file:///C:/Users/Yuri/Documents/xeno-harness
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+  WARNING: Ignoring invalid distribution - (c:\python310\lib\site-packages)
+  WARNING: Ignoring invalid distribution -ip (c:\python310\lib\site-packages)
+  WARNING: Ignoring invalid distribution -ransformers (c:\python310\lib\site-packages)
+  WARNING: Ignoring invalid distribution -umpy (c:\python310\lib\site-packages)
+Building wheels for collected packages: xeno-harness
+  Building editable for xeno-harness (pyproject.toml): started
+  Building editable for xeno-harness (pyproject.toml): finished with status 'done'
+  Created wheel for xeno-harness: filename=xeno_harness-0.2.0-0.editable-py3-none-any.whl size=7425 sha256=b4023c92ebe9d30daa27bb20e8dff379605b5f3d37ba473ab7b02fcb272c9d8c
+  Stored in directory: C:\Users\Yuri\AppData\Local\Temp\pip-ephem-wheel-cache-67b5q9ov\wheels\e3\cf\db\3b79ccb05158ce43d572e0eaf0d178d64900648628833e05e4
+Successfully built xeno-harness
+WARNING: Ignoring invalid distribution - (c:\python310\lib\site-packages)
+WARNING: Ignoring invalid distribution -ip (c:\python310\lib\site-packages)
+WARNING: Ignoring invalid distribution -ransformers (c:\python310\lib\site-packages)
+WARNING: Ignoring invalid distribution -umpy (c:\python310\lib\site-packages)
+Installing collected packages: xeno-harness
+Successfully installed xeno-harness-0.2.0
+
+[notice] A new release of pip is available: 22.0.4 -> 26.3.1
+[notice] To update, run: C:\Users\Yuri\AppData\Local\Temp\opencode\harness-venv2\Scripts\python.exe -m pip install 
+--upgrade pip
+xeno-harness 0.2.0
+selftest: 29/29 checks passed

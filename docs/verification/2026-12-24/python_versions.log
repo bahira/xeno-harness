@@ -1,0 +1,29 @@
+﻿===== Python 3.9
+py.exe : Unable to create process using 'C:\Python39\python.exe -m unittest discover -s tests': Le fichier spÚcifiÚ 
+est introuvable.
+Au caractère Ligne:1 : 129
++ ... n $v"; $log += (& py "-$v" -m unittest discover -s tests 2>&1 | Selec ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to creat...st introuvable.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+
+===== Python 3.13
+Ran 20 tests in 9.893s
+
+OK
+selftest: 29/29 checks passed
+===== Python 3.14
+py.exe : Unable to create process using 'C:\Python314\python.exe -m unittest discover -s tests': Le fichier spÚcifiÚ 
+est introuvable.
+Au caractère Ligne:1 : 129
++ ... n $v"; $log += (& py "-$v" -m unittest discover -s tests 2>&1 | Selec ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to creat...st introuvable.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+

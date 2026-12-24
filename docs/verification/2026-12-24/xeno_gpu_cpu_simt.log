@@ -1,0 +1,2 @@
+﻿+ gcc -O3 -mavx2 -mfma -fopenmp -IC:\Users\Yuri\Documents\XENO-2765\usecases\part3 usecases/xeno_gpu_cuda_simt.c -o C:\Users\Yuri\AppData\Local\Temp\cc-run-9to7n2cf\xeno_gpu_cuda_simt.exe -lm
+[XENO-GPU-SIMT32] memcmp=OK | exp=3680 B + sm=8192 B (72.46%)

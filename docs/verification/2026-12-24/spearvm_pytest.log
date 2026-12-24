@@ -1,0 +1,81 @@
+﻿python : C:\Users\Yuri\AppData\Roaming\Python\Python310\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+Au caractère Ligne:1 : 124
++ ... ache"; $o = python -c "import os; os.add_dll_directory(r'C:\ProgramDa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Yuri\A...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.................................................................F...... [ 13%]
+........................................................................ [ 26%]
+........................................................................ [ 39%]
+........................................................................ [ 52%]
+........................................................................ [ 65%]
+........................................sssssss......................... [ 78%]
+..............................F............................s............ [ 91%]
+..............................................F                          [100%]
+================================== FAILURES ===================================
+_____________ test_cli_exits_1_on_regression_then_0_after_update ______________
+
+tmp_path = WindowsPath('C:/Users/Yuri/AppData/Local/Temp/pytest-of-Yuri/pytest-352/test_cli_exits_1_on_regression0')
+
+    def test_cli_exits_1_on_regression_then_0_after_update(tmp_path):
+        base = _write(tmp_path / "baseline.json", {"reads": 100})
+        new = _write(tmp_path / "metrics.json", {"reads": 130})
+    
+        def run(*args):
+            return subprocess.run(
+                [sys.executable, "-m", "spur_math.counters", str(new),
+                 str(base), *args],
+                cwd=ROOT, capture_output=True, text=True)
+    
+        failed = run()
+        assert failed.returncode == 1
+>       assert "reads" in failed.stdout + failed.stderr
+E       assert 'reads' in ('' + 'Traceback (most recent call last):\n  File "C:\\Python310\\lib\\runpy.py", line 187, in _run_module_as_main\n    mod_...M_test\\spur_math\\spur_kernels.dll\' (or one of its dependencies). Try using the full path with constructor syntax.\n')
+E        +  where '' = CompletedProcess(args=['C:\\Python310\\python.exe', '-m', 'spur_math.counters', 'C:\\Users\\Yuri\\AppData\\Local\\Temp..._test\\spur_math\\spur_kernels.dll\' (or one of its dependencies). Try using the full path with constructor syntax.\n').stdout
+E        +  and   'Traceback (most recent call last):\n  File "C:\\Python310\\lib\\runpy.py", line 187, in _run_module_as_main\n    mod_...M_test\\spur_math\\spur_kernels.dll\' (or one of its dependencies). Try using the full path with constructor syntax.\n' = CompletedProcess(args=['C:\\Python310\\python.exe', '-m', 'spur_math.counters', 'C:\\Users\\Yuri\\AppData\\Local\\Temp..._test\\spur_math\\spur_kernels.dll\' (or one of its dependencies). Try using the full path with constructor syntax.\n').stderr
+
+tests\test_counters.py:91: AssertionError
+_____________________ test_fallback_compiles_and_matches ______________________
+
+    def test_fallback_compiles_and_matches():
+>       assert "OK" in r.stdout, r.stdout + r.stderr[-500:]
+E       AssertionError: :
+E           File "<string>", line 1, in <module>
+E           File "C:\Users\Yuri\AppData\Local\Temp\opencode\SpearVM_test\spur_math\__init__.py", line 69, in <module>
+E             _dll = ctypes.CDLL(_dll_path)
+E           File "C:\Python310\lib\ctypes\__init__.py", line 374, in __init__
+E             self._handle = _dlopen(self._name, mode)
+E         FileNotFoundError: Could not find module 'C:\Users\Yuri\AppData\Local\Temp\opencode\SpearVM_test\spur_math\spur_kernels.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+E         
+E       assert 'OK' in ''
+E        +  where '' = CompletedProcess(args=['C:\\Python310\\python.exe', '-c', "import spur_math, numpy as np; g = spur_math.gelu(np.array(..._test\\spur_math\\spur_kernels.dll\' (or one of its dependencies). Try using the full path with constructor syntax.\n').stdout
+
+tests\test_sdist_compile.py:30: AssertionError
+________________________ test_xnt_read_by_xeno_reader _________________________
+
+tmp_path = WindowsPath('C:/Users/Yuri/AppData/Local/Temp/pytest-of-Yuri/pytest-352/test_xnt_read_by_xeno_reader0')
+
+    @pytest.mark.skipif(not os.path.isdir(XENO), reason="xeno repo not present")
+    def test_xnt_read_by_xeno_reader(tmp_path):
+        """Cross-check: xeno's own qwen4_xnt reader opens our shard."""
+        pytest.importorskip("torch")
+        import sys
+        sys.path.insert(0, XENO)
+        try:
+>           import qwen4_xnt as qx
+E           ModuleNotFoundError: No module named 'qwen4_xnt'
+
+tests\test_xnt.py:174: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_counters.py::test_cli_exits_1_on_regression_then_0_after_update
+FAILED tests/test_sdist_compile.py::test_fallback_compiles_and_matches - Asse...
+FAILED tests/test_xnt.py::test_xnt_read_by_xeno_reader - ModuleNotFoundError:...
+3 failed, 540 passed, 9 skipped in 414.46s (0:06:54)

@@ -1,0 +1,19 @@
+# POSIX bench_repro.sh on WSL Ubuntu
+date: 2026-12-24T14:25:00Z
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+XENO reproducible benchmark | CPU: Intel(R) Core(TM) i7-7660U CPU @ 2.50GHz | CPU-only, no GPU
+[run]   bin/bench_xpv4_cpu ...
+[run]   bin/bench_xpv4_mmap ...
+[run]   bin/bench_vocab_horizon ...
+[run]   /usr/bin/python3 tests/test_xeno_py_xpv4.py ...
+
+================ XENO VERIFIED SUMMARY ================
+Suite                      Status Misses  Time    Headline
+XPv4 CPU (in-RAM)          FAIL   0       0s      -
+XPv4 mmap 1M/2M            FAIL   0       0s      -
+Vocab Horizon LM-head      FAIL   0       0s      -
+xeno_py XPv4 (Python)      FAIL   0       2s      -
+Total wall time: 3s | logs: /tmp/xeno_repro
+4 SUITE(S) NOT VERIFIED - rerun with --logs
+bench_repro_rc=1

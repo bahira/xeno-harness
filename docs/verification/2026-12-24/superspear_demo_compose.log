@@ -1,0 +1,9 @@
+﻿Ô£ô gelu = x┬Àsigmoid(1.702x): max |err| = 2.03e-2 on [-4,4]
+Ô£ô probit(cdf(x)) = x: max |err| = 1.07e-3 on [-2.5,2.5]
+Ô£ô oklab_L(srgb_decode(rgb)): L(32)=0.443 < L(128)=0.619 < L(224)=0.900
+Ô£ô saw┬Àbiquad┬Àkarplus: peak = 6.26e-2 (finite, non-zero)
+  pricer: sigma=0.3 -> price=13.4152 -> implied_vol=0.3102, delta(S=100)=0.5083
+Ô£ô pricer chain runs: price -> implied vol within 0.15 of 0.3
+Ô£ô gelu.fast vs gelu.precise: max |err| = 1.20e-1 (fast cost 3 vs 24)
+
+ALL PIPELINES OK

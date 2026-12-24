@@ -2,6 +2,20 @@
 
 All notable changes to `xeno-harness` are documented here.
 
+## Unreleased
+
+- `tools/xeno_mini_cpu.py`: NumPy CPU reader/decoder for `XENOV1`
+  checkpoints from `xeno-arch`'s CUDA inference engine (B243 ternary GEMV,
+  INT8 activation quantization, KV attention, B9 GELU, tied LM head),
+  with `--selftest` and optional GPT-2 detokenization. Verified on the
+  user-provided `xeno_mini.xeno` (coherent TinyStories-style generation);
+  it is not claimed bit-identical to the CUDA engine.
+- `docs/REVERIFICATION_2026-12-24.md` + `docs/verification/2026-12-24/`:
+  re-checks of previously unverified items with persisted raw logs (Linux C
+  gates, POSIX bench harness, SpearVM suite, penspear gauntlet, pomerado,
+  superspear, omarchy-xeno, xeno-gpu, editable install, Python 3.13, online
+  registry/drift, XENOV1 integrity).
+
 ## 0.2.0 - 2026-12-24
 
 Satellite, companion and paper-corpus expansion.

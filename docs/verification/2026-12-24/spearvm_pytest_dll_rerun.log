@@ -1,0 +1,35 @@
+﻿python : C:\Users\Yuri\AppData\Roaming\Python\Python310\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+Au caractère Ligne:5 : 97
++ ... ache"; $o = python -m pytest -q tests/test_counters.py::test_cli_exit ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Yuri\A...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.F                                                                       [100%]
+================================== FAILURES ===================================
+_____________________ test_fallback_compiles_and_matches ______________________
+
+    def test_fallback_compiles_and_matches():
+>       assert "OK" in r.stdout, r.stdout + r.stderr[-500:]
+E       AssertionError: :
+E           File "<string>", line 1, in <module>
+E           File "C:\Users\Yuri\AppData\Local\Temp\opencode\SpearVM_test\spur_math\__init__.py", line 69, in <module>
+E             _dll = ctypes.CDLL(_dll_path)
+E           File "C:\Python310\lib\ctypes\__init__.py", line 374, in __init__
+E             self._handle = _dlopen(self._name, mode)
+E         FileNotFoundError: Could not find module 'C:\Users\Yuri\AppData\Local\Temp\opencode\SpearVM_test\spur_math\spur_kernels.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+E         
+E       assert 'OK' in ''
+E        +  where '' = CompletedProcess(args=['C:\\Python310\\python.exe', '-c', "import spur_math, numpy as np; g = spur_math.gelu(np.array(..._test\\spur_math\\spur_kernels.dll\' (or one of its dependencies). Try using the full path with constructor syntax.\n').stdout
+
+tests\test_sdist_compile.py:30: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_sdist_compile.py::test_fallback_compiles_and_matches - Asse...
+1 failed, 1 passed in 6.35s

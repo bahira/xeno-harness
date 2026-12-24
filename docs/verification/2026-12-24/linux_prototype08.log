@@ -1,0 +1,7 @@
+# xeno-prototypes #8 (POSIX mmap) on WSL Ubuntu
+date: 2026-12-24T14:06:10Z
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+compile_rc=0
+[#8 Lazy-Safetensors 16 MiB PROT_NONE] Accessed=200/2048 pages (9.8%) | PageFaults=200 | Latency=2.92 ms (14.62 us/fault) | memcmp=OK (0)
+run_rc=0

@@ -58,43 +58,52 @@ should weigh before citing anything from this repo.
   `xeno-lang`, and the committed CI receipt
   `receipts/ci-quick-2026-12-24.json` (Ubuntu, Python 3.12.16) covered four
   quick gates at pinned SHAs.
-- **The offline gates were not run on Linux.** They ran locally on Windows;
-  a WSL gcc 13.3 cross-check compiled the five codex C programs only. Other
-  local checkouts found by `doctor` showed drift and were not investigated.
+- **Linux re-verification (2026-12-24, logs in `docs/verification/2026-12-24/`).**
+  All 20 C gates and prototype #8 passed under WSL Ubuntu (gcc 13.3); the full
+  offline profile gave 40 PASS, 2 FAIL, 7 SKIP: the skips are the node gates
+  (no node in WSL), `run_bench_rope` passed, and the two failures are
+  environmental (`bench_repro.sh` needed `--rebuild`, then only its Python
+  suite failed for missing torch; `brainlab.gate_demo` needed
+  `omega-inference/src` on `PYTHONPATH`). See
+  [`REVERIFICATION_2026-12-24.md`](REVERIFICATION_2026-12-24.md). Other local
+  checkouts found by `doctor` showed drift and were not investigated.
 - **Repo discovery is name-based** (directory name or `local_aliases`, with
   `origin` remote checked). Two clones of the same repo in different roots,
   or a clone under another name without an alias, are handled first-match /
   missed respectively.
-- **Windows-first caveat.** The `xeno.bench_repro` gate was verified locally
-  on Windows via `bench_repro.ps1` (26.7 s) and all four `quick` gates ran on
-  Windows and Ubuntu. The POSIX branch (`bash bench_repro.sh`) was not run in
-  this session; Linux CI covers the `quick` profile only.
-- **`xeno-lang.run_bench_rope` portability is unverified** beyond the local
-  Windows checkout layout; `run_bench.py` resolves a sibling `REPO` path and
-  may need adjustment on other layouts.
+- **POSIX `bench_repro.sh` was run on Linux.** With `--rebuild` the three C
+  suites PASS with 0 misses; the Python suite needs `torch`, which WSL lacks.
+  On Windows `bench_repro.ps1` passes all four suites, and all four `quick`
+  gates ran on Windows and Ubuntu. Linux CI covers the `quick` profile only.
+- **`xeno-lang.run_bench_rope` portability** was verified on Windows and on
+  WSL Linux (168.57 s, `parity failures: 0`); it still depends on the sibling
+  `REPO` checkout layout that `run_bench.py` expects.
 - **License/consent.** The target repos are the same author's public repos;
   nothing is vendored here, only URLs, SHAs and short descriptions.
   Third-party citations inside those repos are out of scope for this harness.
 
 ## v0.2.0 expansion limits
 
-- **Executed on Windows only.** All new gates ran on Windows 10 with Python
-  3.10.4, MinGW gcc 15.2.0 and Node 24.13.0. A WSL Ubuntu gcc 13.3 cross-check
-  compiled all five `xeno-codex-v8-repro` C programs without the Windows shim
-  and reproduced the OT W2 chain, but no other Linux execution was recorded.
+- **Executed on Windows and Linux.** All new gates ran on Windows 10 with
+  Python 3.10.4, MinGW gcc 15.2.0 and Node 24.13.0; the C gates, the numeric
+  gates and `run_bench_rope` were re-run under WSL Ubuntu (gcc 13.3, Python
+  3.12.3). Node gates could not run in WSL (no node), and macOS was not tested.
 - **OpenMP reductions are not bit-stable.** Some printed float diagnostics
   (`amp_err`, `rel_err`, speedups) varied between runs; gates pin only values
   observed stable across runs (ratios, counts, exact matches, `memcmp=OK`).
-- **9 of 10 prototypes.** `xeno-prototypes` #8 needs POSIX `mmap` and is not
-  gated on Windows; the other nine are gated on their deterministic ratios.
-- **SpearVM is only partially gated.** `tests/test_encoding.c` passes, but the
-  Python suite needs native `spur_kernels` and JIT DLLs; the JIT DLL did not
-  load from the pinned checkout.
-- **Not gated, with reasons:** `penspear` (needs sibling SpearVM/superspear
-  clones plus scikit-learn), `superspear` (TypeScript tests need `tsx` and npm
-  dependencies), `pomerado` (npm install, Chromium, OpenAI key), `omarchy-xeno`
-  (QML/Arch packaging), `xeno-gpu` (GPU; CPU SIMT needs a cross-repo header),
-  `xeno-monetization-hub` (static site), `TensorFold` (185 MB, Apple
+- **9 of 10 prototypes are gated.** `xeno-prototypes` #8 is POSIX-only; it was
+  verified on WSL Linux (`Accessed=200/2048 pages`, `memcmp=OK`) but has no
+  Windows gate.
+- **SpearVM is only partially gated.** `tests/test_encoding.c` passes. The full
+  Python suite reached 540 passed / 9 skipped / 3 failed once the DLL directory
+  was provided; the remaining failures are a subprocess without that directory
+  and the absent external `qwen4_xnt` module.
+- **Not gated, with re-verification status:** `penspear` (lab gauntlet PASS in
+  a temp copy with sibling clones), `superspear` (`demo-compose` PASS; full TS
+  suite needs npm), `pomerado` (2 offline TS checks PASS; browser/live tests
+  need npm + Chromium + OpenAI key), `omarchy-xeno` (plugin validator PASS on
+  Linux with jq), `xeno-gpu` (CPU SIMT + Node decoder PASS; CUDA/WebGPU needs a
+  GPU), `xeno-monetization-hub` (static site), `TensorFold` (185 MB, Apple
   Silicon/NVIDIA, AVX-512 CPU path unsupported by this CPU).
 - **Heavy gates are machine-load dependent.** `xen0.lab_all` and
   `xeno.mppi_pendulum` took 20 s and 32 s on an idle 2C/4T laptop but several
@@ -122,13 +131,13 @@ should weigh before citing anything from this repo.
   authenticated as `bahira`.
 - `python -m unittest` ran 20 tests; `selftest` ran 29 checks; both are
   hermetic (no network, no external repos, no compiler required).
-- Online registry commands (`tools/refresh_registry.py` without `--snapshot`,
-  and `drift --online`) were not exercised end-to-end in this session; the
-  snapshot JSON was taken separately and fed via `--snapshot`. Treat online
-  mode as untested code until a run is recorded.
-- Not verified in this session: macOS, Linux execution of the compiled/node
-  gates (only the WSL compile cross-check above), Python 3.13+, and install via
-  `pip install -e .` (the console-script entry point is declared but was not
-  exercised locally; `python -m xeno_harness` was used). CI covers Ubuntu
-  26.04 py3.12 and Windows py3.9/py3.12 for selftest + unit tests, and Ubuntu
-  26.04 py3.12 for the `quick` profile.
+- Online registry commands were exercised end-to-end on 2026-12-24:
+  `refresh_registry.py` (online GraphQL, 16.2 s) produced 92 repos and
+  `drift --online` reported 89 match / 2 drift (`xeno-arch`, `xeno-jepa`).
+  The committed registry stays at the 91-repo snapshot by design; refresh it
+  deliberately when pins should move.
+- Not verified: macOS, GPU/CUDA execution, `TensorFold`, the full `SpearVM`
+  suite, and node gates on Linux. Python 3.13 (20 tests OK, selftest 29/29)
+  and `pip install -e .` were verified; the 3.14 launcher points to a missing
+  interpreter. CI covers Ubuntu 26.04 py3.12 and Windows py3.9/py3.12 for
+  selftest + unit tests, and Ubuntu 26.04 py3.12 for the `quick` profile.

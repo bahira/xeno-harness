@@ -1,0 +1,115 @@
+﻿=== Partie 1 : gauntlet des champions superspear (string -> C -> CSV) ===
+
+OK   silu               parite CSV: MSE=0.00078 (revendique 0.00078)
+
+Audit OOD (domaine de fit [-6, 6], budget d'erreur tol=1e-06)
+  FAIL [fit] bande [-6, +6]  err_max=6.986e-02
+       [x 2] bande [-12, +12]  err_max=5.576e-01
+       [x 5] bande [-30, +30]  err_max=2.095e+00
+       [x17] bande [-102, +102]  err_max=8.269e+00
+  horizon de confiance : err<=tol sur [+0.28, +0.28]
+OK   gelu               parite CSV: MSE=0.000532 (revendique 0.000532)
+
+Audit OOD (domaine de fit [-6, 6], budget d'erreur tol=0.05)
+  FAIL [fit] bande [-6, +6]  err_max=7.932e-02
+       [x 2] bande [-12, +12]  err_max=7.937e-02
+       [x 5] bande [-30, +30]  err_max=7.847e-02
+       [x17] bande [-102, +102]  err_max=7.668e-02
+  horizon de confiance : err<=tol sur [-102.00, +102.00]
+OK   sigmoid            parite CSV: MSE=4.79e-33 (revendique 4.79e-33)
+
+Audit OOD (domaine de fit [-8, 8], budget d'erreur tol=1e-06)
+  OK   [fit] bande [-8, +8]  err_max=1.574e-16
+       [x 2] bande [-16, +16]  err_max=1.665e-16
+       [x 5] bande [-40, +40]  err_max=1.578e-16
+       [x17] bande [-136, +136]  err_max=1.527e-16
+  horizon de confiance : err<=tol sur [-136.00, +136.00]
+OK   softplus           parite CSV: MSE=1.89e-06 (revendique 1.89e-06)
+
+Audit OOD (domaine de fit [-4, 4], budget d'erreur tol=0.01)
+  OK   [fit] bande [-4, +4]  err_max=2.837e-03
+       [x 2] bande [-8, +8]  err_max=1.360e-02
+       [x 5] bande [-20, +20]  err_max=4.656e-02
+       [x17] bande [-68, +68]  err_max=1.784e-01
+  horizon de confiance : err<=tol sur [-68.00, +6.69]
+OK   tanh_sat           parite CSV: MSE=4.64e-06 (revendique 4.64e-06)
+
+Audit OOD (domaine de fit [-3, 3], budget d'erreur tol=0.01)
+  OK   [fit] bande [-3, +3]  err_max=8.463e-03
+       [x 2] bande [-6, +6]  err_max=1.942e-01
+       [x 5] bande [-15, +15]  err_max=1.259e+00
+       [x17] bande [-51, +51]  err_max=6.219e+00
+  horizon de confiance : err<=tol sur [-3.06, +3.06]
+OK   atan_unit          parite CSV: MSE=4.04e-35 (revendique 0)
+
+Audit OOD (domaine de fit [-1, 1], budget d'erreur tol=1e-06)
+  OK   [fit] bande [-1, +1]  err_max=0.000e+00
+       [x 2] bande [-2, +2]  err_max=0.000e+00
+       [x 5] bande [-5, +5]  err_max=0.000e+00
+       [x17] bande [-17, +17]  err_max=0.000e+00
+  horizon de confiance : err<=tol sur [-17.00, +17.00]
+OK   srgb_gamma         parite CSV: MSE=1.9e-06 (revendique 1.9e-06)
+
+Audit OOD (domaine de fit [0, 1], budget d'erreur tol=0.02)
+  FAIL [fit] bande [+0, +1]  err_max=2.180e-02
+       [x 2] bande [+0, +2]  err_max=3.323e-02
+       [x 5] bande [+0, +5]  err_max=3.278e-01
+       [x17] bande [+0, +17]  err_max=3.533e-01
+  horizon de confiance : err<=tol sur [+0.00, +17.00]
+OK   gaussian_cdf       parite CSV: MSE=1.64e-05 (revendique 1.64e-05)
+
+Audit OOD (domaine de fit [-6, 6], budget d'erreur tol=0.01)
+  FAIL [fit] bande [-6, +6]  err_max=1.451e-02
+       [x 2] bande [-12, +12]  err_max=1.453e-02
+       [x 5] bande [-30, +30]  err_max=1.436e-02
+       [x17] bande [-102, +102]  err_max=1.436e-02
+  horizon de confiance : err<=tol sur [-102.00, +102.00]
+OK   hill               parite CSV: MSE=4.47e-06 (revendique 4.47e-06)
+
+Audit OOD (domaine de fit [0.05, 5], budget d'erreur tol=0.02)
+  OK   [fit] bande [+0, +5]  err_max=7.641e-03
+       [x 2] bande [+0, +10]  err_max=7.356e-03
+       [x 5] bande [+0, +25]  err_max=9.038e-03
+       [x17] bande [+1, +85]  err_max=9.380e-03
+  horizon de confiance : err<=tol sur [-0.27, +85.00]
+OK   logistic_growth    parite CSV: MSE=1.1e-05 (revendique 1.1e-05)
+
+Audit OOD (domaine de fit [0, 4], budget d'erreur tol=0.01)
+  FAIL [fit] bande [+0, +4]  err_max=1.211e-02
+       [x 2] bande [+0, +8]  err_max=5.249e-01
+       [x 5] bande [+0, +20]  err_max=8.685e-01
+       [x17] bande [+0, +68]  err_max=4.446e+00
+  horizon de confiance : err<=tol sur [-9.55, +13.55]
+OK   damped_oscillation parite CSV: MSE=0.000306 (revendique 0.000306)
+
+Audit OOD (domaine de fit [0, 6], budget d'erreur tol=0.05)
+  FAIL [fit] bande [+0, +6]  err_max=5.436e-02
+       [x 2] bande [+0, +12]  err_max=1.660e-01
+       [x 5] bande [+0, +30]  err_max=1.899e+00
+       [x17] bande [+0, +102]  err_max=5.542e+01
+  horizon de confiance : err<=tol sur [-24.61, +101.18]
+--  kdv_soliton        ignore (2 variables)
+
+=== Partie 2 : digits (sklearn) via SpearVM fusionne + export .c ===
+  MLP 64-48-32-10 SpearVM : acc_test=0.984 +/- 0.004 sur 5 seeds (43.7-205.9s)  [0.989, 0.978, 0.986, 0.983, 0.986]
+  OK   export .c autonome : acc_dll=0.986, divergences bin/python=0/360
+
+=== Partie 3 : chemin float32 natif SpearVM (8 lanes AVX2) ===
+Bench FFN 1024x768x3072 (4.83 GFLOP/passe) :
+  float64 SpearVM   352.5 ms    13.7 GFLOPS  x1.00
+  float32 SpearVM   311.8 ms    15.5 GFLOPS  x1.13
+  digits f32 : acc_test=0.984 +/- 0.004 sur 5 seeds
+
+=== Partie 4 : fuzzing du binaire exporte ===
+  OK   bruit x0.01      pred[0..3]=[0, 8, 8]
+  OK   bruit x1         pred[0..3]=[0, 6, 2]
+  OK   bruit x100       pred[0..3]=[0, 7, 4]
+  OK   extremes +1e6    pred[0..3]=[4, 4, 4]
+  OK   extremes -1e300  pred[0..3]=[7, 7, 7]
+  OK   zeros            pred[0..3]=[4, 4, 4]
+  OK   denormaux        pred[0..3]=[4, 4, 4]
+  OK   NaN              pred[0..3]=[0, 0, 0]
+  OK   +Inf             pred[0..3]=[0, 0, 0]
+  OK   -Inf/+Inf mix    pred[0..3]=[0, 0, 0]
+
+=== GAUNTLET OK ===

@@ -131,7 +131,7 @@ historical evidence for the 6-gate release.
 ```
 xeno_harness/            stdlib-only package (CLI, registry, runner, receipts, claims, drift, papers, selftest)
 xeno_harness/registry/   repos.json (pinned inventory) + gates.json (executable gates)
-tools/                   refresh_registry.py, checkout_pinned.py, cc_run.py (compile-and-run for C gates)
+tools/                   refresh_registry.py, checkout_pinned.py, cc_run.py, xeno_mini_cpu.py (XENOV1 CPU decoder)
 tests/                   stdlib unittest suite
 receipts/                signed receipts kept as evidence
 docs/                    ecosystem analysis, satellite audit, gate catalogue, receipt format, honest limits
@@ -147,6 +147,8 @@ gates exist today over 20 repositories; 91 repos are catalogued but the other
 outputs (exact matches, ratios, counts, certificates), never speedups or
 timings. Read [docs/HONEST_LIMITS.md](docs/HONEST_LIMITS.md) and the ecosystem
 analysis [docs/ECOSYSTEM_ANALYSIS_2026-12-24.md](docs/ECOSYSTEM_ANALYSIS_2026-12-24.md).
+The 2026-12-24 re-verification pass and its raw logs are indexed in
+[docs/REVERIFICATION_2026-12-24.md](docs/REVERIFICATION_2026-12-24.md).
 
 ## License
 

@@ -1,0 +1,9 @@
+# xeno_agentic_code.jsonl integrity
+file: xeno_agentic_code.jsonl (331687 bytes)
+records: 255 parsed, 0 malformed
+keys: {('category', 'id', 'text'): 255}
+categories: {'code_synth_tests': 76, 'agentic_debug_patch': 83, 'repo_mined': 42, 'tool_call_negative_control': 54}
+ids unique: True range: 0..254
+all text non-empty: True
+with <|system|>: 255 | with <|user|>: 255 | with <|assistant|>: 255 | with <|tool_call|>: 179
+VERDICT: PASS

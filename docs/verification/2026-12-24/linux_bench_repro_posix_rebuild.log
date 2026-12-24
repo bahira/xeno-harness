@@ -1,0 +1,27 @@
+# POSIX bench_repro.sh --rebuild on WSL Ubuntu (ignored bin/ artifacts only)
+date: 2026-12-24T14:25:53Z
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+torch: Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+MISSING
+
+XENO reproducible benchmark | CPU: Intel(R) Core(TM) i7-7660U CPU @ 2.50GHz | CPU-only, no GPU
+[build] bin/bench_xpv4_cpu ...
+[run]   bin/bench_xpv4_cpu ...
+[build] bin/bench_xpv4_mmap ...
+[run]   bin/bench_xpv4_mmap ...
+[build] bin/bench_vocab_horizon ...
+[run]   bin/bench_vocab_horizon ...
+[build] core/libxeno_xpv4.so ...
+[run]   /usr/bin/python3 tests/test_xeno_py_xpv4.py ...
+
+================ XENO VERIFIED SUMMARY ================
+Suite                      Status Misses  Time    Headline
+XPv4 CPU (in-RAM)          PASS   0       21s     peak 585.88x
+XPv4 mmap 1M/2M            PASS   0       34s     peak 314.00x
+Vocab Horizon LM-head      PASS   0       39s     peak 6.03x
+xeno_py XPv4 (Python)      FAIL   0       1s      -
+Total wall time: 139s | logs: /tmp/xeno_repro
+1 SUITE(S) NOT VERIFIED - rerun with --logs
+bench_repro_rebuild_rc=1

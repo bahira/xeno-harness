@@ -1,0 +1,6 @@
+[FAIL] brainlab.gate_demo                 1.05s  Traceback (most recent call last):
+       tail: Traceback (most recent call last):
+         File "/mnt/c/Users/Yuri/Documents/xeno-harness/repos/brainlab/gate.py", line 16, in <module>
+           from omega_inference.core import AffineModel
+       ModuleNotFoundError: No module named 'omega_inference'
+verdict: FAIL | 0 passed, 1 failed, 0 skipped, 0 errors in 1.07s

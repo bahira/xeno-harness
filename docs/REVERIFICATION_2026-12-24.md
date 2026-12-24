@@ -1,0 +1,108 @@
+# Re-verification log index — 2026-12-24
+
+The v0.2.0 documents listed several items as unverified or not gated. Earlier
+runs existed but their logs were lost, so every item was re-checked on this
+machine and the raw output is kept under `docs/verification/2026-12-24/`.
+
+Environment unless stated otherwise: Windows 10, Python 3.10.4, MinGW gcc/g++
+15.2.0, Node 24.13.0, Intel i7-7660U (2C/4T, AVX2, no AVX-512), Intel Iris Plus
+640 (no NVIDIA GPU, no `nvcc`/`nvidia-smi`). WSL2 Ubuntu 24.04 provides gcc/g++
+13.3, Python 3.12.3, numpy 1.26.4, pytest 7.4.4, jq 1.7 and bash, but no node.
+
+## Result table
+
+| Item | Re-checked status | Evidence |
+|---|---|---|
+| Linux execution of the C gates | **VERIFIED**: 20/20 gates PASS in 68.39 s under WSL Ubuntu (gcc 13.3) | `linux_c_gates.log` |
+| Linux execution of node gates | **NOT RUN**: WSL has no node; the same gates already PASS on Windows Node 24.13 | header of `linux_c_gates.log` |
+| Linux execution of numeric/pytest gates, POSIX `bench_repro.sh`, `run_bench_rope` | **VERIFIED with 2 environment failures**: 40 PASS, 2 FAIL, 7 SKIP in 570.23 s. The 7 skips are the node gates (WSL has no node). `run_bench_rope` PASS (168.57 s). `bench_repro.sh` failed on stale musl binaries; after `--rebuild` the 3 C suites PASS and only the Python suite fails (WSL has no torch). `brainlab.gate_demo` failed because `omega_inference` is not installed in WSL; it PASSes with `omega-inference/src` on `PYTHONPATH`. | `linux_offline_gates.log`, `linux_bench_repro_posix*.log`, `linux_brainlab_gate_demo*.log` |
+| macOS | **NOT POSSIBLE**: no Mac available | — |
+| GPU/model paths | **NOT POSSIBLE**: Intel iGPU only, no CUDA toolkit | — |
+| `xeno_mini.xeno` (XENOV1) | **VERIFIED on CPU** with the new `tools/xeno_mini_cpu.py`: container integrity PASS and coherent 20-token generation. The CUDA engine itself cannot run here (no NVIDIA GPU). | `xeno_mini_integrity.log`, `xeno_mini_cpu_selftest.log`, `xeno_mini_cpu_generate.log` |
+| `TensorFold` | **NOT RUN**: 185 MB checkout not fetched; Apple Silicon/NVIDIA stack, CPU path needs AVX-512 which this CPU lacks | GitHub tree via `gh api` |
+| `penspear` lab | **VERIFIED**: `GAUNTLET OK`, exit 0, in a temp copy with sibling `SpearVM`/`superspear` clones and a built kernels DLL | `penspear_full_audit.log` |
+| `superspear` | **PARTIAL**: `node scripts/demo-compose.mjs` → `ALL PIPELINES OK` in 1 s; the full TS suite needs `npm` dependencies | `superspear_demo_compose.log` |
+| `SpearVM` Python suite | **PARTIAL**: 540 passed, 9 skipped, 3 failed in 414.46 s; `test_counters` passes after adding the DLL directory, `test_sdist_compile` spawns a subprocess without it, and `test_xnt` needs the absent `qwen4_xnt` | `spearvm_pytest.log`, `spearvm_pytest_dll_rerun.log` |
+| `pomerado` | **PARTIAL**: 2 dependency-free TS checks PASS; browser/live tests need npm + Chromium + OpenAI key | `pomerado_check_workflows.log`, `pomerado_check_public_content.log` |
+| `omarchy-xeno` | **VERIFIED** on Linux: `validate_plugin: OK (dev.bahira.xeno ...)` with jq 1.7 | `omarchy_validate_plugin.log` |
+| `xeno-gpu` | **PARTIAL**: CPU SIMT PASS; Node XV7 decoder PASS on the `xeno-bench` fixture; CUDA/WebGPU not run | `xeno_gpu_cpu_simt.log`, `xeno_gpu_node_decode.log` |
+| `xeno-prototypes` #8 (POSIX-only) | **VERIFIED** on WSL Linux: `Accessed=200/2048 pages (9.8%) … memcmp=OK (0)` | `linux_prototype08.log` |
+| `pip install -e .` | **VERIFIED** with modern pip/setuptools: `xeno-harness 0.2.0`, selftest 29/29 | `editable_install.log` |
+| Python 3.13+ | **PARTIAL**: 3.13 verified (20 tests OK, selftest 29/29); the 3.14 launcher points to a missing interpreter | `python_versions.log` |
+| Online registry refresh and `drift --online` | **VERIFIED**: refresh 16.2 s → 92 repos; drift 89 match / 2 drift | `refresh_registry_online.log`, `drift_online.json` |
+| `xeno_agentic_code.jsonl` | **VERIFIED** integrity: 255 records, 0 malformed, unique ids, 4 categories | `xeno_agentic_code_jsonl.log` |
+
+## Details
+
+### `xeno_mini.xeno`
+
+The file is a `XENOV1` container from `xeno-arch`'s
+`native/xeno_infer_engine.cu` (CUDA-only engine). Header:
+`vocab=50257 d_model=640 n_layers=4 n_heads=8 d_ff=1280 max_seq=256 profile=1`,
+`payload_bytes=67,395,840`. The payload size recomputes exactly, and the
+payload CRC32C (`0x25c6b5be`) and Freivalds F61 (`0x1f2b1f41d2645f52`) both match
+the header. Those dimensions imply exactly **45,447,040 parameters**
+(13,107,200 in the backbone), matching the archived T4 result. The CUDA engine
+needs an NVIDIA GPU and CUDA; this machine has neither, so the engine itself was
+not run.
+
+A CPU decoder was written instead: `tools/xeno_mini_cpu.py` re-implements the
+documented XENOV1 kernels in NumPy (INT8 activation quantization, B243 ternary
+GEMV, causal KV attention, B9 Lean4 GELU, tied BF16 LM head). Its selftest
+passes the B243 LUT round-trip over the 243 valid codes (13 byte values are
+unreachable by construction), recomputes 45,447,040 parameters and generates
+tokens. Prompt `Once upon a time` (GPT-2 ids `7454,2402,257,640`) with 20 steps
+produced `, there was a little girl named Lily. She loved to play with her toys
+and play with her`. This is a semantic validation of the checkpoint on CPU; it
+is not claimed bit-identical to the CUDA engine because float summation order
+differs.
+
+The archived T4 log (`xeno-arch` `results/xeno_real_model_t4_results.json`)
+describes a same-size `/content/xeno_mini.xeno` with different hashes
+(`crc32c=48ec8686`, `freivalds61=02169e2be1dd4c07`): the local file is a
+different export, not the one measured on the T4. The same T4 stdout is replayed
+verbatim in `xeno-arch` HEAD `docs/terminal_demo.svg`. The pinned `xeno-arch`
+registry checkout (`23c46e1`) predates the engine; the format source is at
+current HEAD (`73da55e`), inspected in a throwaway clone.
+
+### `SpearVM`
+
+The full Python suite needs the native kernels and JIT DLLs plus MinGW's
+`libgomp-1.dll` on the DLL search path (Python 3.8+ ignores `PATH` for DLL
+dependencies; `os.add_dll_directory` is required). With that, 540 tests passed,
+9 skipped and 3 failed. `test_counters` passes in the targeted rerun; the
+remaining two are environmental/external: `test_sdist_compile` spawns a
+subprocess without the DLL directory, and `test_xnt` imports `qwen4_xnt`,
+which is absent from the current `xeno` checkout.
+
+### Linux and platform coverage
+
+All 20 C gates passed on Linux through the same harness commands
+(`--profile full --tag c`), and prototype #8 (`mmap`, POSIX-only) passed there
+too. The full offline profile on Linux gave 40 PASS, 2 FAIL, 7 SKIP in 570.23 s:
+the skips are the node gates (no node in WSL), `run_bench_rope` passed in
+168.57 s, and the two failures were environmental:
+
+- `xeno.bench_repro` used pre-existing Linux binaries linked against musl. After
+  `bash bench_repro.sh --rebuild` the three C suites PASS (`585.88x`, `314.00x`,
+  `6.03x` peaks, 0 misses); only the Python suite fails because WSL has no
+  `torch`. The Windows run passes all four suites.
+- `brainlab.gate_demo` imports `omega_inference`, which is installed on Windows
+  but not in WSL. With `repos/omega-inference/src` on `PYTHONPATH` it prints the
+  same three certificate lines and exits 0.
+
+`xeno-gpu`'s CPU SIMT reference printed
+`[XENO-GPU-SIMT32] memcmp=OK | exp=3680 B + sm=8192 B (72.46%)`; its JS decoder
+was run against `xeno-bench`'s vendored `points.xv7`/`points.bf16` fixture
+(N=393216): `T2 bit-exact: true (mismatches=0)`, `T1 cosine: 1.000000`,
+`T0 finite: true`. macOS/GPU paths remain out of reach on this hardware.
+
+### Packaging and online mode
+
+Editable install works with current pip 26 + setuptools 80.9. A fresh venv's
+bundled setuptools 58.1 silently produced an `UNKNOWN-0.0.0` package (no PEP 660
+hook); exposing the newer setuptools fixed it. `refresh_registry.py` online mode
+now selects **92** repos because `xeno-harness` itself exists since the
+snapshot (committed registry: 91), and two repos moved (`xeno-arch`,
+`xeno-jepa`). The registry was deliberately not rewritten; refresh it when the
+pins are meant to move.

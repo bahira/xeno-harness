@@ -1,0 +1,6 @@
+# brainlab gate.py --demo on WSL with omega-inference/src on PYTHONPATH
+date: 2026-12-24T14:28:34Z
+clear A win    certificate=A>B          bootstrap 95% mean(A-B) = [+4.805, +5.040]
+clear B win    certificate=B>A          bootstrap 95% mean(A-B) = [-5.125, -4.885]
+pure noise     certificate=UNCERTIFIED  bootstrap 95% mean(A-B) = [-0.035, +0.190]
+gate_demo_rc=0

@@ -1,0 +1,21 @@
+# xeno_mini.xeno integrity (XENOV1 container, CPU-only check)
+date: 2026-12-24T14:11:53Z
+file: C:\Users\Yuri\Documents\xeno-harness\xeno_mini.xeno (67395904 bytes)
+magic: b'XENOV1\x00\x00'
+dims: vocab=50257 d_model=640 n_layers=4 n_heads=8 d_ff=1280 max_seq=256 profile=1
+header: payload_bytes=67395840 crc32c=0x25c6b5be freivalds61=0x1f2b1f41d2645f52 reserved=0
+computed payload_bytes=67395840 file_payload=67395840 match=True
+crc32c: computed=0x25c6b5be expected=0x25c6b5be match=True
+freivalds61: computed=0x1f2b1f41d2645f52 expected=0x1f2b1f41d2645f52 match=True
+elapsed_s: 98.8
+VERDICT: PASS (container integrity; GPU execution not attempted)
+
+Cross-check from header dims:
+  tok_emb + pos_emb = 32,328,320
+  4 blocks (incl. layernorms) = 13,117,440
+  ln_f = 1,280
+  total params = 45,447,040 (archived T4 result: 45,447,040)
+  backbone params = 13,107,200 (archived T4 result: 13,107,200)
+Container hashes differ from the archived T4 export (crc32c 0x25c6b5be vs 48ec8686,
+freivalds61 0x1f2b1f41d2645f52 vs 02169e2be1dd4c07): same architecture, different weights/export.
+GPU execution requires an NVIDIA GPU + CUDA; this machine has an Intel iGPU only.

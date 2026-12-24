@@ -1,0 +1,79 @@
+# Linux offline profile via WSL Ubuntu
+date: 2026-12-24T14:12:57Z
+python3: Python 3.12.3 | node: /mnt/c/Users/Yuri/AppData/Local/Temp/opencode/linux_offline_gates.sh: line 9: node: command not found
+MISSING
+numpy: 1.26.4 | pytest: 7.4.4
+
+[PASS] xeno.claims_replay                 0.38s  claims_replay: 9/9 checks passed
+[PASS] xeno.claims_manifests              0.22s  OK: 18 claims verified across 2 manifest(s)
+[PASS] xeno-audit-cli.budget_receipt      1.36s  PASS: xeno_audit.py v0.3.0 Information Budget + SHA-256 receipt verified.
+[PASS] xeno-lang.verify_codex             1.71s  31/31 checks pass
+[FAIL] xeno.bench_repro                   3.26s  4 SUITE(S) NOT VERIFIED - rerun with --logs
+[PASS] xeno-lang.run_bench_rope         168.57s  parity failures: 0
+[PASS] xeno.papers_audit                  1.77s  papers audit: PASS (0 problem(s))
+[PASS] xeno.certified_gate_demo           1.36s  pure noise     certificate=UNCERTIFIED  bootstrap 95% mean(A-B) = [-0.035, +0.190]
+[PASS] xeno.ds41_jewels                  37.11s  10 passed in 35.24s
+[PASS] xeno.heston_pricing               30.54s  Asian    = 2.800928  Barrier = 3.021362  Vanilla = 4.192338
+[SKIP] xen0.core                              -  missing requirement: node
+[SKIP] xen0.m2                                -  missing requirement: node
+[SKIP] xen0.m3                                -  missing requirement: node
+[SKIP] xen0.m4                                -  missing requirement: node
+[SKIP] xen0.m5                                -  missing requirement: node
+[SKIP] xeno-bench.js_codec                    -  missing requirement: node
+[SKIP] browser-bot.units                      -  missing requirement: node
+[PASS] xeno-showcase.validate             0.31s  All required files and local links resolve.
+[PASS] xeno-codex-v8-repro.ot            35.46s  Step 0 (eps=0.45): W2_eps=55.5882 | max_W2_err=1.01e-06 | max_T_err=5.96e-08 | XPv4=1003.94ms (ck=65536=100.00%) vs BF=2051.20ms (2.0x)
+Step 1 (eps=0.28): W2_eps=7.0749 | max_W2_err=9.35e-07 | max_T_err=5.96e-08 | XPv4=352.17ms (ck=53474=81.59%) vs BF=1921.66ms (5.5x)
+Step 2 (eps=0.16): W2_eps=2.609
+[PASS] xeno-codex-v8-repro.qubo          47.84s  [24Q | 1.678e+07 states] build=6180.3 ms | solve=28.159 ms | E_min=-18.832984 (0x103c10)
+   nodes=1 pruned=0 | batches=1/1 (100.0000%) | pages_open=2772 | chunks_open=1412
+   [24Q BruteForce Verify] bf=3420.298 ms | bf_E=-18.832984 (0x103c10) | EXACT_MATCH
+[32Q | 4.295e+09 states] build=4523.7 ms | 
+[PASS] xeno-codex-v8-repro.schrod        29.85s  [phi_AB = 0 (Constructive)  ] BF=( 447.350,   27.970) I=  200904.03 (429.42 ms) | XPv4=( 447.350,   27.970) I=  200904.03 (51.502 ms, ck=6668/65536=10.175%) | amp_err=1.39e-09
+[phi_AB = pi/2 (Quadrature) ] BF=( 210.408,  236.963) I=  100423.08 (426.76 ms) | XPv4=( 210.408,  236.963) I=  100423.07 (6
+[PASS] xeno-codex-v8-repro.diff          36.19s  Step  6 | sig=0.32 beta=  9.77 | S= 6.003 Cv=  5.533 | Cos=0.27443 | XPv4=39.061ms (ck= 4096=6.25%) vs BF=378.78ms (9.7x) | rel_err=7.31e-08
+Step  7 | sig=0.24 beta= 17.36 | S= 4.147 Cv=  5.251 | Cos=0.27454 | XPv4=47.944ms (ck= 4096=6.25%) vs BF=415.88ms (8.7x) | rel_err=1.97e-07
+Step  8 | sig=0.18
+[PASS] xeno-codex-v8-repro.hyp           94.17s  8/8 Queries: Top1 Exact=8/8 | Max Einstein-Midpoint Geodesic Error=4.96e-04 | Avg chunks=65536.0/65536 (100.000%) | Avg BF=480.35 ms vs XPv4=328.865 ms (1.5x)
+
+[Tree step_delta=0.45 | max cosh(r)=3.51 (r=1.93) | build=27809.2 ms]
+  8/8 Queries: Top1 Exact=8/8 | Max Einstein-Midpoint Geodesic Error=1
+[PASS] omega-inference.unittest          54.89s  Ran 27 tests in 50.497s
+
+OK
+[PASS] omega-inference.microbench_reads  93.74s  vs baseline:
+[PASS] kernel-forge.pytest               56.81s  31 passed in 54.18s
+[FAIL] brainlab.gate_demo                 0.83s  Traceback (most recent call last):
+[PASS] brainlab.xpv4                      1.40s  ALL CHECKS PASS
+[PASS] brainlab.pytest_gates              3.88s  29 passed in 2.52s
+[PASS] experiments.feed                   0.67s  feed ok: 114 experiments, 10 domains, 3 agents, all reports and README links resolve
+[PASS] experiments.marginals              0.19s  all marginals consistent over 114 experiments
+[PASS] experiments.pytest                 5.54s  12 passed in 4.18s
+[PASS] xeno-dna.trinity                 118.71s  [MONDE 1 - XENO-DNA-HEAL] 98376 nt DNA (0 homopol=OK, GC=49.9%) -> DNA-to-exec=973 (exp 973) | 40/40 mutations healed (FP=0, maxErr=2.38e-07)
+[MONDE 2 - XENO-OLAP-16G] 4,294,967,296 rows (16.00 GiB) -> 1147.65 MiB IN-RAM (7.00%, x14.3) in 112.92 s | memcmp errs=0
+                          SQL WHERE 
+[PASS] xeno-moe.zerocopy                 37.63s  [#7 ZeroCopy-MoE 8x8MiB=64MiB] T0_Pinned=16MiB (25%) | Top2_Match=2/2 EXACT (#5,#2) | RawAll8=237.60 ms vs ZeroCopyMoE=262.85 ms (0.90x speedup, best of 5 after warm-up!)
+[PASS] xeno-quantum.top20               102.57s  20/20 MIRACLES COMPLETE IN 22.49 s | PEAK OS RAM VmHWM = 103.9 MiB | EXIT RC = 0
+[PASS] xeno-gwt-swarm-d64.irls           16.63s  Robust IRLS (6x Cauchy): s=1.7495 | cos(R, R_true)=0.99997
+Mean IRLS weight: inliers=0.869 outliers=0.000 (outliers kept >0.5: 0/25)
+4-observer GWT: solo mean=0.4550 best=0.5026 | workspace(4 loops)=0.7626
+RESULT: PASS
+[PASS] xeno-selfspec.unified4k           27.43s  [XENO-Unified-4K | Adam v (>=0)      ] Ratio=66.66% | Tiles(Top7=0, v7=0, v6=2048) | Enc=0.02 GB/s | Dec=0.14 GB/s | memcmp=OK (0)
+[XENO-Unified-4K | ReLU (50% zero)   ] Ratio=43.23% | Tiles(Top7=0, v7=0, v6=2048) | Enc=0.03 GB/s | Dec=0.21 GB/s | memcmp=OK (0)
+[PASS] xeno-prototypes.p01_encoder       16.08s  [#1 Repo-Forge AVX2 Encoder (32 MiB)] Scalar=0.36 GB/s vs AVX2=1.95 GB/s (5.36x speedup!) | exc=2465 | memcmp=OK (0)
+[PASS] xeno-prototypes.p02_ddp           25.75s  [#2 DDP-GradSync 32 MiB] Ratio=75.05% (exc=3913) | Enc=68.74 ms, Dec=85.08 ms | 10GbE AllReduce: Raw=26.84 ms vs XENO=173.96 ms (0.15x!) | memcmp=OK (0)
+[PASS] xeno-prototypes.p03_voice_shield  16.79s  [#3 Adversarial-Voice-Shield] Scrubbed=20/20 (FP=0) | CleanSamplesBitExact=YES | SNR: Attacked=46.4 dB -> Sanitized=169.0 dB
+[PASS] xeno-prototypes.p04_fractal_tans   7.34s  [#4 Fractal-L1-tANS (4x8KiB=32KiB L1)] Global_tANS=55.96% vs Fractal_4Table=31.34% | Dec=84.2 MiB/s | memcmp=OK (0)
+[PASS] xeno-prototypes.p05_bidir_tans     7.24s  [#5 Bidirectional-tANS (1-Byte Mid-Burst Error)] 1-Way Recovery=54.4% (2175/4000 B) vs BiDir-Segmented=93.8% (3750/4000 B, isolated 1/16 seg!)
+[PASS] xeno-prototypes.p06_telemetry      6.20s  [#6 Piggyback-Telemetry (256B Hidden, 0B Header)] Comp=60.53% | SensorSNR=151.1 dB | TelemetryMatch=100% EXACT | Stream_memcmp=OK (0)
+[PASS] xeno-prototypes.p07_kv_eviction    3.21s  [#7 KV-Semantic-Eviction (64K->4K Budget)] FIFO_Recall@10=0/10 (0%) vs XENO_ExpNorm_Recall@10=10/10 (100%!)
+[PASS] xeno-prototypes.p09_3dgs           9.34s  [#9 3DGS-1M-Splats Packer] Raw=28.00 MB -> Top7-3Bit=20.44 MB (73.00%) | Enc=176.17 ms | Dec(vmovntdq)=8.35 ms (3.35 GB/s) | memcmp=OK (0)
+[PASS] xeno-prototypes.p10_subbotin       6.74s  [#10 Subbotin-8Way-SIMD (4M syms)] Ratio=38.09% | Enc: 1W=45.4 vs 8W=35.2 MiB/s | Dec: 1W=8.0 vs 8W=21.2 MiB/s (2.65x) | memcmp=OK (0)
+[PASS] xeno.schrodinger_flow             15.39s  N=65536 D=16 chunks=4096
+  sigma       Neff brute Neff  chunks%    D* err   lnZ err     S err      ms
+  0.250   10511.19   10511.19   100.00  5.11e-15  0.00e+00  1.78e-15   725.0
+  0.120     610.47     610.47    37.67  1.03e-14  0.00e+00  1.78e-15   336.9
+  0.060       6.54       6.54    21.44  4.55
+[PASS] xeno-papers.audit                  0.74s  papers audit: PASS (0 problem(s))
+[PASS] SpearVM.encoding                   1.68s  === TOUS PASS (0 echec(s)) ===
+verdict: FAIL | 40 passed, 2 failed, 7 skipped, 0 errors in 570.23s

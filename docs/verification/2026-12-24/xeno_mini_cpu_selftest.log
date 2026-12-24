@@ -1,0 +1,5 @@
+﻿header: vocab=50257 d_model=640 layers=4 heads=8 d_ff=1280 max_seq=256 profile=1
+payload: 67395840 bytes (size OK)
+B243 LUT round-trip over the 243 valid codes: PASS | unreachable byte values: 13
+parameter count from dims: 45447040
+smoke generation from token 1, 3 steps: [5297, 11, 314]
