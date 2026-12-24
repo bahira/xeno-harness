@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    name: selftest (${{ matrix.os }}, py${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Selftest (26 hermetic checks)
+        run: python -m xeno_harness selftest
+      - name: Unit tests (stdlib unittest)
+        run: python -m unittest discover -s tests -v
+
+  quick-pinned:
+    name: quick profile at pinned SHAs (ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch repos needed by quick profile at pinned SHAs
+        run: python tools/checkout_pinned.py --profile quick --dest repos
+      - name: Run quick profile
+        run: python -m xeno_harness run --profile quick --repos-dir repos --receipt receipts/ci-quick.json
+      - name: Verify receipt
+        run: python -m xeno_harness verify receipts/ci-quick.json --require-pass
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-quick-receipt
+          path: receipts/ci-quick.json

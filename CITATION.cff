@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use xeno-harness, please cite it as below."
+title: "xeno-harness: deterministic CPU control plane for the XENO ecosystem"
+type: software
+version: 0.1.0
+date-released: 2026-12-24
+license: MIT
+authors:
+  - family-names: "Abdel-Aal"
+    given-names: "Romain"
+    alias: "bahira"
+repository-code: "https://github.com/bahira/xeno-harness"
+url: "https://github.com/bahira/xeno-harness"
+keywords:
+  - XENO
+  - XPv4
+  - BF16
+  - reproducibility
+  - benchmark
+  - receipt
+  - harness
+abstract: >-
+  Pure-stdlib Python control plane that pins 91 XENO-ecosystem repositories to
+  default-branch commit SHAs, runs existing proof scripts as declarative gates
+  with explicit expectations, and emits canonical SHA-256 receipts.

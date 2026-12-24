@@ -1,0 +1,107 @@
+{
+  "schema": "xeno-harness.gates.v1",
+  "note": "Every gate maps to an existing, deterministic entry point in a pinned XENO repo. No gate re-implements a proof: the harness standardises execution, expectations and receipts. Profiles: quick = hermetic Python checks; offline = quick + local compiler benches; full = everything (network/model gates only with --allow-network).",
+  "gates": [
+    {
+      "id": "xeno.claims_replay",
+      "repo": "xeno",
+      "title": "Docs-to-manifest claim drift (9 pinned headline numbers)",
+      "why": "Every headline number cited in xeno docs must still equal the value committed in docs/data/claims_*.json.",
+      "cmd": ["{python}", "scripts/claims_replay.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "claims_replay: \\d+/\\d+ checks passed"
+      },
+      "timeout_s": 120,
+      "needs": ["python"],
+      "tags": ["claims", "docs", "deterministic", "hermetic"],
+      "profiles": ["quick", "offline", "full"],
+      "source": "bahira/xeno scripts/claims_replay.py + docs/data/claims_*.json"
+    },
+    {
+      "id": "xeno.claims_manifests",
+      "repo": "xeno",
+      "title": "Claims manifest schema, ranges and uniqueness",
+      "why": "Every archived claim must be self-describing, inside its expected_range and use a unique metric id.",
+      "cmd": ["{python}", "tests/test_bench_regression.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "OK: \\d+ claims verified across \\d+ manifest"
+      },
+      "timeout_s": 60,
+      "needs": ["python"],
+      "tags": ["claims", "schema", "deterministic", "hermetic"],
+      "profiles": ["quick", "offline", "full"],
+      "source": "bahira/xeno tests/test_bench_regression.py"
+    },
+    {
+      "id": "xeno-audit-cli.budget_receipt",
+      "repo": "xeno-audit-cli",
+      "title": "Information-budget audit + SHA-256 receipt tamper test",
+      "why": "The audit CLI must sign a canonical SHA-256 receipt and reject a tampered copy.",
+      "cmd": ["{python}", "tests/test_audit_budget.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "PASS: xeno_audit\\.py .*SHA-256 receipt verified"
+      },
+      "timeout_s": 60,
+      "needs": ["python"],
+      "tags": ["receipt", "budget", "deterministic", "hermetic"],
+      "profiles": ["quick", "offline", "full"],
+      "source": "bahira/xeno-audit-cli tests/test_audit_budget.py"
+    },
+    {
+      "id": "xeno-lang.verify_codex",
+      "repo": "xeno-lang",
+      "title": "Codex arithmetic claims (31 exact checks)",
+      "why": "Every machine-checkable arithmetic claim in the XENO/XPv4 codex is recomputed exactly, including a negative control.",
+      "cmd": ["{python}", "bench/verify_codex.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "\\d+/\\d+ checks pass",
+        "output_not_regex": "^\\[FAIL\\]"
+      },
+      "timeout_s": 60,
+      "needs": ["python"],
+      "tags": ["claims", "arithmetic", "deterministic", "hermetic"],
+      "profiles": ["quick", "offline", "full"],
+      "source": "bahira/xeno-lang bench/verify_codex.py"
+    },
+    {
+      "id": "xeno.bench_repro",
+      "repo": "xeno",
+      "title": "XPv4 + Vocab Horizon CPU benches: 0 misses, bit-exact vs oracle",
+      "why": "Compiles and runs the 3 C verification suites and the Python XPv4 integration test; any miss, FAIL or nonzero exit fails the gate.",
+      "cmd": ["bash", "bench_repro.sh"],
+      "cmd_windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "bench_repro.ps1"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "ALL (?:\\d+ )?SUITES VERIFIED - 0 misses, bit-exact vs oracle",
+        "output_not_regex": "NOT VERIFIED|BUILD-FAIL"
+      },
+      "timeout_s": 900,
+      "needs": ["gcc"],
+      "tags": ["bench", "build", "bit-exact", "cpu", "xpv4"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno bench_repro.sh / bench_repro.ps1"
+    },
+    {
+      "id": "xeno-lang.run_bench_rope",
+      "repo": "xeno-lang",
+      "title": "XL kernel parity smoke (rope_f32, 1 trial)",
+      "why": "The XL compiler + C reference must build and report 0 parity failures for a representative kernel; timings are intentionally not asserted.",
+      "cmd": ["{python}", "bench/run_bench.py", "--trials", "1", "--rounds", "1", "--no-native",
+              "--kernel", "rope_f32", "--report", "{tmp}/xeno_lang_results_50.md"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "parity failures: 0",
+        "output_not_regex": "parity failures: [1-9]"
+      },
+      "timeout_s": 300,
+      "needs": ["gcc", "g++"],
+      "tags": ["bench", "build", "parity", "kernel", "xl"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-lang bench/run_bench.py"
+    }
+  ]
+}

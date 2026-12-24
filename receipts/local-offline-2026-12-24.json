@@ -1,0 +1,154 @@
+{
+  "schema": "xeno-harness.receipt.v1",
+  "harness_version": "0.1.0",
+  "profile": "offline",
+  "started_at": "2026-12-24T12:15:33Z",
+  "finished_at": "2026-12-24T12:16:32Z",
+  "duration_s": 59.333,
+  "host": {
+    "platform": "win32",
+    "platform_detail": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64",
+    "python": "3.10.4",
+    "cpu_count": 4
+  },
+  "registry": {
+    "snapshot_date": "2026-12-24",
+    "repos_sha256": "a7874198a7c22564a160d54e39a109ebee59b4a598df8e06b3766cb057ac99a6",
+    "gates_sha256": "59ed851fb0ea676d2547b4d61c8643b65d6c27156e2cc67cf7a0306428509991"
+  },
+  "repos": {
+    "xeno": {
+      "head": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "pin": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "pin_match": true,
+      "dirty": false
+    },
+    "xeno-audit-cli": {
+      "head": "6e5194547a04b38b1705c7e7288939b3c66b494a",
+      "pin": "0a4d83963e9db6cbd9fc4827e0b762a8659dbacd",
+      "pin_match": false,
+      "dirty": false
+    },
+    "xeno-lang": {
+      "head": "b86e349bb8c5ccb79002dc4339f70651b329b1f3",
+      "pin": "9a1173f014d0333e9dba0c567c919b7e00e7b9ba",
+      "pin_match": false,
+      "dirty": true
+    }
+  },
+  "results": [
+    {
+      "gate": "xeno.claims_replay",
+      "title": "Docs-to-manifest claim drift (9 pinned headline numbers)",
+      "repo": "xeno",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.082,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "scripts/claims_replay.py"
+      ],
+      "output_sha256": "ef7f0178fd7c8b54f6c269915d337a2e7897439c8b209e43557bf4e8a58841be",
+      "output_bytes": 773,
+      "matched": "claims_replay: 9/9 checks passed"
+    },
+    {
+      "gate": "xeno.claims_manifests",
+      "title": "Claims manifest schema, ranges and uniqueness",
+      "repo": "xeno",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.083,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "tests/test_bench_regression.py"
+      ],
+      "output_sha256": "9c9970837a9284506479537083917c7ac4659a8dc9a08c29ba66f18e9c2decd1",
+      "output_bytes": 44,
+      "matched": "OK: 18 claims verified across 2 manifest(s)"
+    },
+    {
+      "gate": "xeno-audit-cli.budget_receipt",
+      "title": "Information-budget audit + SHA-256 receipt tamper test",
+      "repo": "xeno-audit-cli",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.398,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "tests/test_audit_budget.py"
+      ],
+      "output_sha256": "cd9c8a2f2654144f700fe8038e79f957752d4d2eefd05f08660cd54ca02e139e",
+      "output_bytes": 74,
+      "matched": "PASS: xeno_audit.py v0.3.0 Information Budget + SHA-256 receipt verified."
+    },
+    {
+      "gate": "xeno-lang.verify_codex",
+      "title": "Codex arithmetic claims (31 exact checks)",
+      "repo": "xeno-lang",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.377,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "bench/verify_codex.py"
+      ],
+      "output_sha256": "eeb3c244aca994289fd3b4436e181709c4b76e9c2f2e004ffde153f55ddf75c5",
+      "output_bytes": 2133,
+      "matched": "31/31 checks pass"
+    },
+    {
+      "gate": "xeno.bench_repro",
+      "title": "XPv4 + Vocab Horizon CPU benches: 0 misses, bit-exact vs oracle",
+      "repo": "xeno",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 26.698,
+      "cmd": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "bench_repro.ps1"
+      ],
+      "output_sha256": "c37e573a62bcc320ef3b3a197d4a369e6fd5293bd040036afceb9abdcf1ce2e2",
+      "output_bytes": 771,
+      "matched": "ALL 4 SUITES VERIFIED - 0 misses, bit-exact vs oracle"
+    },
+    {
+      "gate": "xeno-lang.run_bench_rope",
+      "title": "XL kernel parity smoke (rope_f32, 1 trial)",
+      "repo": "xeno-lang",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 31.69,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "bench/run_bench.py",
+        "--trials",
+        "1",
+        "--rounds",
+        "1",
+        "--no-native",
+        "--kernel",
+        "rope_f32",
+        "--report",
+        "C:\\Users\\Yuri\\AppData\\Local\\Temp\\xeno-harness-molh41pj\\xeno-lang.run_bench_rope/xeno_lang_results_50.md"
+      ],
+      "output_sha256": "f2db03d476af7f3ad33c841e4523508d1ce9b7674d35b15dd9059560c7cc4faf",
+      "output_bytes": 658,
+      "matched": "parity failures: 0"
+    }
+  ],
+  "summary": {
+    "pass": 6,
+    "fail": 0,
+    "skip": 0,
+    "error": 0,
+    "total": 6
+  },
+  "verdict": "PASS",
+  "receipt_sha256": "3346a6f5c6d08a78805cac106a17ac2f1c3a839f10028ae55a663186aebc4e06"
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xeno-harness"
+version = "0.1.0"
+description = "Deterministic CPU control plane for the XENO ecosystem: pinned provenance, executable gates, claim-drift checks and SHA-256 receipts."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Romain Abdel-Aal (bahira)" }]
+keywords = ["xeno", "xpv4", "bf16", "harness", "reproducibility", "benchmark", "receipt", "cpu"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: System :: Benchmark",
+]
+dependencies = []
+
+[project.scripts]
+xeno-harness = "xeno_harness.cli:main"
+
+[tool.setuptools]
+packages = ["xeno_harness"]
+
+[tool.setuptools.package-data]
+xeno_harness = ["registry/*.json"]
