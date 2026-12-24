@@ -8,6 +8,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if importlib.util.find_spec("numpy") is None:
+    raise unittest.SkipTest("numpy is not installed (the harness CI is stdlib-only)")
 _spec = importlib.util.spec_from_file_location("xeno_mini_cpu", ROOT / "tools" / "xeno_mini_cpu.py")
 cpu = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cpu)
