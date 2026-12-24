@@ -46,10 +46,10 @@ timeout), `ERROR` (could not launch), `SKIP` (not runnable). Run verdict:
 `FAIL` if any `FAIL`/`ERROR`, else `PASS` if any `PASS`, else `INCOMPLETE`.
 `run` exits 0 only on `PASS`.
 
-## Current gates (v0.2.0, 51)
+## Current gates (v0.2.0, 59)
 
-Profiles: `quick` = 6 dependency-free Python gates (~1.2 s), `offline` = 49,
-`full` = 51 (the two heavy gates take minutes under load). Observed on
+Profiles: `quick` = 7 dependency-free Python gates (~2 s), `offline` = 57,
+`full` = 59 (the two heavy gates take minutes under load). Observed on
 2026-12-24 on Windows 10 / Python 3.10.4 / MinGW gcc 15.2 / Node 24.13 unless
 stated otherwise.
 
@@ -108,6 +108,16 @@ and reproduced the OT W2 chain.
 - `experiments.feed` (offline/full) → `feed ok: 114 experiments, 10 domains, 3 agents, all reports and README links resolve`.
 - `experiments.marginals` (offline/full) → `all marginals consistent over 114 experiments`.
 - `experiments.pytest` (offline/full; pytest) → `12 passed`.
+
+### Architecture and world models
+
+- `xeno-arch.plato_selftest` (quick/offline/full) → JSON with `"top1_pct": 100.0` in both 16→24 and 24→16 directions and `"tamper_rejected": true`; `.plato` v1 CRC32C verified.
+- `xeno-arch.pytest_pure` (offline/full; pytest) → `7 passed` for the Plato bridge and agentic dataset tests (no AVX-512 or sibling native libraries).
+- `xeno-jepa.native_scalar`, `xeno-jepa.native_avx2` (offline/full; gcc) → `PASS: native projection, two-layer JEPA forward and SIGReg vs scalar oracle`; AVX2 and scalar must agree with the oracle.
+- `xeno-jepa.world_xpv4` (offline/full; gcc) → `pruning 99.61%` with `PASS: XPv4 D=128 world model exact rollout on 5 distributions` and 0 bound violations.
+- `xeno-jepa.native_dispatch` (offline/full; numpy, torch, gcc) → `PASS: native dispatch + codec + world memory`.
+- `xeno-jepa.lie_rollout` (offline/full; numpy, torch) → `PASS S5 clustered: used=48/2048 (97.7% saved)` and `PASS S5 flat: used=1612/2048 (21.3% saved) exact=True`.
+- `xeno-jepa.procrustes_invariance` (offline/full; numpy) → `"top1_invariance": 1.0` and `"xpv4_bounds_preserved": true`.
 
 ### Satellites
 

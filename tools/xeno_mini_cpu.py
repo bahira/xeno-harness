@@ -249,6 +249,56 @@ class Decoder:
         return gen
 
 
+class XvmRR:
+    """CPU emulation of the XVM round-robin pool: K streams share one weight bank.
+
+    Each worker has its own KV cache and token stream; weights are the same
+    read-only dict. There is no VRAM saving to measure on CPU (the bank is
+    already in RAM), so only aggregate/per-worker decode throughput and the
+    all-streams-equal check are reported.
+    """
+
+    def __init__(self, model: dict, workers: int):
+        if workers < 1:
+            raise ValueError("workers must be >= 1")
+        self.workers = [Decoder(model) for _ in range(workers)]
+        self.max_seq = model["header"]["max_seq"]
+
+    def run(self, prompt: list[int], steps: int) -> dict:
+        if len(prompt) > self.max_seq:
+            raise ValueError(f"prompt length {len(prompt)} exceeds max_seq {self.max_seq}")
+        steps = max(1, min(steps, self.max_seq - len(prompt) + 1))
+        next_tok, streams = [], []
+        for w in self.workers:  # prefill, not timed (same as the CUDA engine)
+            logits = None
+            for i, t in enumerate(prompt):
+                logits = w.forward(int(t), i, compute_logits=(i + 1 == len(prompt)))
+            assert logits is not None
+            nxt = int(logits.argmax())
+            next_tok.append(nxt)
+            streams.append([nxt])
+        pos = len(prompt)
+        t0 = time.perf_counter()
+        for _ in range(1, steps):
+            for wi, w in enumerate(self.workers):
+                logits = w.forward(next_tok[wi], pos, compute_logits=True)
+                next_tok[wi] = int(logits.argmax())
+                streams[wi].append(next_tok[wi])
+            pos += 1
+        dt = time.perf_counter() - t0
+        decoded = (steps - 1) * len(self.workers)
+        return {
+            "workers": len(self.workers),
+            "steps": steps,
+            "decoded_tokens": decoded,
+            "seconds": dt,
+            "agg_tok_s": decoded / dt if dt > 0 else 0.0,
+            "per_worker_tok_s": (steps - 1) / dt if dt > 0 else 0.0,
+            "all_match": len({tuple(s) for s in streams}) == 1,
+            "streams": streams,
+        }
+
+
 # ---------------------------------------------------------------- CLI
 
 def parse_tokens(csv: str) -> list[int]:
@@ -289,7 +339,10 @@ def selftest(path: Path) -> int:
     dec = Decoder(model)
     tokens = dec.generate([1], 3)
     print(f"smoke generation from token 1, 3 steps: {tokens}")
-    return 0 if bad == 0 else 1
+    rr = XvmRR(model, 2).run([1], 3)
+    print(f"XVM-RR CPU smoke: workers=2 steps=3 agg_tok_s={rr['agg_tok_s']:.2f} "
+          f"all_match={rr['all_match']} streams={rr['streams']}")
+    return 0 if bad == 0 and rr["all_match"] else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -298,6 +351,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tokens", default="1", help="comma-separated prompt token ids")
     ap.add_argument("--steps", type=int, default=10, help="generated tokens (like the CUDA engine)")
     ap.add_argument("--decode", action="store_true", help="decode ids with a cached GPT-2 tokenizer")
+    ap.add_argument("--xvm-rr", type=int, default=0, metavar="K",
+                    help="emulate the XVM round-robin pool with K streams sharing one weight bank")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
     if args.selftest:
@@ -311,7 +366,19 @@ def main(argv: list[str] | None = None) -> int:
         print("empty prompt tokens", file=sys.stderr)
         return 2
     try:
-        dec = Decoder(load_model(args.model))
+        model = load_model(args.model)
+        if args.xvm_rr > 1:
+            rr = XvmRR(model, args.xvm_rr).run(prompt, max(1, args.steps))
+            print(f"XVM_RR_CPU_STATS: workers={rr['workers']} steps={rr['steps']} "
+                  f"decoded={rr['decoded_tokens']} seconds={rr['seconds']:.3f} "
+                  f"agg_tok_s={rr['agg_tok_s']:.2f} per_worker_tok_s={rr['per_worker_tok_s']:.2f} "
+                  f"all_match={int(rr['all_match'])} "
+                  f"(shared weight bank, per-worker KV; no VRAM metric on CPU)")
+            print("GENERATED_TOKENS worker0: " + ",".join(str(t) for t in rr["streams"][0]))
+            if args.decode:
+                print("GENERATED_TEXT: " + repr(try_decode(rr["streams"][0])))
+            return 0
+        dec = Decoder(model)
         t0 = time.perf_counter()
         gen = dec.generate(prompt, max(1, args.steps))
         dt = time.perf_counter() - t0

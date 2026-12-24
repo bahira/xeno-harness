@@ -3,9 +3,9 @@
   "harness_version": "0.2.0",
   "profile": "offline",
   "jobs": 2,
-  "started_at": "2026-12-24T13:42:57Z",
-  "finished_at": "2026-12-24T13:46:52Z",
-  "duration_s": 234.511,
+  "started_at": "2026-12-24T16:56:17Z",
+  "finished_at": "2026-12-24T17:09:13Z",
+  "duration_s": 776.56,
   "host": {
     "platform": "win32",
     "platform_detail": "Windows-10-10.0.19045-SP0",
@@ -15,8 +15,8 @@
   },
   "registry": {
     "snapshot_date": "2026-12-24",
-    "repos_sha256": "a7874198a7c22564a160d54e39a109ebee59b4a598df8e06b3766cb057ac99a6",
-    "gates_sha256": "e4526d0dcb118960f5b018df3c36ed49b5a902f09ab877e0bb5e8e230d869a0b"
+    "repos_sha256": "4144fb86b20f1f36f213704deb05c9eb36e2aa1c1f34f33c320338cede896162",
+    "gates_sha256": "193fa3a803b217bab094183b5079c268d355793de194dc2814df896da6b3bf1b"
   },
   "repos": {
     "SpearVM": {
@@ -67,6 +67,12 @@
       "pin_match": true,
       "dirty": false
     },
+    "xeno-arch": {
+      "head": "ea8c652c04d0ed4a168f24f1aee93393d572d107",
+      "pin": "ea8c652c04d0ed4a168f24f1aee93393d572d107",
+      "pin_match": true,
+      "dirty": false
+    },
     "xeno-audit-cli": {
       "head": "0a4d83963e9db6cbd9fc4827e0b762a8659dbacd",
       "pin": "0a4d83963e9db6cbd9fc4827e0b762a8659dbacd",
@@ -94,6 +100,12 @@
     "xeno-gwt-swarm-d64": {
       "head": "57701fbccf1c26482204d5e63d30d11b77398788",
       "pin": "57701fbccf1c26482204d5e63d30d11b77398788",
+      "pin_match": true,
+      "dirty": false
+    },
+    "xeno-jepa": {
+      "head": "e7bf7260d372a5b10d5ebadc10bec68818515bd6",
+      "pin": "e7bf7260d372a5b10d5ebadc10bec68818515bd6",
       "pin_match": true,
       "dirty": false
     },
@@ -147,7 +159,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.155,
+      "duration_s": 0.461,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/claims_replay.py"
@@ -162,7 +174,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.154,
+      "duration_s": 0.444,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tests/test_bench_regression.py"
@@ -177,7 +189,7 @@
       "repo": "xeno-audit-cli",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.625,
+      "duration_s": 2.348,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tests/test_audit_budget.py"
@@ -192,7 +204,7 @@
       "repo": "xeno-lang",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.612,
+      "duration_s": 2.414,
       "cmd": [
         "C:\\Python310\\python.exe",
         "bench/verify_codex.py"
@@ -207,7 +219,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 35.366,
+      "duration_s": 80.102,
       "cmd": [
         "powershell",
         "-NoProfile",
@@ -216,7 +228,7 @@
         "-File",
         "bench_repro.ps1"
       ],
-      "output_sha256": "bf6871c80738fac6d8f60a893dcea685cf262bf10209d33801073e592435e2c1",
+      "output_sha256": "611d4d61322353078a0443f38064e39ef7c2a37c08fd41a4f5925f666e503e8b",
       "output_bytes": 771,
       "matched": "ALL 4 SUITES VERIFIED - 0 misses, bit-exact vs oracle"
     },
@@ -226,7 +238,7 @@
       "repo": "xeno-lang",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 53.078,
+      "duration_s": 279.043,
       "cmd": [
         "C:\\Python310\\python.exe",
         "bench/run_bench.py",
@@ -238,10 +250,10 @@
         "--kernel",
         "rope_f32",
         "--report",
-        "C:\\Users\\Yuri\\AppData\\Local\\Temp\\xeno-harness-7szhv5iz\\xeno-lang.run_bench_rope/xeno_lang_results_50.md"
+        "C:\\Users\\Yuri\\AppData\\Local\\Temp\\xeno-harness-vacvff6k\\xeno-lang.run_bench_rope/xeno_lang_results_50.md"
       ],
-      "output_sha256": "132e7234df4c2ea4dff802ac59ade1a1624d2636dcf238942ed7beb58e955a0c",
-      "output_bytes": 657,
+      "output_sha256": "ebf00a8cd7ca9339116c66c8654f12c8cb194c230540060008ba3e00872f2150",
+      "output_bytes": 659,
       "matched": "parity failures: 0"
     },
     {
@@ -250,7 +262,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.338,
+      "duration_s": 0.96,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/xeno_harness/papers.py",
@@ -266,7 +278,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.353,
+      "duration_s": 1.074,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/certified_gate.py",
@@ -282,7 +294,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 10.952,
+      "duration_s": 66.53,
       "cmd": [
         "C:\\Python310\\python.exe",
         "-m",
@@ -290,9 +302,9 @@
         "-q",
         "tests/test_ds41_jewels.py"
       ],
-      "output_sha256": "ff05b45517853df9ac6ba5be28a96dafd1cc2f2a45ec34cb67c754ee2aea02ef",
-      "output_bytes": 796,
-      "matched": "10 passed in 8.53s"
+      "output_sha256": "8d5f688d908bdeb74d915864a33f1c8292a4ac745ffce94e7d9ec8aaafd7125f",
+      "output_bytes": 797,
+      "matched": "10 passed in 37.95s"
     },
     {
       "gate": "xeno.heston_pricing",
@@ -300,13 +312,13 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 14.896,
+      "duration_s": 191.571,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/xeno_heston_pricing.py"
       ],
-      "output_sha256": "bbca2d47738c12d48b0df424694daafb26386fabe4d1f146ef2ce918420ab203",
-      "output_bytes": 348,
+      "output_sha256": "e327efdd5285a74c4946151368a010ed1adff21fcc3ce0b40d60cc97de6a2b0c",
+      "output_bytes": 351,
       "matched": "Asian    = 2.800928  Barrier = 3.021362  Vanilla = 4.192338"
     },
     {
@@ -315,7 +327,7 @@
       "repo": "xen0",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.906,
+      "duration_s": 39.741,
       "cmd": [
         "node",
         "xpv4-core.js"
@@ -330,7 +342,7 @@
       "repo": "xen0",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.424,
+      "duration_s": 3.149,
       "cmd": [
         "node",
         "xen0-lab/m2_compressed.js"
@@ -345,7 +357,7 @@
       "repo": "xen0",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.211,
+      "duration_s": 1.378,
       "cmd": [
         "node",
         "xen0-lab/m3_acquisition.js"
@@ -360,7 +372,7 @@
       "repo": "xen0",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.261,
+      "duration_s": 2.417,
       "cmd": [
         "node",
         "xen0-lab/m4_lifts.js"
@@ -375,12 +387,12 @@
       "repo": "xen0",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 5.407,
+      "duration_s": 40.618,
       "cmd": [
         "node",
         "xen0-lab/m5_verify.js"
       ],
-      "output_sha256": "078cf7b5bfd33618d70a264bf13c70cf22041a97436fadcb2f26e37ac3ada891",
+      "output_sha256": "2b10c16eb9fad3578d77c3e53e9fc3f5e6a25e3a6515b8df6c72b37559cf3fe3",
       "output_bytes": 521,
       "matched": "[M5] PASS"
     },
@@ -390,14 +402,14 @@
       "repo": "xeno-bench",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 6.56,
+      "duration_s": 66.255,
       "cmd": [
         "node",
         "bench_js.mjs"
       ],
-      "output_sha256": "16b2e97e02aceedc0dab5368fa1729c28578efb1ced3df751702eea6ca9a1df5",
+      "output_sha256": "ac93859566099f7deafc6827118d855617caf8922ff2e80f5d5e37ce95fbec4d",
       "output_bytes": 1041,
-      "matched": "XENO T1              577 KiB   3.42 ms       439 exact\nXENO T2              577 KiB   2.82 ms       532 exact\nXENO T0 +reuse       577 KiB   1.56 ms       962 same\nXENO T1 +reuse       577 KiB   1.88 ms       798 same\nXENO T2 +reuse       577 KiB   2.50 ms       600 same\n\nT2 vs raw convert: 0.89x  |"
+      "matched": "XENO T1              577 KiB   4.38 ms       342 exact\nXENO T2              577 KiB   4.70 ms       319 exact\nXENO T0 +reuse       577 KiB   2.82 ms       532 same\nXENO T1 +reuse       577 KiB   3.12 ms       481 same\nXENO T2 +reuse       577 KiB   3.12 ms       481 same\n\nT2 vs raw convert: 0.60x  |"
     },
     {
       "gate": "browser-bot.units",
@@ -405,14 +417,14 @@
       "repo": "browser-bot-mcp",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.402,
+      "duration_s": 2.931,
       "cmd": [
         "node",
         "--test",
         "test/units.test.mjs"
       ],
-      "output_sha256": "f1b023009e9ffe294c3c59d6832facf9f09babcb33267b629f12cb2078ef93fe",
-      "output_bytes": 747,
+      "output_sha256": "f0e2de3561fe49632a31c3c437d549b48c9ac6dc6d72021a7ecbfe4ba27fbc4b",
+      "output_bytes": 748,
       "matched": "ℹ pass 10\nℹ fail 0"
     },
     {
@@ -421,7 +433,7 @@
       "repo": "xeno-showcase",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.157,
+      "duration_s": 1.538,
       "cmd": [
         "C:\\Python310\\python.exe",
         "-c",
@@ -437,7 +449,7 @@
       "repo": "xeno-codex-v8-repro",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 10.735,
+      "duration_s": 118.982,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -446,9 +458,9 @@
         "--win-cflags=-Daligned_alloc(a,b)=malloc(b)",
         "--libs=-lm"
       ],
-      "output_sha256": "b10b6546af5458736bb58eede25cc13ff96b4cda283e629945210bb8b4bd8565",
-      "output_bytes": 1127,
-      "matched": "Step 0 (eps=0.45): W2_eps=55.5882 | max_W2_err=1.01e-06 | max_T_err=5.96e-08 | XPv4=313.78ms (ck=65536=100.00%) vs BF=528.96ms (1.7x)\nStep 1 (eps=0.28): W2_eps=7.0749 | max_W2_err=9.35e-07 | max_T_err=5.96e-08 | XPv4=91.49ms (ck=53474=81.59%) vs BF=522.61ms (5.7x)\nStep 2 (eps=0.16): W2_eps=2.6098 | "
+      "output_sha256": "eacd9f78f5f963b7c5f421dc2a29aec734bbcd94f0ab06be1736cb760a9e52be",
+      "output_bytes": 1133,
+      "matched": "Step 0 (eps=0.45): W2_eps=55.5882 | max_W2_err=1.01e-06 | max_T_err=5.96e-08 | XPv4=628.97ms (ck=65536=100.00%) vs BF=1094.49ms (1.7x)\nStep 1 (eps=0.28): W2_eps=7.0749 | max_W2_err=9.35e-07 | max_T_err=5.96e-08 | XPv4=171.09ms (ck=53474=81.59%) vs BF=1056.75ms (6.2x)\nStep 2 (eps=0.16): W2_eps=2.6098"
     },
     {
       "gate": "xeno-codex-v8-repro.qubo",
@@ -456,7 +468,7 @@
       "repo": "xeno-codex-v8-repro",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 13.99,
+      "duration_s": 114.469,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -465,9 +477,9 @@
         "--win-cflags=-Daligned_alloc(a,b)=malloc(b)",
         "--libs=-lm"
       ],
-      "output_sha256": "0373f825d56c7aef6c30b1a4494cdc062c3336ee2b7461fecc065c64733ef109",
-      "output_bytes": 1067,
-      "matched": "[24Q | 1.678e+07 states] build=1654.1 ms | solve=8.498 ms | E_min=-18.832984 (0x103c10)\n   nodes=1 pruned=0 | batches=1/1 (100.0000%) | pages_open=2772 | chunks_open=1412\n   [24Q BruteForce Verify] bf=899.182 ms | bf_E=-18.832984 (0x103c10) | EXACT_MATCH\n[32Q | 4.295e+09 states] build=1555.8 ms | so"
+      "output_sha256": "97dd80b802ee7b4282eda32160714a83e4d0b5993aec43896538dba238992d5a",
+      "output_bytes": 1071,
+      "matched": "[24Q | 1.678e+07 states] build=16841.0 ms | solve=22.345 ms | E_min=-18.832984 (0x103c10)\n   nodes=1 pruned=0 | batches=1/1 (100.0000%) | pages_open=2772 | chunks_open=1412\n   [24Q BruteForce Verify] bf=1864.535 ms | bf_E=-18.832984 (0x103c10) | EXACT_MATCH\n[32Q | 4.295e+09 states] build=3389.4 ms |"
     },
     {
       "gate": "xeno-codex-v8-repro.schrod",
@@ -475,7 +487,7 @@
       "repo": "xeno-codex-v8-repro",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 12.159,
+      "duration_s": 39.748,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -484,9 +496,9 @@
         "--win-cflags=-Daligned_alloc(a,b)=malloc(b)",
         "--libs=-lm"
       ],
-      "output_sha256": "adff59a8b884a28c2164688c877fb09822db7547a3996e07131101c429cac1cc",
-      "output_bytes": 1232,
-      "matched": "[phi_AB = 0 (Constructive)  ] BF=( 447.350,   27.970) I=  200904.03 (116.76 ms) | XPv4=( 447.350,   27.970) I=  200904.03 (95.637 ms, ck=6668/65536=10.175%) | amp_err=1.39e-09\n[phi_AB = pi/2 (Quadrature) ] BF=( 210.408,  236.963) I=  100423.08 (121.11 ms) | XPv4=( 210.408,  236.963) I=  100423.07 (2"
+      "output_sha256": "05514053f74469e3973a93a0f300bc4781f253b4616977b84afa5ec8839f9b88",
+      "output_bytes": 1234,
+      "matched": "[phi_AB = 0 (Constructive)  ] BF=( 447.350,   27.970) I=  200904.03 (201.67 ms) | XPv4=( 447.350,   27.970) I=  200904.03 (111.758 ms, ck=6668/65536=10.175%) | amp_err=1.39e-09\n[phi_AB = pi/2 (Quadrature) ] BF=( 210.408,  236.963) I=  100423.08 (199.20 ms) | XPv4=( 210.408,  236.963) I=  100423.07 ("
     },
     {
       "gate": "xeno-codex-v8-repro.diff",
@@ -494,7 +506,7 @@
       "repo": "xeno-codex-v8-repro",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 25.402,
+      "duration_s": 35.772,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -503,9 +515,9 @@
         "--win-cflags=-Daligned_alloc(a,b)=malloc(b)",
         "--libs=-lm"
       ],
-      "output_sha256": "3ad2960ac154f70dd9dc37ce46d4d4c91e2cba7b865b150b1c7abd91c9390dbe",
-      "output_bytes": 2276,
-      "matched": "Step  6 | sig=0.32 beta=  9.77 | S= 6.003 Cv=  5.533 | Cos=0.27443 | XPv4=12.959ms (ck= 4096=6.25%) vs BF=211.71ms (16.3x) | rel_err=7.31e-08\nStep  7 | sig=0.24 beta= 17.36 | S= 4.147 Cv=  5.251 | Cos=0.27454 | XPv4=10.135ms (ck= 4096=6.25%) vs BF=235.76ms (23.3x) | rel_err=1.97e-07\nStep  8 | sig=0."
+      "output_sha256": "aa9dbdf58b6a1321ff999d3b5e43628a10ad36005f444d51796dcec1277eceb6",
+      "output_bytes": 2270,
+      "matched": "Step  6 | sig=0.32 beta=  9.77 | S= 6.003 Cv=  5.533 | Cos=0.27443 | XPv4=8.221ms (ck= 4096=6.25%) vs BF=117.94ms (14.3x) | rel_err=7.31e-08\nStep  7 | sig=0.24 beta= 17.36 | S= 4.147 Cv=  5.251 | Cos=0.27454 | XPv4=6.253ms (ck= 4096=6.25%) vs BF=127.74ms (20.4x) | rel_err=1.97e-07\nStep  8 | sig=0.18"
     },
     {
       "gate": "xeno-codex-v8-repro.hyp",
@@ -513,7 +525,7 @@
       "repo": "xeno-codex-v8-repro",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 43.404,
+      "duration_s": 54.757,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -522,9 +534,9 @@
         "--win-cflags=-Daligned_alloc(a,b)=malloc(b)",
         "--libs=-lm"
       ],
-      "output_sha256": "2bc6da99ad1fc40079a19f6bff0560c8d80851eafa773cfd2e6c3eb6631f46ea",
-      "output_bytes": 711,
-      "matched": "8/8 Queries: Top1 Exact=8/8 | Max Einstein-Midpoint Geodesic Error=4.96e-04 | Avg chunks=65536.0/65536 (100.000%) | Avg BF=268.95 ms vs XPv4=169.331 ms (1.6x)\n\n[Tree step_delta=0.45 | max cosh(r)=3.51 (r=1.93) | build=9334.8 ms]\n  8/8 Queries: Top1 Exact=8/8 | Max Einstein-Midpoint Geodesic Error=1."
+      "output_sha256": "7c9e5c7d670f8359db15fde03d15b0867c7884133faa0261f6c3be2ee5e4aafd",
+      "output_bytes": 713,
+      "matched": "8/8 Queries: Top1 Exact=8/8 | Max Einstein-Midpoint Geodesic Error=4.96e-04 | Avg chunks=65536.0/65536 (100.000%) | Avg BF=232.16 ms vs XPv4=132.891 ms (1.7x)\n\n[Tree step_delta=0.45 | max cosh(r)=3.51 (r=1.93) | build=14538.5 ms]\n  8/8 Queries: Top1 Exact=8/8 | Max Einstein-Midpoint Geodesic Error=1"
     },
     {
       "gate": "omega-inference.unittest",
@@ -535,7 +547,7 @@
       },
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 22.903,
+      "duration_s": 29.213,
       "cmd": [
         "C:\\Python310\\python.exe",
         "-m",
@@ -544,9 +556,9 @@
         "-s",
         "tests"
       ],
-      "output_sha256": "d397758d40acb09456b0e6506396e61068dd8d63d52f96fc8eedbe5f7fae15d3",
+      "output_sha256": "c06a572655cd51f35ccadbff8ad8e42e902723093921278fbbbf161926b0f8b0",
       "output_bytes": 127,
-      "matched": "Ran 27 tests in 22.328s\n\nOK"
+      "matched": "Ran 27 tests in 28.081s\n\nOK"
     },
     {
       "gate": "omega-inference.microbench_reads",
@@ -557,7 +569,7 @@
       },
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 45.149,
+      "duration_s": 84.666,
       "cmd": [
         "C:\\Python310\\python.exe",
         "benchmarks/core_microbench.py",
@@ -565,8 +577,8 @@
         "benchmarks/core_baseline.json",
         "--check"
       ],
-      "output_sha256": "8fa8943250fd1cbd7c040f180524e13980cb5b2e44788413a0df3c67209b4ee7",
-      "output_bytes": 2579,
+      "output_sha256": "df2e80b268499224479484f5c9fe3e36bd743b1131fa34aca6a3c5dc75ae2295",
+      "output_bytes": 2582,
       "matched": "vs baseline:"
     },
     {
@@ -575,16 +587,16 @@
       "repo": "kernel-forge",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 18.426,
+      "duration_s": 44.947,
       "cmd": [
         "C:\\Python310\\python.exe",
         "-m",
         "pytest",
         "-q"
       ],
-      "output_sha256": "5d30fda64e45ed142f86e8d58f6d7c9d362f509ec8e9476ba0e7fb1f671a3a47",
+      "output_sha256": "cb564a1bf2262e6533ad5982d8d58c71adfac9de89aa89421fb970b302cd41cd",
       "output_bytes": 797,
-      "matched": "31 passed in 16.75s"
+      "matched": "31 passed in 38.87s"
     },
     {
       "gate": "brainlab.gate_demo",
@@ -592,7 +604,7 @@
       "repo": "brainlab",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.493,
+      "duration_s": 1.082,
       "cmd": [
         "C:\\Python310\\python.exe",
         "gate.py",
@@ -608,7 +620,7 @@
       "repo": "brainlab",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.708,
+      "duration_s": 0.677,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tests_xpv4.py"
@@ -623,7 +635,7 @@
       "repo": "brainlab",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 3.167,
+      "duration_s": 2.759,
       "cmd": [
         "C:\\Python310\\python.exe",
         "-m",
@@ -633,9 +645,9 @@
         "tests_data_hygiene_gate.py",
         "tests_loop_retrofit_gate.py"
       ],
-      "output_sha256": "4c5de9db7cb64fd7157684b403645e3677670b7b4a07e4690808eeffd0b80bae",
+      "output_sha256": "43108a63d5e2510cbf9411ab7f512109f7838bc5d37a4d54209f9a170b8a98e4",
       "output_bytes": 796,
-      "matched": "29 passed in 0.82s"
+      "matched": "29 passed in 0.73s"
     },
     {
       "gate": "experiments.feed",
@@ -643,7 +655,7 @@
       "repo": "experiments",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 6.919,
+      "duration_s": 6.802,
       "cmd": [
         "C:\\Python310\\python.exe",
         "docs/check_feed.py"
@@ -658,7 +670,7 @@
       "repo": "experiments",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.335,
+      "duration_s": 0.264,
       "cmd": [
         "C:\\Python310\\python.exe",
         "docs/marginals.py"
@@ -673,7 +685,7 @@
       "repo": "experiments",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 14.005,
+      "duration_s": 47.539,
       "cmd": [
         "C:\\Python310\\python.exe",
         "-m",
@@ -681,9 +693,9 @@
         "-q",
         "tests"
       ],
-      "output_sha256": "fd199c6d97bc38e5a6c3290f945423ec29dd024121bc14f65abb7a67a576b982",
+      "output_sha256": "f6831e688db808e3584a0dca7c915857fc35f06c361c2a6b62af75ac894ab9c7",
       "output_bytes": 797,
-      "matched": "12 passed in 11.08s"
+      "matched": "12 passed in 39.68s"
     },
     {
       "gate": "xeno-dna.trinity",
@@ -691,7 +703,7 @@
       "repo": "xeno-dna",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 45.832,
+      "duration_s": 58.725,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -702,9 +714,9 @@
         "--timeout",
         "600"
       ],
-      "output_sha256": "7a7096cbb475dc9c53af4ef3fd2b5608e0b6f85f44c04eda7dfeee4c292572eb",
-      "output_bytes": 731,
-      "matched": "[MONDE 1 - XENO-DNA-HEAL] 98376 nt DNA (0 homopol=OK, GC=49.9%) -> DNA-to-exec=973 (exp 973) | 40/40 mutations healed (FP=0, maxErr=2.38e-07)\n[MONDE 2 - XENO-OLAP-16G] 4,294,967,296 rows (16.00 GiB) -> 1147.65 MiB IN-RAM (7.00%, x14.3) in 36.04 s | memcmp errs=0\n                          SQL WHERE v"
+      "output_sha256": "e0d9e3777826f4e355009231ebc67d1bd66ff20cd8081d17561f746a966aedcf",
+      "output_bytes": 730,
+      "matched": "[MONDE 1 - XENO-DNA-HEAL] 98376 nt DNA (0 homopol=OK, GC=49.9%) -> DNA-to-exec=973 (exp 973) | 40/40 mutations healed (FP=0, maxErr=2.38e-07)\n[MONDE 2 - XENO-OLAP-16G] 4,294,967,296 rows (16.00 GiB) -> 1147.65 MiB IN-RAM (7.00%, x14.3) in 34.66 s | memcmp errs=0\n                          SQL WHERE v"
     },
     {
       "gate": "xeno-moe.zerocopy",
@@ -712,7 +724,7 @@
       "repo": "xeno-moe",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 15.08,
+      "duration_s": 12.38,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -722,9 +734,9 @@
         "--timeout",
         "180"
       ],
-      "output_sha256": "7f8dca594fc0b3e4e8c4d015c78f8cbc91cb1980099b6df0fd696d223de133e3",
-      "output_bytes": 328,
-      "matched": "[#7 ZeroCopy-MoE 8x8MiB=64MiB] T0_Pinned=16MiB (25%) | Top2_Match=2/2 EXACT (#5,#2) | RawAll8=14.00 ms vs ZeroCopyMoE=11.00 ms (1.27x speedup, best of 5 after warm-up!)"
+      "output_sha256": "27f15987c95b3aefdf99e678cab395b569ba24616f9a8903468a2f22ab905958",
+      "output_bytes": 326,
+      "matched": "[#7 ZeroCopy-MoE 8x8MiB=64MiB] T0_Pinned=16MiB (25%) | Top2_Match=2/2 EXACT (#5,#2) | RawAll8=5.00 ms vs ZeroCopyMoE=6.00 ms (0.83x speedup, best of 5 after warm-up!)"
     },
     {
       "gate": "xeno-quantum.top20",
@@ -732,7 +744,7 @@
       "repo": "xeno-quantum",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 26.592,
+      "duration_s": 24.68,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -743,9 +755,9 @@
         "--timeout",
         "300"
       ],
-      "output_sha256": "c6eed0df63654a14d3e19c9335b23e33333b516f43e4973accc37cb89d3eab0d",
-      "output_bytes": 2591,
-      "matched": "20/20 MIRACLES COMPLETE IN 10.29 s | PEAK OS RAM VmHWM = 98.9 MiB | EXIT RC = 0"
+      "output_sha256": "4820bc1d19f5aa1dc9cf9528c954e2f456c56565a9d2a138c19fc6ee68e29ed7",
+      "output_bytes": 2590,
+      "matched": "20/20 MIRACLES COMPLETE IN 9.10 s | PEAK OS RAM VmHWM = 101.4 MiB | EXIT RC = 0"
     },
     {
       "gate": "xeno-gwt-swarm-d64.irls",
@@ -753,7 +765,7 @@
       "repo": "xeno-gwt-swarm-d64",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 3.164,
+      "duration_s": 2.386,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -763,7 +775,7 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "8ab240154096def53ad53d3980c99e6b67fd8efafe00e2900227b1cdf9f4fa61",
+      "output_sha256": "64c3c9a815c09c1c718bd6d3429e3286e7fdc0f23809eeff46eb6262d2305e75",
       "output_bytes": 489,
       "matched": "Robust IRLS (6x Cauchy): s=1.7495 | cos(R, R_true)=0.99997\nMean IRLS weight: inliers=0.869 outliers=0.000 (outliers kept >0.5: 0/25)\n4-observer GWT: solo mean=0.4550 best=0.5026 | workspace(4 loops)=0.7626\nRESULT: PASS"
     },
@@ -773,7 +785,7 @@
       "repo": "xeno-selfspec",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 4.596,
+      "duration_s": 7.11,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -783,9 +795,9 @@
         "--timeout",
         "180"
       ],
-      "output_sha256": "0758dbe2b3fc979a02d818facf59d882a8915fd8c14b7e5de043a850954897ae",
+      "output_sha256": "f550a90a90368fb1e15a3cd4ead2f4ebfb2b32268b33364b13c945f194e95454",
       "output_bytes": 544,
-      "matched": "[XENO-Unified-4K | Adam v (>=0)      ] Ratio=66.66% | Tiles(Top7=0, v7=0, v6=2048) | Enc=0.09 GB/s | Dec=1.29 GB/s | memcmp=OK (0)\n[XENO-Unified-4K | ReLU (50% zero)   ] Ratio=43.23% | Tiles(Top7=0, v7=0, v6=2048) | Enc=0.10 GB/s | Dec=1.20 GB/s | memcmp=OK (0)"
+      "matched": "[XENO-Unified-4K | Adam v (>=0)      ] Ratio=66.66% | Tiles(Top7=0, v7=0, v6=2048) | Enc=0.05 GB/s | Dec=0.76 GB/s | memcmp=OK (0)\n[XENO-Unified-4K | ReLU (50% zero)   ] Ratio=43.23% | Tiles(Top7=0, v7=0, v6=2048) | Enc=0.06 GB/s | Dec=0.84 GB/s | memcmp=OK (0)"
     },
     {
       "gate": "xeno-prototypes.p01_encoder",
@@ -793,7 +805,7 @@
       "repo": "xeno-prototypes",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 3.26,
+      "duration_s": 5.126,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -803,9 +815,9 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "f29189710af9f1249aa4706d66d3e18bfce302dd7247cee8d2cb2e3f23b07597",
-      "output_bytes": 299,
-      "matched": "[#1 Repo-Forge AVX2 Encoder (32 MiB)] Scalar=2.10 GB/s vs AVX2=8.39 GB/s (4.00x speedup!) | exc=2465 | memcmp=OK (0)"
+      "output_sha256": "09cf4e3745fdd6145fb6b40ef284518645757ad4cd5728b2431b7726c1c3b35f",
+      "output_bytes": 300,
+      "matched": "[#1 Repo-Forge AVX2 Encoder (32 MiB)] Scalar=1.29 GB/s vs AVX2=11.18 GB/s (8.67x speedup!) | exc=2465 | memcmp=OK (0)"
     },
     {
       "gate": "xeno-prototypes.p02_ddp",
@@ -813,7 +825,7 @@
       "repo": "xeno-prototypes",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 2.897,
+      "duration_s": 4.228,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -823,9 +835,9 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "febdb3fa2a1e810961cb07759fa7aec49b7d8ddb7d5b17de5ae235d1ef688706",
-      "output_bytes": 311,
-      "matched": "[#2 DDP-GradSync 32 MiB] Ratio=75.05% (exc=3913) | Enc=13.00 ms, Dec=7.00 ms | 10GbE AllReduce: Raw=26.84 ms vs XENO=40.15 ms (0.67x!) | memcmp=OK (0)"
+      "output_sha256": "89848fd7569003a24513206a37d51cb1c4ee64f7412c8d9397c74a674292fed5",
+      "output_bytes": 312,
+      "matched": "[#2 DDP-GradSync 32 MiB] Ratio=75.05% (exc=3913) | Enc=28.00 ms, Dec=13.00 ms | 10GbE AllReduce: Raw=26.84 ms vs XENO=61.15 ms (0.44x!) | memcmp=OK (0)"
     },
     {
       "gate": "xeno-prototypes.p03_voice_shield",
@@ -833,7 +845,7 @@
       "repo": "xeno-prototypes",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.792,
+      "duration_s": 1.069,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -843,7 +855,7 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "d8541905906e34ed09268c29e0336ed56f95deebb8616b1c60c3623bbc5902d3",
+      "output_sha256": "d55f3eb317cd141f388cf03d482c18470ed4ca5f373c3ea71ae16af5ea0cd16d",
       "output_bytes": 309,
       "matched": "[#3 Adversarial-Voice-Shield] Scrubbed=20/20 (FP=0) | CleanSamplesBitExact=YES | SNR: Attacked=46.4 dB -> Sanitized=169.0 dB"
     },
@@ -853,7 +865,7 @@
       "repo": "xeno-prototypes",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 1.856,
+      "duration_s": 3.408,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -863,9 +875,9 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "ba047e1cc978fc544bf30bddcf8f2acbe39f245ca8edc80de7c499ff876bccb1",
+      "output_sha256": "bcf8dd4b8ab8ba0fabcb97a9a90a354e43c066ccc92d32f91a23797ccb99e5d5",
       "output_bytes": 283,
-      "matched": "[#4 Fractal-L1-tANS (4x8KiB=32KiB L1)] Global_tANS=55.96% vs Fractal_4Table=31.34% | Dec=440.8 MiB/s | memcmp=OK (0)"
+      "matched": "[#4 Fractal-L1-tANS (4x8KiB=32KiB L1)] Global_tANS=55.96% vs Fractal_4Table=31.34% | Dec=233.4 MiB/s | memcmp=OK (0)"
     },
     {
       "gate": "xeno-prototypes.p05_bidir_tans",
@@ -873,7 +885,7 @@
       "repo": "xeno-prototypes",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 2.218,
+      "duration_s": 4.101,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -883,7 +895,7 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "b08ad7125806e79ae90dce00699942c1a21cacbda13eb3220bb38395146d07fc",
+      "output_sha256": "4d1e02bf1e4e55eb2ab68e919a14222eeed8b04285a0b1044d76c88a060637d7",
       "output_bytes": 315,
       "matched": "[#5 Bidirectional-tANS (1-Byte Mid-Burst Error)] 1-Way Recovery=54.4% (2175/4000 B) vs BiDir-Segmented=93.8% (3750/4000 B, isolated 1/16 seg!)"
     },
@@ -893,7 +905,7 @@
       "repo": "xeno-prototypes",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 1.891,
+      "duration_s": 3.135,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -903,7 +915,7 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "5233753f9746603773807f3a97cb1f9b7a3088e6d41c562546b44248248915ed",
+      "output_sha256": "e27490377f7b201d428f31333f5a19434de2f5c71b646e17023c7687f8eeda3f",
       "output_bytes": 308,
       "matched": "[#6 Piggyback-Telemetry (256B Hidden, 0B Header)] Comp=60.53% | SensorSNR=151.1 dB | TelemetryMatch=100% EXACT | Stream_memcmp=OK (0)"
     },
@@ -913,7 +925,7 @@
       "repo": "xeno-prototypes",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.853,
+      "duration_s": 1.548,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -923,7 +935,7 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "448fa3aea9d08d57676f5f5a7b4941e9101fc7e44d795a1e70c41ca7b531072a",
+      "output_sha256": "a160226c8ef9e7e3de8f1054b91d3bee528f58aae1b9032866f9a23c0859a019",
       "output_bytes": 284,
       "matched": "[#7 KV-Semantic-Eviction (64K->4K Budget)] FIFO_Recall@10=0/10 (0%) vs XENO_ExpNorm_Recall@10=10/10 (100%!)"
     },
@@ -933,7 +945,7 @@
       "repo": "xeno-prototypes",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 2.303,
+      "duration_s": 3.932,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -943,9 +955,9 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "51edc7d013a3f7fedec4f7293fd50da516bba1c5b48f5ea22e043b3ee8194435",
+      "output_sha256": "dfd471111ecb012a1a7e94daa78922dcc3d1433f4a40243cb2fad76ea14c3605",
       "output_bytes": 302,
-      "matched": "[#9 3DGS-1M-Splats Packer] Raw=28.00 MB -> Top7-3Bit=20.44 MB (73.00%) | Enc=31.00 ms | Dec(vmovntdq)=4.00 ms (7.00 GB/s) | memcmp=OK (0)"
+      "matched": "[#9 3DGS-1M-Splats Packer] Raw=28.00 MB -> Top7-3Bit=20.44 MB (73.00%) | Enc=54.00 ms | Dec(vmovntdq)=5.00 ms (5.60 GB/s) | memcmp=OK (0)"
     },
     {
       "gate": "xeno-prototypes.p10_subbotin",
@@ -953,7 +965,7 @@
       "repo": "xeno-prototypes",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 2.017,
+      "duration_s": 3.421,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -963,9 +975,9 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "8059f28038d26758d8e48ca24f0b884db33d56b153667493f9717c61b31861f1",
-      "output_bytes": 310,
-      "matched": "[#10 Subbotin-8Way-SIMD (4M syms)] Ratio=38.09% | Enc: 1W=133.3 vs 8W=100.0 MiB/s | Dec: 1W=31.5 vs 8W=58.0 MiB/s (1.84x) | memcmp=OK (0)"
+      "output_sha256": "6adfcdd914947067b1496d2410337353db4d68a17d092e262ab8e1266a238c43",
+      "output_bytes": 308,
+      "matched": "[#10 Subbotin-8Way-SIMD (4M syms)] Ratio=38.09% | Enc: 1W=88.9 vs 8W=54.1 MiB/s | Dec: 1W=20.1 vs 8W=28.8 MiB/s (1.43x) | memcmp=OK (0)"
     },
     {
       "gate": "xeno.schrodinger_flow",
@@ -973,14 +985,14 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 3.492,
+      "duration_s": 7.201,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/xeno_schrodinger_flow.py"
       ],
-      "output_sha256": "b0cf69578a7f7e6534f36fe2b5489c17bd82c44c622049f55a911c54c34e3ceb",
+      "output_sha256": "53c5da111dbb153f5419bb1b5fb0d85656122dc161c025609b31704d87a89840",
       "output_bytes": 974,
-      "matched": "N=65536 D=16 chunks=4096\n  sigma       Neff brute Neff  chunks%    D* err   lnZ err     S err      ms\n  0.250   10511.19   10511.19   100.00  5.00e-16  0.00e+00  1.78e-15   212.7\n  0.120     610.47     610.47    37.67  6.66e-16  0.00e+00  1.78e-15    95.4\n  0.060       6.54       6.54    21.44  2.66"
+      "matched": "N=65536 D=16 chunks=4096\n  sigma       Neff brute Neff  chunks%    D* err   lnZ err     S err      ms\n  0.250   10511.19   10511.19   100.00  5.00e-16  0.00e+00  1.78e-15   379.9\n  0.120     610.47     610.47    37.67  6.66e-16  0.00e+00  1.78e-15   156.1\n  0.060       6.54       6.54    21.44  2.66"
     },
     {
       "gate": "xeno-papers.audit",
@@ -988,7 +1000,7 @@
       "repo": "xeno-papers",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.18,
+      "duration_s": 0.258,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/xeno_harness/papers.py",
@@ -1004,7 +1016,7 @@
       "repo": "SpearVM",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 1.98,
+      "duration_s": 3.451,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
@@ -1013,18 +1025,154 @@
         "--timeout",
         "120"
       ],
-      "output_sha256": "fdc8fbeaa6a4033b7cc9aeef4b3b286f7922c0bd04436a354fc3f9a036f02c90",
+      "output_sha256": "b9a63e43fdf254207f4e02a15d75e48860319235f52ac912db07297679e92608",
       "output_bytes": 606,
       "matched": "=== TOUS PASS (0 echec(s)) ==="
+    },
+    {
+      "gate": "xeno-jepa.native_scalar",
+      "title": "Native JEPA projection + two-layer forward vs scalar oracle (scalar build)",
+      "repo": "xeno-jepa",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 1.727,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
+        "core/xeno_jepa.c",
+        "tests/test_jepa_native.c",
+        "--cflags=-std=c99 -O2 -Wall -Wextra -Werror",
+        "--libs=-lm"
+      ],
+      "output_sha256": "196f5c9b3048bf8145d8b0da51b5cbe253f4e84349105d6133a2fd812dececa0",
+      "output_bytes": 229,
+      "matched": "PASS: native projection, two-layer JEPA forward and SIGReg vs scalar oracle"
+    },
+    {
+      "gate": "xeno-jepa.native_avx2",
+      "title": "Native JEPA projection + two-layer forward vs scalar oracle (AVX2 build)",
+      "repo": "xeno-jepa",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 3.467,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
+        "core/xeno_jepa.c",
+        "tests/test_jepa_native.c",
+        "--cflags=-std=c99 -O2 -Wall -Wextra -Werror -mavx2",
+        "--libs=-lm"
+      ],
+      "output_sha256": "25b28099b65872b94f0fae4ceedf39e8001c7697bb09158c6f71b6ee88ec4e9e",
+      "output_bytes": 236,
+      "matched": "PASS: native projection, two-layer JEPA forward and SIGReg vs scalar oracle"
+    },
+    {
+      "gate": "xeno-jepa.world_xpv4",
+      "title": "XPv4 D=128 world-memory exact rollout",
+      "repo": "xeno-jepa",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 9.101,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "C:\\Users\\Yuri\\Documents\\xeno-harness/tools/cc_run.py",
+        "tests/test_xpv4_world.c",
+        "--cflags=-std=c99 -O2 -Wall -Wextra -mavx2 -mfma",
+        "--libs=-lm"
+      ],
+      "output_sha256": "954f2a1a7e46d0b9cfe72f29f0b877a948fd8aabb18cc0a57dac8ed2a27fcd92",
+      "output_bytes": 606,
+      "matched": "[clustered  ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0 | pruning 99.61%\n[uniform    ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0 | pruning 0.00%\n[heavy-tail ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0 | pruning 0.00%\n[sparse     ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0"
+    },
+    {
+      "gate": "xeno-jepa.native_dispatch",
+      "title": "Python parity, native dispatch, BF16 codec and world memory",
+      "repo": "xeno-jepa",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 8.94,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "tests/test_native_dispatch.py"
+      ],
+      "output_sha256": "351c40d162a212e6ea1cd624c6d87eaa02dce3c15a8195ecb3505f995c3235dc",
+      "output_bytes": 291,
+      "matched": "PASS: native dispatch + codec + world memory"
+    },
+    {
+      "gate": "xeno-jepa.lie_rollout",
+      "title": "SO(3) Lie transport and certified rollout",
+      "repo": "xeno-jepa",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.596,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "tests/test_lie_and_rollout.py"
+      ],
+      "output_sha256": "b5a6dbd9979fb5944dd984646ffa995749d86a8f88258371a2f6e6645861c9b8",
+      "output_bytes": 212,
+      "matched": "PASS S5 clustered: used=48/2048 (97.7% saved) topk=(25, 73, 11)\nPASS S5 flat:      used=1612/2048 (21.3% saved) exact=True"
+    },
+    {
+      "gate": "xeno-jepa.procrustes_invariance",
+      "title": "Procrustes O(128) + XPv4 invariance self-test",
+      "repo": "xeno-jepa",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.968,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "tools/procrustes_xpv4_invariance.py",
+        "--self-test"
+      ],
+      "output_sha256": "71a4fdffeba58399e82c85ae9398bfb004773d32df9d447714eee99e771a201c",
+      "output_bytes": 526,
+      "matched": "\"top1_invariance\": 1.0,\n    \"topk_recall\": 1.0,\n    \"max_dot_abs_err\": 0.0,\n    \"xpv4_bounds_preserved\": true"
+    },
+    {
+      "gate": "xeno-arch.plato_selftest",
+      "title": "Plato's Key rectangular Procrustes + .plato v1 tamper test",
+      "repo": "xeno-arch",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.762,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "tools/plato_donor_bridge.py",
+        "--selftest"
+      ],
+      "output_sha256": "2c128e4aad92758339a0cfcfc1798382dacd17afbab584d408b860d060c714af",
+      "output_bytes": 540,
+      "matched": "\"top1_pct\": 100.0,\n    \"control_raw_top1_pct\": 6.25,\n    \"plato_bytes\": 1760,\n    \"crc32c\": \"4ef1f18f\",\n    \"tamper_rejected\": true\n  },\n  \"rect_dn_24_to_16\": {\n    \"s_true\": 0.72,\n    \"s_fit\": 0.72,\n    \"orth_err\": 1.5543122344752192e-15,\n    \"heldout_cos\": 1.0,\n    \"top1_pct\": 100.0,\n    \"control_"
+    },
+    {
+      "gate": "xeno-arch.pytest_pure",
+      "title": "Plato bridge and agentic dataset pytest (pure Python)",
+      "repo": "xeno-arch",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 8.279,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_plato_donor_bridge.py",
+        "tests/test_agentic_dataset.py"
+      ],
+      "output_sha256": "4ea24ab3952a469622ba4e03f0995f8d1ef523333e471f0fc548231191d9fe76",
+      "output_bytes": 795,
+      "matched": "7 passed in 5.78s"
     }
   ],
   "summary": {
-    "pass": 49,
+    "pass": 57,
     "fail": 0,
     "skip": 0,
     "error": 0,
-    "total": 49
+    "total": 57
   },
   "verdict": "PASS",
-  "receipt_sha256": "9d3eab52f23fd8bc1ac2914eecfd801923d50a37a3c56653c5793df2b5b665cb"
+  "receipt_sha256": "091d7b29e2f3ec2af1e51f1d251dd6af5153d530c0cda8e3d8d092b2a9136e68"
 }

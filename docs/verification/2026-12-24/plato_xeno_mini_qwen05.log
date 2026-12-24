@@ -1,0 +1,23 @@
+{
+  "xeno_model": "xeno_mini.xeno",
+  "donor": "Qwen/Qwen2.5-0.5B-Instruct",
+  "d_xeno": 640,
+  "d_donor": 896,
+  "shared_vocab_tokens": 42257,
+  "anchors_fit": 3276,
+  "anchors_eval": 820,
+  "scale_s": 0.133423,
+  "orth_err": 1.1102230246251565e-15,
+  "heldout_mean_cosine": 0.27029,
+  "top1_hits": 3,
+  "top1_pct": 0.366,
+  "top10_hits": 26,
+  "top10_pct": 3.171,
+  "control_raw_top1_pct": 0.244,
+  "plato_bytes": 2299968,
+  "crc32c": "9c259c5c",
+  "tamper_rejected": true,
+  "reloaded_dims_match": true,
+  "fit_seconds": 0.82,
+  "total_seconds": 21.3
+}

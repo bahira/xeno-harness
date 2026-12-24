@@ -1,0 +1,74 @@
+01/57 PASS xeno.claims_replay                        0.35s (wall    0.4s) claims_replay: 9/9 checks passed
+02/57 PASS xeno.claims_manifests                     0.40s (wall    0.4s) OK: 18 claims verified across 2 manifest(s)
+03/57 PASS xeno-audit-cli.budget_receipt             1.76s (wall    1.8s) PASS: xeno_audit.py v0.3.0 Information Budget + SHA-256 receipt verified.
+04/57 PASS xeno-lang.verify_codex                    1.42s (wall    1.4s) 31/31 checks pass
+05/57 PASS xeno.bench_repro                         98.28s (wall   98.3s) ALL 4 SUITES VERIFIED - 0 misses, bit-exact vs oracle
+06/57 PASS xeno-lang.run_bench_rope                159.39s (wall  159.4s) parity failures: 0
+07/57 PASS xeno.papers_audit                         0.51s (wall    0.5s) papers audit: PASS (0 problem(s))
+08/57 PASS xeno.certified_gate_demo                  0.64s (wall    0.6s) pure noise     certificate=UNCERTIFIED  bootstrap 95% mean(A-B) = [-0.035, +0.190]
+09/57 PASS xeno.ds41_jewels                         14.12s (wall   14.1s) 10 passed in 11.19s
+10/57 PASS xeno.heston_pricing                      31.26s (wall   31.3s) Asian    = 2.800928  Barrier = 3.021362  Vanilla = 4.192338
+11/57 PASS xen0.core                                 1.12s (wall    1.1s) [selftest] PASS
+12/57 PASS xen0.m2                                   0.70s (wall    0.7s) [M2] K=16 exact match | bytesRead=329813 B / 993076 B  decode ratio=0.332 | chunks 143/512
+13/57 PASS xen0.m3                                   0.25s (wall    0.3s) [M3] mean cost-to-certify : ratio 5.74 | impact 5.98 | random 7.02 | ratio wins 204/300
+[M
+14/57 PASS xen0.m4                                   0.24s (wall    0.2s) all lifting certificates PASS
+15/57 PASS xen0.m5                                   6.00s (wall    6.0s) [M5] PASS
+16/57 PASS xeno-bench.js_codec                      10.20s (wall   10.2s) XENO T1              577 KiB   4.06 ms       369 exact
+XENO T2              577 KiB   4.06
+17/57 PASS browser-bot.units                         0.62s (wall    0.6s) ℹ pass 10
+ℹ fail 0
+18/57 PASS xeno-showcase.validate                    0.23s (wall    0.2s) All required files and local links resolve.
+19/57 PASS xeno-codex-v8-repro.ot                   31.65s (wall   31.7s) Step 0 (eps=0.45): W2_eps=55.5882 | max_W2_err=1.01e-06 | max_T_err=5.96e-08 | XPv4=698.78
+20/57 PASS xeno-codex-v8-repro.qubo                 75.15s (wall   75.2s) [24Q | 1.678e+07 states] build=7749.9 ms | solve=30.353 ms | E_min=-18.832984 (0x103c10)
+ 
+21/57 PASS xeno-codex-v8-repro.schrod               19.04s (wall   19.1s) [phi_AB = 0 (Constructive)  ] BF=( 447.350,   27.970) I=  200904.03 (157.20 ms) | XPv4=( 4
+22/57 PASS xeno-codex-v8-repro.diff                 34.66s (wall   34.7s) Step  6 | sig=0.32 beta=  9.77 | S= 6.003 Cv=  5.533 | Cos=0.27443 | XPv4=80.600ms (ck= 40
+23/57 PASS xeno-codex-v8-repro.hyp                  48.10s (wall   48.1s) 8/8 Queries: Top1 Exact=8/8 | Max Einstein-Midpoint Geodesic Error=4.96e-04 | Avg chunks=6
+24/57 PASS omega-inference.unittest                 14.93s (wall   14.9s) Ran 27 tests in 14.081s
+
+OK
+25/57 PASS omega-inference.microbench_reads         42.07s (wall   42.1s) vs baseline:
+26/57 PASS kernel-forge.pytest                      32.30s (wall   32.3s) 31 passed in 29.75s
+27/57 PASS brainlab.gate_demo                        0.60s (wall    0.6s) pure noise     certificate=UNCERTIFIED  bootstrap 95% mean(A-B) = [-0.035, +0.190]
+28/57 PASS brainlab.xpv4                             0.74s (wall    0.7s) ALL CHECKS PASS
+29/57 PASS brainlab.pytest_gates                     3.69s (wall    3.7s) 29 passed in 1.01s
+30/57 PASS experiments.feed                          5.81s (wall    5.8s) feed ok: 114 experiments, 10 domains, 3 agents, all reports and README links resolve
+31/57 PASS experiments.marginals                     0.20s (wall    0.2s) all marginals consistent over 114 experiments
+32/57 PASS experiments.pytest                        9.68s (wall    9.7s) 12 passed in 7.55s
+33/57 PASS xeno-dna.trinity                         23.62s (wall   23.6s) [MONDE 1 - XENO-DNA-HEAL] 98376 nt DNA (0 homopol=OK, GC=49.9%) -> DNA-to-exec=973 (exp 97
+34/57 PASS xeno-moe.zerocopy                        40.48s (wall   40.5s) [#7 ZeroCopy-MoE 8x8MiB=64MiB] T0_Pinned=16MiB (25%) | Top2_Match=2/2 EXACT (#5,#2) | RawA
+35/57 PASS xeno-quantum.top20                       33.43s (wall   33.4s) 20/20 MIRACLES COMPLETE IN 8.27 s | PEAK OS RAM VmHWM = 103.9 MiB | EXIT RC = 0
+36/57 PASS xeno-gwt-swarm-d64.irls                   1.87s (wall    1.9s) Robust IRLS (6x Cauchy): s=1.7495 | cos(R, R_true)=0.99997
+Mean IRLS weight: inliers=0.869
+37/57 PASS xeno-selfspec.unified4k                   6.96s (wall    7.0s) [XENO-Unified-4K | Adam v (>=0)      ] Ratio=66.66% | Tiles(Top7=0, v7=0, v6=2048) | Enc=0
+38/57 PASS xeno-prototypes.p01_encoder               5.68s (wall    5.7s) [#1 Repo-Forge AVX2 Encoder (32 MiB)] Scalar=1.05 GB/s vs AVX2=6.71 GB/s (6.40x speedup!) 
+39/57 PASS xeno-prototypes.p02_ddp                   4.81s (wall    4.8s) [#2 DDP-GradSync 32 MiB] Ratio=75.05% (exc=3913) | Enc=19.00 ms, Dec=12.00 ms | 10GbE AllR
+40/57 PASS xeno-prototypes.p03_voice_shield          1.30s (wall    1.3s) [#3 Adversarial-Voice-Shield] Scrubbed=20/20 (FP=0) | CleanSamplesBitExact=YES | SNR: Atta
+41/57 PASS xeno-prototypes.p04_fractal_tans          3.29s (wall    3.3s) [#4 Fractal-L1-tANS (4x8KiB=32KiB L1)] Global_tANS=55.96% vs Fractal_4Table=31.34% | Dec=2
+42/57 PASS xeno-prototypes.p05_bidir_tans            6.96s (wall    7.0s) [#5 Bidirectional-tANS (1-Byte Mid-Burst Error)] 1-Way Recovery=54.4% (2175/4000 B) vs BiD
+43/57 PASS xeno-prototypes.p06_telemetry            13.05s (wall   13.1s) [#6 Piggyback-Telemetry (256B Hidden, 0B Header)] Comp=60.53% | SensorSNR=151.1 dB | Telem
+44/57 PASS xeno-prototypes.p07_kv_eviction           1.16s (wall    1.2s) [#7 KV-Semantic-Eviction (64K->4K Budget)] FIFO_Recall@10=0/10 (0%) vs XENO_ExpNorm_Recall
+45/57 PASS xeno-prototypes.p09_3dgs                  3.22s (wall    3.2s) [#9 3DGS-1M-Splats Packer] Raw=28.00 MB -> Top7-3Bit=20.44 MB (73.00%) | Enc=58.00 ms | De
+46/57 PASS xeno-prototypes.p10_subbotin              2.84s (wall    2.8s) [#10 Subbotin-8Way-SIMD (4M syms)] Ratio=38.09% | Enc: 1W=90.9 vs 8W=63.5 MiB/s | Dec: 1W=
+47/57 PASS xeno.schrodinger_flow                    10.23s (wall   10.2s) N=65536 D=16 chunks=4096
+  sigma       Neff brute Neff  chunks%    D* err   lnZ err     S 
+48/57 PASS xeno-papers.audit                         0.24s (wall    0.2s) papers audit: PASS (0 problem(s))
+49/57 PASS SpearVM.encoding                          2.81s (wall    2.8s) === TOUS PASS (0 echec(s)) ===
+50/57 PASS xeno-jepa.native_scalar                   1.43s (wall    1.4s) PASS: native projection, two-layer JEPA forward and SIGReg vs scalar oracle
+51/57 PASS xeno-jepa.native_avx2                     2.49s (wall    2.5s) PASS: native projection, two-layer JEPA forward and SIGReg vs scalar oracle
+52/57 PASS xeno-jepa.world_xpv4                      6.78s (wall    6.8s) [clustered  ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0 | pruning 99.61%
+[uniform  
+53/57 PASS xeno-jepa.native_dispatch                 6.27s (wall    6.3s) PASS: native dispatch + codec + world memory
+54/57 PASS xeno-jepa.lie_rollout                     0.36s (wall    0.4s) PASS S5 clustered: used=48/2048 (97.7% saved) topk=(25, 73, 11)
+PASS S5 flat:      used=16
+55/57 PASS xeno-jepa.procrustes_invariance           0.48s (wall    0.5s) "top1_invariance": 1.0,
+    "topk_recall": 1.0,
+    "max_dot_abs_err": 0.0,
+    "xpv4_boun
+56/57 PASS xeno-arch.plato_selftest                  0.37s (wall    0.4s) "top1_pct": 100.0,
+    "control_raw_top1_pct": 6.25,
+    "plato_bytes": 1760,
+    "crc32c"
+57/57 PASS xeno-arch.pytest_pure                     7.75s (wall    7.8s) 7 passed in 5.69s
+finished at 17:47:34

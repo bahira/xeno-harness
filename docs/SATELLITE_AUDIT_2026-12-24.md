@@ -13,8 +13,8 @@ expectation.
 
 ## 1. New executable gates (v0.2.0)
 
-45 gates were added on top of the original 6 (51 total; `quick` = 6,
-`offline` = 49, `full` = 51). Highlights:
+53 gates were added on top of the original 6 (59 total; `quick` = 7,
+`offline` = 57, `full` = 59). Highlights:
 
 | Family | Gate(s) | What is asserted |
 |---|---|---|
@@ -58,6 +58,8 @@ expectation.
 | `xeno-selfspec` | `f5ecd59` | `unified4k_selfspec.c` | `Ratio=66.66% … Ratio=43.23% … memcmp=OK` |
 | `xeno-prototypes` | `78b2431` | 9 of 10 `features/*.c` | ratios 75.05 %, 31.34 %, 93.8 %, 60.53 %, 10/10 recall, 73.00 %, 38.09 %, … (`#8` is POSIX-only) |
 | `SpearVM` | `606e29d` | `gcc -O2 -mavx2 -static tests/test_encoding.c` | `=== TOUS PASS (0 echec(s)) ===` |
+| `xeno-arch` | `ea8c652` | `tools/plato_donor_bridge.py --selftest`; pure pytest | `"top1_pct": 100.0` both directions, tamper rejected; `7 passed` |
+| `xeno-jepa` | `e7bf726` | 6 CPU gates (C scalar/AVX2/world, dispatch, Lie/rollout, Procrustes) | JEPA oracle PASS, `99.61%` pruning exact, `97.7%`/`21.3%` rollout savings, invariance receipt |
 
 ### Inspected, not gated (with reason)
 
@@ -97,10 +99,12 @@ expectation.
 
 ## 4. Honest limits
 
-- Executed on Windows only, except a WSL Ubuntu gcc 13.3 cross-check that
-  compiled all five `xeno-codex-v8-repro` programs and reproduced the OT W2
-  chain. POSIX behaviour of the other C gates is therefore plausible, not
-  proven here.
+- Executed on Windows; the full offline profile was also run on WSL Ubuntu
+  (40 PASS, 2 environment failures, 7 node skips in 570.23 s). At that point all
+  20 C gates and prototype #8 passed on Linux, as did `run_bench_rope`.
+  `bench_repro.sh` needed `--rebuild`; its three C suites then passed and only
+  the Python suite failed (no torch in WSL). `brainlab.gate_demo` needs
+  `omega-inference/src` on `PYTHONPATH` in WSL. Node gates were not run on Linux.
 - `xen0.lab_all` and `xeno.mppi_pendulum` are full-profile gates because they
   are the heaviest (minutes under load); their results are recorded in the
   heavy receipt, not re-run on every change.

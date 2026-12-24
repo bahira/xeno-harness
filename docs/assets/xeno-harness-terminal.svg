@@ -1,19 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" role="img" aria-label="xeno-harness quick profile terminal excerpt">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" role="img" aria-label="xeno-harness quick profile terminal excerpt">
   <defs>
     <style>
       text { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
       @keyframes show { from { opacity: 0; } to { opacity: 1; } }
       @keyframes blink { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
       .ln { animation: show .3s ease both; }
-      .d1 { animation-delay: .10s; } .d2 { animation-delay: .25s; } .d3 { animation-delay: .40s; }
-      .d4 { animation-delay: .55s; } .d5 { animation-delay: .70s; } .d6 { animation-delay: .85s; }
-      .d7 { animation-delay: 1.00s; } .d8 { animation-delay: 1.15s; } .d9 { animation-delay: 1.30s; }
-      .d10 { animation-delay: 1.45s; } .d11 { animation-delay: 1.60s; } .d12 { animation-delay: 1.75s; }
+      .d1 { animation-delay: .10s; } .d2 { animation-delay: .22s; } .d3 { animation-delay: .34s; }
+      .d4 { animation-delay: .46s; } .d5 { animation-delay: .58s; } .d6 { animation-delay: .70s; }
+      .d7 { animation-delay: .82s; } .d8 { animation-delay: .94s; } .d9 { animation-delay: 1.06s; }
+      .d10 { animation-delay: 1.18s; } .d11 { animation-delay: 1.30s; } .d12 { animation-delay: 1.42s; }
+      .d13 { animation-delay: 1.54s; }
       .cursor { animation: blink 1.05s steps(1) infinite; }
     </style>
   </defs>
 
-  <rect x="1" y="1" width="858" height="338" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <rect x="1" y="1" width="858" height="378" rx="12" fill="#0d1117" stroke="#30363d"/>
   <rect x="1" y="1" width="858" height="36" rx="12" fill="#161b22"/>
   <rect x="1" y="25" width="858" height="12" fill="#161b22"/>
   <line x1="1" y1="37" x2="859" y2="37" stroke="#30363d"/>
@@ -25,25 +26,27 @@
   <g font-size="12.5">
     <g class="ln d1"><text x="22" y="68" fill="#22d3ee">$</text><text x="40" y="68" fill="#e6edf3">python -m xeno_harness run --profile quick --repos-dir repos --jobs 4</text></g>
 
-    <g class="ln d2"><text x="22" y="92" fill="#3fb950">[PASS]</text><text x="82" y="92" fill="#c9d1d9">xeno.claims_replay</text><text x="330" y="92" fill="#6e7681">0.13s</text><text x="380" y="92" fill="#8b949e">claims_replay: 9/9 checks passed</text></g>
+    <g class="ln d2"><text x="22" y="92" fill="#3fb950">[PASS]</text><text x="82" y="92" fill="#c9d1d9">xeno.claims_replay</text><text x="330" y="92" fill="#6e7681">0.31s</text><text x="380" y="92" fill="#8b949e">claims_replay: 9/9 checks passed</text></g>
 
-    <g class="ln d3"><text x="22" y="116" fill="#3fb950">[PASS]</text><text x="82" y="116" fill="#c9d1d9">xeno.claims_manifests</text><text x="330" y="116" fill="#6e7681">0.15s</text><text x="380" y="116" fill="#8b949e">OK: 18 claims verified across 2 manifest(s)</text></g>
+    <g class="ln d3"><text x="22" y="116" fill="#3fb950">[PASS]</text><text x="82" y="116" fill="#c9d1d9">xeno.claims_manifests</text><text x="330" y="116" fill="#6e7681">0.28s</text><text x="380" y="116" fill="#8b949e">OK: 18 claims verified across 2 manifest(s)</text></g>
 
-    <g class="ln d4"><text x="22" y="140" fill="#3fb950">[PASS]</text><text x="82" y="140" fill="#c9d1d9">xeno-audit-cli.budget_receipt</text><text x="330" y="140" fill="#6e7681">0.68s</text><text x="380" y="140" fill="#8b949e">SHA-256 receipt verified</text></g>
+    <g class="ln d4"><text x="22" y="140" fill="#3fb950">[PASS]</text><text x="82" y="140" fill="#c9d1d9">xeno-audit-cli.budget_receipt</text><text x="330" y="140" fill="#6e7681">1.81s</text><text x="380" y="140" fill="#8b949e">SHA-256 receipt verified</text></g>
 
-    <g class="ln d5"><text x="22" y="164" fill="#3fb950">[PASS]</text><text x="82" y="164" fill="#c9d1d9">xeno-lang.verify_codex</text><text x="330" y="164" fill="#6e7681">0.46s</text><text x="380" y="164" fill="#8b949e">31/31 checks pass</text></g>
+    <g class="ln d5"><text x="22" y="164" fill="#3fb950">[PASS]</text><text x="82" y="164" fill="#c9d1d9">xeno-lang.verify_codex</text><text x="330" y="164" fill="#6e7681">1.93s</text><text x="380" y="164" fill="#8b949e">31/31 checks pass</text></g>
 
-    <g class="ln d6"><text x="22" y="188" fill="#3fb950">[PASS]</text><text x="82" y="188" fill="#c9d1d9">xeno.papers_audit</text><text x="330" y="188" fill="#6e7681">0.28s</text><text x="380" y="188" fill="#8b949e">papers audit: PASS (0 problem(s))</text></g>
+    <g class="ln d6"><text x="22" y="188" fill="#3fb950">[PASS]</text><text x="82" y="188" fill="#c9d1d9">xeno.papers_audit</text><text x="330" y="188" fill="#6e7681">1.41s</text><text x="380" y="188" fill="#8b949e">papers audit: PASS (0 problem(s))</text></g>
 
-    <g class="ln d7"><text x="22" y="212" fill="#3fb950">[PASS]</text><text x="82" y="212" fill="#c9d1d9">xeno-showcase.validate</text><text x="330" y="212" fill="#6e7681">0.09s</text><text x="380" y="212" fill="#8b949e">All required files and local links resolve.</text></g>
+    <g class="ln d7"><text x="22" y="212" fill="#3fb950">[PASS]</text><text x="82" y="212" fill="#c9d1d9">xeno-showcase.validate</text><text x="330" y="212" fill="#6e7681">0.52s</text><text x="380" y="212" fill="#8b949e">All required files and local links resolve.</text></g>
 
-    <g class="ln d8"><text x="22" y="236" fill="#3fb950">verdict: PASS</text><text x="140" y="236" fill="#8b949e">| 6 passed, 0 failed, 0 skipped, 0 errors in 1.80s</text></g>
+    <g class="ln d8"><text x="22" y="236" fill="#3fb950">[PASS]</text><text x="82" y="236" fill="#c9d1d9">xeno-arch.plato_selftest</text><text x="330" y="236" fill="#6e7681">1.18s</text><text x="380" y="236" fill="#8b949e">Top-1 100% both directions &#183; tamper rejected</text></g>
 
-    <g class="ln d9"><text x="22" y="268" fill="#22d3ee">$</text><text x="40" y="268" fill="#e6edf3">python -m xeno_harness verify receipts/local-quick-v0.2-2026-12-24.json --require-pass</text></g>
+    <g class="ln d9"><text x="22" y="260" fill="#3fb950">verdict: PASS</text><text x="140" y="260" fill="#8b949e">| 7 passed, 0 failed, 0 skipped, 0 errors in 2.04s</text></g>
 
-    <g class="ln d10"><text x="22" y="292" fill="#8b949e">hash:</text><text x="80" y="292" fill="#3fb950">VALID</text><text x="130" y="292" fill="#8b949e">- receipt sha256 valid</text></g>
+    <g class="ln d10"><text x="22" y="292" fill="#22d3ee">$</text><text x="40" y="292" fill="#e6edf3">python -m xeno_harness verify receipts/local-quick-v0.2-2026-12-24.json --require-pass</text></g>
 
-    <g class="ln d11"><text x="22" y="316" fill="#3fb950">verdict: PASS</text><text x="140" y="316" fill="#8b949e">| summary: {"error": 0, "fail": 0, "pass": 6, "skip": 0, "total": 6}</text></g>
-    <rect class="cursor" x="782" y="305" width="9" height="14" fill="#c9d1d9"/>
+    <g class="ln d11"><text x="22" y="316" fill="#8b949e">hash:</text><text x="80" y="316" fill="#3fb950">VALID</text><text x="130" y="316" fill="#8b949e">- receipt sha256 valid</text></g>
+
+    <g class="ln d12"><text x="22" y="340" fill="#3fb950">verdict: PASS</text><text x="140" y="340" fill="#8b949e">| summary: {"error": 0, "fail": 0, "pass": 7, "skip": 0, "total": 7}</text></g>
+    <rect class="cursor" x="782" y="329" width="9" height="14" fill="#c9d1d9"/>
   </g>
 </svg>

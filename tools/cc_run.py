@@ -17,7 +17,7 @@ from pathlib import Path
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("src", help="C source, relative to the current directory")
+    ap.add_argument("src", nargs="+", help="C sources, relative to the current directory")
     ap.add_argument("--compiler", default="gcc")
     ap.add_argument("--cflags", default="")
     ap.add_argument("--win-cflags", default="", help="extra flags only on Windows")
@@ -33,8 +33,8 @@ def main(argv: list[str] | None = None) -> int:
     includes = [f"-I{p}" for p in args.include]
 
     with tempfile.TemporaryDirectory(prefix="cc-run-") as td:
-        exe = Path(td) / (Path(args.src).stem + (".exe" if win else ""))
-        cmd = [args.compiler, *cflags, *includes, args.src, "-o", str(exe), *libs]
+        exe = Path(td) / (Path(args.src[0]).stem + (".exe" if win else ""))
+        cmd = [args.compiler, *cflags, *includes, *args.src, "-o", str(exe), *libs]
         print("+ " + " ".join(cmd), flush=True)
         built = subprocess.run(cmd)
         if built.returncode != 0:

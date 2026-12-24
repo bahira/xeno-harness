@@ -31,15 +31,15 @@
   <!-- KPI cards -->
   <g>
     <rect x="40" y="88" width="168" height="76" rx="10" fill="#161b22" stroke="#30363d"/>
-    <text x="56" y="126" font-size="27" font-weight="700" fill="#3fb950">51</text>
+    <text x="56" y="126" font-size="27" font-weight="700" fill="#3fb950">59</text>
     <text x="56" y="148" font-size="11.5" fill="#8b949e">executable gates</text>
 
     <rect x="224" y="88" width="168" height="76" rx="10" fill="#161b22" stroke="#30363d"/>
-    <text x="240" y="126" font-size="27" font-weight="700" fill="#58a6ff">49/49</text>
+    <text x="240" y="126" font-size="27" font-weight="700" fill="#58a6ff">57/57</text>
     <text x="240" y="148" font-size="11.5" fill="#8b949e">offline receipt PASS</text>
 
     <rect x="408" y="88" width="168" height="76" rx="10" fill="#161b22" stroke="#30363d"/>
-    <text x="424" y="126" font-size="27" font-weight="700" fill="#a78bfa">20</text>
+    <text x="424" y="126" font-size="27" font-weight="700" fill="#a78bfa">22</text>
     <text x="424" y="148" font-size="11.5" fill="#8b949e">repos gated</text>
 
     <rect x="592" y="88" width="168" height="76" rx="10" fill="#161b22" stroke="#30363d"/>
@@ -58,18 +58,18 @@
 
   <text x="60" y="252" font-size="12" fill="#c9d1d9">quick</text>
   <rect x="150" y="241" width="420" height="14" rx="7" fill="#21262d"/>
-  <rect x="150" y="241" width="49" height="14" rx="7" fill="url(#bar)"/>
-  <text x="580" y="252" font-size="12" text-anchor="end" fill="#8b949e">6</text>
+  <rect x="150" y="241" width="50" height="14" rx="7" fill="url(#bar)"/>
+  <text x="580" y="252" font-size="12" text-anchor="end" fill="#8b949e">7</text>
 
   <text x="60" y="298" font-size="12" fill="#c9d1d9">offline</text>
   <rect x="150" y="287" width="420" height="14" rx="7" fill="#21262d"/>
-  <rect x="150" y="287" width="404" height="14" rx="7" fill="url(#bar)"/>
-  <text x="580" y="298" font-size="12" text-anchor="end" fill="#8b949e">49</text>
+  <rect x="150" y="287" width="406" height="14" rx="7" fill="url(#bar)"/>
+  <text x="580" y="298" font-size="12" text-anchor="end" fill="#8b949e">57</text>
 
   <text x="60" y="344" font-size="12" fill="#c9d1d9">full</text>
   <rect x="150" y="333" width="420" height="14" rx="7" fill="#21262d"/>
   <rect x="150" y="333" width="420" height="14" rx="7" fill="url(#bar)"/>
-  <text x="580" y="344" font-size="12" text-anchor="end" fill="#8b949e">51</text>
+  <text x="580" y="344" font-size="12" text-anchor="end" fill="#8b949e">59</text>
 
   <!-- receipt panel -->
   <rect x="620" y="184" width="324" height="168" rx="11" fill="#161b22" stroke="#30363d"/>
@@ -83,9 +83,10 @@
 
   <!-- 51 gate ticks -->
   <rect x="40" y="372" width="904" height="72" rx="11" fill="#161b22" stroke="#30363d"/>
-  <rect x="60" y="390" width="238" height="42" fill="url(#ticks)"/>
-  <text x="322" y="402" font-size="13" font-weight="600" fill="#e6edf3">51 executable gates, each run at least once</text>
-  <text x="322" y="422" font-size="11.5" fill="#8b949e">20 repositories gated &#183; 71 others pinned for provenance only &#183; 29 selftest checks &#183; 20 unit tests</text>
-  <text x="322" y="439" font-size="11.5" fill="#8b949e">papers audit: 44 PDFs &#183; 29 notebooks &#183; 232 code cells &#183; 0 problems</text>
+  <rect x="60" y="390" width="280" height="28" fill="url(#ticks)"/>
+  <rect x="60" y="418" width="266" height="14" fill="url(#ticks)"/>
+  <text x="322" y="400" font-size="13" font-weight="600" fill="#e6edf3">59 executable gates, each run at least once</text>
+  <text x="322" y="420" font-size="11.5" fill="#8b949e">22 repositories gated &#183; 69 others pinned for provenance only &#183; 29 selftest checks &#183; 20 unit tests</text>
+  <text x="322" y="438" font-size="11.5" fill="#8b949e">papers audit: 44 PDFs &#183; 29 notebooks &#183; 232 code cells &#183; 0 problems</text>
   <text x="924" y="462" font-size="10.5" text-anchor="end" fill="#6e7681">no network by default &#183; Python stdlib only</text>
 </svg>

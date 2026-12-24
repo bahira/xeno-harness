@@ -49,7 +49,7 @@ COMPANION = {
 # Local checkout aliases: repo name -> directory names seen on real machines.
 LOCAL_ALIASES = {"xeno": ["XENO-2765", "xeno-2765"]}
 
-EXCLUDE = {"bahira"}  # the profile repo itself
+EXCLUDE = {"bahira", "xeno-harness"}  # the profile repo itself and the harness (no self-pin)
 
 TIER_ORDER = ["core", "harness", "companion", "satellite", "research", "archive"]
 

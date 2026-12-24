@@ -193,8 +193,8 @@ the resulting pinned SHAs are in `xeno_harness/registry/repos.json`.
 ## 8. v0.2.0 satellite/companion/papers expansion (2026-12-24)
 
 After the v0.1.0 survey, the companion, satellite and paper-corpus tiers were
-audited against pinned checkouts under `repos/`. The result is 45 additional
-executable gates (51 total: `quick` 6, `offline` 49, `full` 51), all run at
+audited against pinned checkouts under `repos/`. The result is 53 additional
+executable gates (59 total: `quick` 7, `offline` 57, `full` 59), all run at
 least once through the harness:
 
 - papers: structural audit of `papers/` (44 PDFs, 29 notebooks, 232 cells) and
@@ -207,7 +207,10 @@ least once through the harness:
   three `brainlab` gates, three `experiments` gates, `browser-bot-mcp` units;
 - satellites: `xeno-dna`, `xeno-moe`, `xeno-quantum`, `xeno-gwt-swarm-d64`,
   `xeno-selfspec`, nine `xeno-prototypes` features, `SpearVM` encoding,
-  `xeno-bench` Node codec, `xeno-showcase` link validator.
+  `xeno-bench` Node codec, `xeno-showcase` link validator;
+- architecture/world models: `xeno-arch` Plato bridge selftest + pure pytest,
+  and six `xeno-jepa` CPU gates (native JEPA, XPv4 world memory, dispatch,
+  Lie transport/rollout, Procrustes invariance).
 
 The detailed per-repo evidence, observed headlines and the list of inspected
 but un-gated repos are in

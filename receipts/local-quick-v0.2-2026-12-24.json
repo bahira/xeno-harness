@@ -2,10 +2,10 @@
   "schema": "xeno-harness.receipt.v1",
   "harness_version": "0.2.0",
   "profile": "quick",
-  "jobs": 1,
-  "started_at": "2026-12-24T13:42:46Z",
-  "finished_at": "2026-12-24T13:42:48Z",
-  "duration_s": 1.801,
+  "jobs": 4,
+  "started_at": "2026-12-24T16:12:23Z",
+  "finished_at": "2026-12-24T16:12:25Z",
+  "duration_s": 2.039,
   "host": {
     "platform": "win32",
     "platform_detail": "Windows-10-10.0.19045-SP0",
@@ -15,13 +15,19 @@
   },
   "registry": {
     "snapshot_date": "2026-12-24",
-    "repos_sha256": "a7874198a7c22564a160d54e39a109ebee59b4a598df8e06b3766cb057ac99a6",
-    "gates_sha256": "e4526d0dcb118960f5b018df3c36ed49b5a902f09ab877e0bb5e8e230d869a0b"
+    "repos_sha256": "4144fb86b20f1f36f213704deb05c9eb36e2aa1c1f34f33c320338cede896162",
+    "gates_sha256": "193fa3a803b217bab094183b5079c268d355793de194dc2814df896da6b3bf1b"
   },
   "repos": {
     "xeno": {
       "head": "4abebbd9c162432e2bea32b4db427c24fd980919",
       "pin": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "pin_match": true,
+      "dirty": false
+    },
+    "xeno-arch": {
+      "head": "ea8c652c04d0ed4a168f24f1aee93393d572d107",
+      "pin": "ea8c652c04d0ed4a168f24f1aee93393d572d107",
       "pin_match": true,
       "dirty": false
     },
@@ -51,7 +57,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.132,
+      "duration_s": 0.306,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/claims_replay.py"
@@ -66,7 +72,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.149,
+      "duration_s": 0.281,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tests/test_bench_regression.py"
@@ -81,7 +87,7 @@
       "repo": "xeno-audit-cli",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.68,
+      "duration_s": 1.814,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tests/test_audit_budget.py"
@@ -96,7 +102,7 @@
       "repo": "xeno-lang",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.458,
+      "duration_s": 1.927,
       "cmd": [
         "C:\\Python310\\python.exe",
         "bench/verify_codex.py"
@@ -111,7 +117,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.282,
+      "duration_s": 1.408,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/xeno_harness/papers.py",
@@ -127,7 +133,7 @@
       "repo": "xeno-showcase",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.093,
+      "duration_s": 0.521,
       "cmd": [
         "C:\\Python310\\python.exe",
         "-c",
@@ -136,15 +142,31 @@
       "output_sha256": "efbb5690c38e7a36ac82c95c8bcaeab47e003105f16fe44eec4bbfcf38a3364e",
       "output_bytes": 44,
       "matched": "All required files and local links resolve."
+    },
+    {
+      "gate": "xeno-arch.plato_selftest",
+      "title": "Plato's Key rectangular Procrustes + .plato v1 tamper test",
+      "repo": "xeno-arch",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 1.179,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "tools/plato_donor_bridge.py",
+        "--selftest"
+      ],
+      "output_sha256": "2c128e4aad92758339a0cfcfc1798382dacd17afbab584d408b860d060c714af",
+      "output_bytes": 540,
+      "matched": "\"top1_pct\": 100.0,\n    \"control_raw_top1_pct\": 6.25,\n    \"plato_bytes\": 1760,\n    \"crc32c\": \"4ef1f18f\",\n    \"tamper_rejected\": true\n  },\n  \"rect_dn_24_to_16\": {\n    \"s_true\": 0.72,\n    \"s_fit\": 0.72,\n    \"orth_err\": 1.5543122344752192e-15,\n    \"heldout_cos\": 1.0,\n    \"top1_pct\": 100.0,\n    \"control_"
     }
   ],
   "summary": {
-    "pass": 6,
+    "pass": 7,
     "fail": 0,
     "skip": 0,
     "error": 0,
-    "total": 6
+    "total": 7
   },
   "verdict": "PASS",
-  "receipt_sha256": "5584ed88b159f3433ab91ed5f0b71d4cf689bda44547d7f4cc920fd4a8f5194a"
+  "receipt_sha256": "505d19c2787004ee833814821cbe87213a79ab38a6847fbcd9c09b9ecdcc828c"
 }

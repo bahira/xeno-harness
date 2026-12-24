@@ -3,9 +3,9 @@
   "harness_version": "0.2.0",
   "profile": "gates",
   "jobs": 2,
-  "started_at": "2026-12-24T13:47:11Z",
-  "finished_at": "2026-12-24T13:47:34Z",
-  "duration_s": 22.421,
+  "started_at": "2026-12-24T16:12:37Z",
+  "finished_at": "2026-12-24T16:13:43Z",
+  "duration_s": 66.844,
   "host": {
     "platform": "win32",
     "platform_detail": "Windows-10-10.0.19045-SP0",
@@ -15,8 +15,8 @@
   },
   "registry": {
     "snapshot_date": "2026-12-24",
-    "repos_sha256": "a7874198a7c22564a160d54e39a109ebee59b4a598df8e06b3766cb057ac99a6",
-    "gates_sha256": "e4526d0dcb118960f5b018df3c36ed49b5a902f09ab877e0bb5e8e230d869a0b"
+    "repos_sha256": "4144fb86b20f1f36f213704deb05c9eb36e2aa1c1f34f33c320338cede896162",
+    "gates_sha256": "193fa3a803b217bab094183b5079c268d355793de194dc2814df896da6b3bf1b"
   },
   "repos": {
     "xen0": {
@@ -39,14 +39,14 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 22.371,
+      "duration_s": 66.802,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/xeno_mppi_pendulum.py"
       ],
-      "output_sha256": "6f57d0f45b9885b39ad308f35f6305ddb6036246b4020f5a8b5bff35b09283d7",
+      "output_sha256": "7f09e420dfda25d5aa90cfe8dd5808d82e3df8321c71d94f8eb48699528944e4",
       "output_bytes": 443,
-      "matched": "closed loop 50 steps: theta +2.350 -> -1.665 rad (min |theta| 0.0173), 21.1 ms/step"
+      "matched": "closed loop 50 steps: theta +2.350 -> -1.665 rad (min |theta| 0.0173), 29.4 ms/step"
     },
     {
       "gate": "xen0.lab_all",
@@ -54,13 +54,13 @@
       "repo": "xen0",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 15.948,
+      "duration_s": 50.942,
       "cmd": [
         "node",
         "xen0-lab/test_all.js"
       ],
-      "output_sha256": "ed9c6b1afcf0e300597886fc428d133bd16002924f349407366d0023376ed97f",
-      "output_bytes": 3408,
+      "output_sha256": "58a2ad8a58a3886d2dbb819c72d3e2368994d147a7b2f47a619ad9fdbfbae9b0",
+      "output_bytes": 3409,
       "matched": "7 module(s) ran, 0 skipped"
     }
   ],
@@ -72,5 +72,5 @@
     "total": 2
   },
   "verdict": "PASS",
-  "receipt_sha256": "1128a72755cdbcfb9cf36ef8a7a186f59cac6b8f5e2ca373906781e974f102a0"
+  "receipt_sha256": "1bd6bdbe392a921a0220e649b7e4ad0cf943ba4972ff007ccc0ca277974c539c"
 }

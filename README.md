@@ -13,8 +13,8 @@ writes a canonical SHA-256 receipt you can verify offline.
 
 - **Python stdlib only** (3.9+), no runtime dependencies, no network by default.
 - **91 pinned repos** in `xeno_harness/registry/repos.json` (snapshot 2026-12-24).
-- **51 executable gates** in `xeno_harness/registry/gates.json` over 20 repos:
-  `quick` 6, `offline` 49, `full` 51.
+- **59 executable gates** in `xeno_harness/registry/gates.json` over 22 repos:
+  `quick` 7, `offline` 57, `full` 59.
 - **Receipts** use canonical JSON (sorted keys, compact) + SHA-256, the same
   convention as `bahira/xeno-audit-cli`.
 
@@ -52,9 +52,9 @@ at a GitHub URL whose final path segment equals the registry repo name
 
 | Profile | Gates | What runs |
 |---|---|---|
-| `quick` | 6 | dependency-free Python checks: claims replay + manifests, audit receipt, codex arithmetic, papers audit, showcase links (~2 s) |
-| `offline` | 49 | quick + compiled C, numeric NumPy, Node, pytest and satellite gates |
-| `full` | 51 | offline + the two heaviest gates (`xeno.mppi_pendulum`, `xen0.lab_all`) |
+| `quick` | 7 | dependency-free Python checks: claims replay + manifests, audit receipt, codex arithmetic, papers audit, showcase links, Plato bridge selftest (~2 s) |
+| `offline` | 57 | quick + compiled C, numeric NumPy, Node, pytest and satellite gates |
+| `full` | 59 | offline + the two heaviest gates (`xeno.mppi_pendulum`, `xen0.lab_all`) |
 
 Gate families:
 
@@ -66,6 +66,9 @@ Gate families:
   codec, `xeno-codex-v8-repro` C re-runs, `xeno-prototypes` feature kernels.
 - **companions** — `omega-inference`, `kernel-forge`, `brainlab`, `experiments`,
   `browser-bot-mcp`.
+- **architecture and world models** — `xeno-arch` Plato bridge (stdlib selftest
+  + pure pytest) and `xeno-jepa` native JEPA, XPv4 world memory, Lie transport,
+  certified rollout and Procrustes invariance.
 - **satellites** — `xeno-dna`, `xeno-moe`, `xeno-quantum`,
   `xeno-gwt-swarm-d64`, `xeno-selfspec`, `SpearVM`, `xeno-showcase`.
 
@@ -95,6 +98,8 @@ Other commands:
 python -m xeno_harness drift [--online] [--fail-on-drift] [--json]   # pin vs local HEAD / live GitHub HEAD
 python -m xeno_harness claims --repos-dir ... [--json]               # validate docs/data/claims_*.json in local checkouts
 python -m xeno_harness papers [repo] --repos-dir ... [--json]        # papers corpus audit
+python tools/xeno_mini_cpu.py MODEL.xeno --tokens 1 --steps 20 --decode  # CPU decoder for XENOV1 checkpoints
+python tools/xeno_mini_cpu.py MODEL.xeno --tokens 1 --steps 40 --xvm-rr 8  # CPU emulation of the XVM round-robin pool
 python tools/refresh_registry.py --date YYYY-MM-DD                   # re-snapshot the registry via `gh` GraphQL
 ```
 
@@ -116,10 +121,10 @@ repo's `head`/`pin_match`/`dirty`):
 |---|---|
 | `python -m unittest discover -s tests` | 20 tests OK |
 | `python -m xeno_harness selftest` | 29/29 checks passed |
-| `run --profile quick --repos-dir repos` → `receipts/local-quick-v0.2-2026-12-24.json` | PASS 6/6 in 1.80 s, hash valid |
-| `run --profile offline --repos-dir repos --jobs 2` → `receipts/local-offline-v0.2-2026-12-24.json` | PASS 49/49 in 234.51 s, hash valid |
-| heavy gates (`xeno.mppi_pendulum`, `xen0.lab_all`) → `receipts/local-full-heavy-v0.2-2026-12-24.json` | PASS 2/2 in 22.42 s, hash valid |
-| CI quick-pinned (Ubuntu py3.12, run `51605642918`) → `receipts/ci-quick-v0.2-2026-12-24.json` | PASS 6/6 in 0.356 s; all 4 repos `pin_match: true` |
+| `run --profile quick --repos-dir repos --jobs 4` → `receipts/local-quick-v0.2-2026-12-24.json` | PASS 7/7 in 2.04 s, hash valid |
+| `run --profile offline --repos-dir repos --jobs 2` → `receipts/local-offline-v0.2-2026-12-24.json` | PASS 57/57 in 776.56 s, hash valid |
+| heavy gates (`xeno.mppi_pendulum`, `xen0.lab_all`) → `receipts/local-full-heavy-v0.2-2026-12-24.json` | PASS 2/2 in 66.84 s, hash valid |
+| CI quick-pinned (Ubuntu py3.12, run `51605642918`, 6-gate predecessor) → `receipts/ci-quick-v0.2-2026-12-24.json` | PASS 6/6 in 0.356 s; all 4 repos `pin_match: true` |
 
 CI runs the hermetic selftest + unit tests on Ubuntu py3.12 and Windows
 py3.9/py3.12, and the pinned `quick` profile on Ubuntu on every push (badge
@@ -132,7 +137,7 @@ historical evidence for the 6-gate release.
 ```
 xeno_harness/            stdlib-only package (CLI, registry, runner, receipts, claims, drift, papers, selftest)
 xeno_harness/registry/   repos.json (pinned inventory) + gates.json (executable gates)
-tools/                   refresh_registry.py, checkout_pinned.py, cc_run.py, xeno_mini_cpu.py (XENOV1 CPU decoder)
+tools/                   refresh_registry.py, checkout_pinned.py, cc_run.py, xeno_mini_cpu.py (XENOV1 CPU decoder), plato_hub.py (multi-donor Plato bridge)
 tests/                   stdlib unittest suite
 receipts/                signed receipts kept as evidence
 docs/                    ecosystem analysis, satellite audit, gate catalogue, receipt format, honest limits
@@ -142,9 +147,9 @@ docs/                    ecosystem analysis, satellite audit, gate catalogue, re
 ## Scope and honest limits
 
 This is a thin verification control plane, not a new benchmark, not a
-performance claim, and not a consolidation of the existing bench scripts. 51
-gates exist today over 20 repositories; 91 repos are catalogued but the other
-71 have pinned provenance only, no executable gate. Gates assert deterministic
+performance claim, and not a consolidation of the existing bench scripts. 59
+gates exist today over 22 repositories; 91 repos are catalogued but the other
+69 have pinned provenance only, no executable gate. Gates assert deterministic
 outputs (exact matches, ratios, counts, certificates), never speedups or
 timings. Read [docs/HONEST_LIMITS.md](docs/HONEST_LIMITS.md) and the ecosystem
 analysis [docs/ECOSYSTEM_ANALYSIS_2026-12-24.md](docs/ECOSYSTEM_ANALYSIS_2026-12-24.md).

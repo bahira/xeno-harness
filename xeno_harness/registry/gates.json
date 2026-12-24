@@ -925,6 +925,145 @@
       "tags": ["c", "gcc", "encoding", "smoke-test", "deterministic"],
       "profiles": ["offline", "full"],
       "source": "bahira/SpearVM tests/test_encoding.c (Makefile: encoding target)"
+    },
+    {
+      "id": "xeno-jepa.native_scalar",
+      "repo": "xeno-jepa",
+      "title": "Native JEPA projection + two-layer forward vs scalar oracle (scalar build)",
+      "why": "The BF16-input / FP32-weight C forward and SIGReg must match the independent scalar oracle.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "core/xeno_jepa.c", "tests/test_jepa_native.c",
+              "--cflags=-std=c99 -O2 -Wall -Wextra -Werror", "--libs=-lm"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "PASS: native projection, two-layer JEPA forward and SIGReg vs scalar oracle"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "jepa", "oracle", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-jepa CI: core/xeno_jepa.c + tests/test_jepa_native.c"
+    },
+    {
+      "id": "xeno-jepa.native_avx2",
+      "repo": "xeno-jepa",
+      "title": "Native JEPA projection + two-layer forward vs scalar oracle (AVX2 build)",
+      "why": "The AVX2 path must produce the same oracle result as the scalar fallback.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "core/xeno_jepa.c", "tests/test_jepa_native.c",
+              "--cflags=-std=c99 -O2 -Wall -Wextra -Werror -mavx2", "--libs=-lm"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "PASS: native projection, two-layer JEPA forward and SIGReg vs scalar oracle"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "avx2", "jepa", "oracle", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-jepa CI: core/xeno_jepa.c + tests/test_jepa_native.c (-mavx2)"
+    },
+    {
+      "id": "xeno-jepa.world_xpv4",
+      "repo": "xeno-jepa",
+      "title": "XPv4 D=128 world-memory exact rollout",
+      "why": "O1 argmax and O2 Gibbs bounds must stay exact with 0 bound violations while pruning the clustered case at 99.61%.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "tests/test_xpv4_world.c",
+              "--cflags=-std=c99 -O2 -Wall -Wextra -mavx2 -mfma", "--libs=-lm"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "pruning 99\\.61%[\\s\\S]*PASS: XPv4 D=128 world model exact rollout on 5 distributions",
+        "output_not_regex": "bounds viol [1-9]"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "avx2", "xpv4", "world-model", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-jepa CI: tests/test_xpv4_world.c"
+    },
+    {
+      "id": "xeno-jepa.native_dispatch",
+      "repo": "xeno-jepa",
+      "title": "Python parity, native dispatch, BF16 codec and world memory",
+      "why": "The Python predictor must round-trip BF16, dispatch to the native build when a compiler exists, and keep world-memory recall parity.",
+      "cmd": ["{python}", "tests/test_native_dispatch.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "PASS: native dispatch \\+ codec \\+ world memory"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "numpy", "torch", "gcc"],
+      "tags": ["python", "dispatch", "bf16", "world-model", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-jepa CI: python tests/test_native_dispatch.py"
+    },
+    {
+      "id": "xeno-jepa.lie_rollout",
+      "repo": "xeno-jepa",
+      "title": "SO(3) Lie transport and certified rollout",
+      "why": "The Rodrigues transport must preserve norms and the certified rollout must stay exact while saving the pinned fraction of steps.",
+      "cmd": ["{python}", "tests/test_lie_and_rollout.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "PASS S5 clustered: used=48/2048 \\(97\\.7% saved\\)[\\s\\S]*PASS S5 flat:\\s+used=1612/2048 \\(21\\.3% saved\\) exact=True"
+      },
+      "timeout_s": 120,
+      "needs": ["python", "numpy", "torch"],
+      "tags": ["python", "lie", "rollout", "certificate", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-jepa tests/test_lie_and_rollout.py"
+    },
+    {
+      "id": "xeno-jepa.procrustes_invariance",
+      "repo": "xeno-jepa",
+      "title": "Procrustes O(128) + XPv4 invariance self-test",
+      "why": "The exact rotation path must keep Top-1/Top-K invariance and XPv4 bounds while the INT4 baseline is allowed to lose recall.",
+      "cmd": ["{python}", "tools/procrustes_xpv4_invariance.py", "--self-test"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "\"top1_invariance\": 1\\.0[\\s\\S]*\"xpv4_bounds_preserved\": true",
+        "output_not_regex": "\"top1_invariance\": 0\\.0"
+      },
+      "timeout_s": 120,
+      "needs": ["python", "numpy"],
+      "tags": ["python", "procrustes", "xpv4", "invariance", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-jepa tools/procrustes_xpv4_invariance.py --self-test"
+    },
+    {
+      "id": "xeno-arch.plato_selftest",
+      "repo": "xeno-arch",
+      "title": "Plato's Key rectangular Procrustes + .plato v1 tamper test",
+      "why": "Both bridge directions must keep Top-1 at 100% on held-out anchors, verify the CRC32C container and reject a 1-bit tamper.",
+      "cmd": ["{python}", "tools/plato_donor_bridge.py", "--selftest"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "\"top1_pct\": 100\\.0[\\s\\S]*\"tamper_rejected\": true",
+        "output_not_regex": "\"tamper_rejected\": false"
+      },
+      "timeout_s": 60,
+      "needs": ["python"],
+      "tags": ["python", "plato", "procrustes", "receipt", "deterministic", "hermetic"],
+      "profiles": ["quick", "offline", "full"],
+      "source": "bahira/xeno-arch tools/plato_donor_bridge.py --selftest"
+    },
+    {
+      "id": "xeno-arch.pytest_pure",
+      "repo": "xeno-arch",
+      "title": "Plato bridge and agentic dataset pytest (pure Python)",
+      "why": "The stdlib-only part of the xeno-arch suite must pass without AVX-512 or sibling native libraries.",
+      "cmd": ["{python}", "-m", "pytest", "tests/test_plato_donor_bridge.py",
+              "tests/test_agentic_dataset.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "7 passed in [\\d.]+s",
+        "output_not_regex": "\\d+ failed|\\d+ error"
+      },
+      "timeout_s": 120,
+      "needs": ["python", "pytest"],
+      "tags": ["python", "pytest", "plato", "dataset", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-arch tests/test_plato_donor_bridge.py + tests/test_agentic_dataset.py"
     }
   ]
 }
