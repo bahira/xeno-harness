@@ -1,0 +1,7 @@
+$ C:\Python310\python.exe tests/test_lie_and_rollout.py
+rc=0 elapsed=0.3s
+
+PASS S4 lie_transport: f64_norm_drift=1.78e-15 f64_dot_drift=1.14e-13 f32_drift=1.91e-06
+PASS S5 clustered: used=48/2048 (97.7% saved) topk=(25, 73, 11)
+PASS S5 flat:      used=1612/2048 (21.3% saved) exact=True
+

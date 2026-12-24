@@ -1,0 +1,4 @@
+$ gcc -std=c99 -O2 -Wall -Wextra -mavx2 -mfma tests/test_xpv4_world.c -lm -o C:\Users\Yuri\AppData\Local\Temp\opencode\xeno-jepa-build\test_xpv4_world.exe
+rc=0 elapsed=1.4s
+
+

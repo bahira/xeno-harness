@@ -1,0 +1,5 @@
+$ C:\Users\Yuri\AppData\Local\Temp\opencode\xeno-jepa-build\test_jepa_avx2.exe
+rc=0 elapsed=0.0s
+
+PASS: native projection, two-layer JEPA forward and SIGReg vs scalar oracle
+

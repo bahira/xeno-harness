@@ -1,0 +1,24 @@
+﻿{
+  "rect_up_16_to_24": {
+    "s_true": 1.85,
+    "s_fit": 1.85,
+    "orth_err": 2.6645352591003757e-15,
+    "heldout_cos": 1.0,
+    "top1_pct": 100.0,
+    "control_raw_top1_pct": 6.25,
+    "plato_bytes": 1760,
+    "crc32c": "4ef1f18f",
+    "tamper_rejected": true
+  },
+  "rect_dn_24_to_16": {
+    "s_true": 0.72,
+    "s_fit": 0.72,
+    "orth_err": 1.5543122344752192e-15,
+    "heldout_cos": 1.0,
+    "top1_pct": 100.0,
+    "control_raw_top1_pct": 3.125,
+    "plato_bytes": 1760,
+    "crc32c": "a8fd7856",
+    "tamper_rejected": true
+  }
+}

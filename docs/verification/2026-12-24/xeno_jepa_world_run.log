@@ -1,0 +1,10 @@
+$ C:\Users\Yuri\AppData\Local\Temp\opencode\xeno-jepa-build\test_xpv4_world.exe
+rc=0 elapsed=2.2s
+
+[clustered  ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0 | pruning 99.61%
+[uniform    ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0 | pruning 0.00%
+[heavy-tail ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0 | pruning 0.00%
+[sparse     ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0 | pruning 40.31%
+[low-rank   ] O1 argmax 32/32 | O2 gibbs err 0 | bounds viol 0 | pruning 99.61%
+PASS: XPv4 D=128 world model exact rollout on 5 distributions
+

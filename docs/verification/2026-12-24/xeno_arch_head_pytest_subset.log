@@ -1,0 +1,48 @@
+﻿python : C:\Users\Yuri\AppData\Roaming\Python\Python310\site-packages\pytest_asyncio\plugin.py:306: 
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+Au caractère Ligne:1 : 80
++ ... -Date; $o = python -m pytest -q tests/test_plato_donor_bridge.py test ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Yuri\A...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio 
+will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope 
+explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", 
+"module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+=================================== ERRORS ====================================
+________________ ERROR collecting tests/test_architectures.py _________________
+ImportError while importing test module 'C:\Users\Yuri\AppData\Local\Temp\opencode\xeno-arch-head\tests\test_architectures.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_architectures.py:11: in <module>
+    from xeno_arch.ecosystem import ARCH_ROOT, verify_ecosystem_imports
+xeno_arch\__init__.py:3: in <module>
+    from .ecosystem import ECOSYSTEM_STATUS, load_native_lib, verify_ecosystem_imports
+xeno_arch\ecosystem.py:33: in <module>
+    from kernelforge.bernstein import bernstein_coeffs, hull, shifted_power_coeffs  # noqa: E402
+E   ModuleNotFoundError: No module named 'kernelforge'
+________________ ERROR collecting tests/test_xib_benchmark.py _________________
+ImportError while importing test module 'C:\Users\Yuri\AppData\Local\Temp\opencode\xeno-arch-head\tests\test_xib_benchmark.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Python310\lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_xib_benchmark.py:7: in <module>
+    from xib_v1.tasks import make_log_synth_dataset, make_parity_dataset, make_s3_dataset
+xib_v1\tasks.py:9: in <module>
+    from xeno_arch.ecosystem import load_native_lib
+xeno_arch\__init__.py:3: in <module>
+    from .ecosystem import ECOSYSTEM_STATUS, load_native_lib, verify_ecosystem_imports
+xeno_arch\ecosystem.py:33: in <module>
+    from kernelforge.bernstein import bernstein_coeffs, hull, shifted_power_coeffs  # noqa: E402
+E   ModuleNotFoundError: No module named 'kernelforge'
+=========================== short test summary info ===========================
+ERROR tests/test_architectures.py
+ERROR tests/test_xib_benchmark.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!

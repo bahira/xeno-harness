@@ -1,0 +1,26 @@
+$ C:\Python310\python.exe tools/procrustes_xpv4_invariance.py --self-test
+rc=0 elapsed=0.4s
+
+{
+  "schema": "xeno_jepa_procrustes_v1",
+  "dim": 128,
+  "n_db": 256,
+  "n_queries": 16,
+  "top_k": 8,
+  "n_householder_reflectors": 6,
+  "seed": 42,
+  "rotation_elapsed_ms": 32.264,
+  "exact_bit_exact_path": {
+    "alpha_quant": 1.0,
+    "top1_invariance": 1.0,
+    "topk_recall": 1.0,
+    "max_dot_abs_err": 0.0,
+    "xpv4_bounds_preserved": true
+  },
+  "lossy_int4_baseline": {
+    "topk_recall": 0.875,
+    "recall_drop": 0.125
+  },
+  "receipt_sha256": "d8a505dbf6625242d1d0c1c58425bcfd2da184cc74ac3aad5fa08e0ad6093006"
+}
+

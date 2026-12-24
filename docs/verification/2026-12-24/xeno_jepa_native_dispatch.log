@@ -1,0 +1,12 @@
+$ C:\Python310\python.exe tests/test_native_dispatch.py
+rc=0 elapsed=6.2s
+
+PASS: test_codec_roundtrip_and_sorted_lut
+PASS: test_native_projection_matches_oracle
+PASS: test_predictor_native_forward
+PASS: test_sigreg_finite
+PASS: test_sigreg_native_parity
+PASS: test_training_mode_gradients
+PASS: test_world_memory_rollout
+PASS: native dispatch + codec + world memory
+

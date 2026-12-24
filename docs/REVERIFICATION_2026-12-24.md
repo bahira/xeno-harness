@@ -107,3 +107,27 @@ now selects **92** repos because `xeno-harness` itself exists since the
 snapshot (committed registry: 91), and two repos moved (`xeno-arch`,
 `xeno-jepa`). The registry was deliberately not rewritten; refresh it when the
 pins are meant to move.
+
+### `xeno-arch` and `xeno-jepa` at HEAD
+
+The registry pins `xeno-arch` at `23c46e1` and `xeno-jepa` at `e7cbbc62`, while
+`git ls-remote HEAD` returned `ea8c652` and `e7bf726` during this check. A
+throwaway HEAD clone of `xeno-arch` was used for inspection; nothing was
+changed in the pinned checkout. The README image with the Plato's Key × XVM v2
+bridge is `xeno-arch` HEAD `docs/xvm_plato_showcase.svg`.
+
+- `xeno-arch` `tools/plato_donor_bridge.py --selftest`: PASS. `16→24`:
+  `s=1.85`, `orth_err=2.66e-15`, `cos=1.0`, Top-1 `100%` vs raw `6.25%`;
+  `24→16`: `s=0.72`, `orth_err=1.55e-15`, `cos=1.0`, Top-1 `100%` vs raw
+  `3.125%`; `.plato` v1 CRC verified and 1-bit tamper rejected in both cases.
+- `xeno-arch` pure pytest (`test_plato_donor_bridge.py`,
+  `test_agentic_dataset.py`): 4 passed. The wider pytest subset needs sibling
+  packages (first missing: `kernelforge`) and AVX-512 for native tests; the full
+  suite was not run on this CPU.
+- `xeno-jepa` at HEAD `e7bf726`: native scalar and AVX2 JEPA oracle tests PASS;
+  XPv4 D=128 world model PASS (`99.61%` pruning on the clustered case, 32/32
+  exact across 5 distributions); native dispatch + codec + world memory PASS;
+  Lie transport / certified rollout PASS (`97.7%` and `21.3%` steps saved,
+  exact); Procrustes/XPv4 invariance self-test PASS (`receipt_sha256
+  d8a505db…`). Raw logs: `xeno_jepa_*.log`.
+

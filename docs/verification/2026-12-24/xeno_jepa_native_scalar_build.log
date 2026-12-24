@@ -1,0 +1,4 @@
+$ gcc -std=c99 -O2 -Wall -Wextra -Werror core/xeno_jepa.c tests/test_jepa_native.c -lm -o C:\Users\Yuri\AppData\Local\Temp\opencode\xeno-jepa-build\test_jepa_scalar.exe
+rc=0 elapsed=1.5s
+
+
