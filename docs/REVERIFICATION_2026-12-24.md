@@ -53,9 +53,10 @@ passes the B243 LUT round-trip over the 243 valid codes (13 byte values are
 unreachable by construction), recomputes 45,447,040 parameters and generates
 tokens. Prompt `Once upon a time` (GPT-2 ids `7454,2402,257,640`) with 20 steps
 produced `, there was a little girl named Lily. She loved to play with her toys
-and play with her`. This is a semantic validation of the checkpoint on CPU; it
-is not claimed bit-identical to the CUDA engine because float summation order
-differs.
+and play with her`. A 50-step run took 1.509 s, i.e. **33.14 tok/s** including
+the 4-token prefill (~30 ms/token, single process, 2C/4T). This is a semantic
+validation of the checkpoint on CPU; it is not claimed bit-identical to the
+CUDA engine because float summation order differs.
 
 The archived T4 log (`xeno-arch` `results/xeno_real_model_t4_results.json`)
 describes a same-size `/content/xeno_mini.xeno` with different hashes

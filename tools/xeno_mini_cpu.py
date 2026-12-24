@@ -21,6 +21,7 @@ import argparse
 import math
 import struct
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -311,10 +312,14 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         dec = Decoder(load_model(args.model))
+        t0 = time.perf_counter()
         gen = dec.generate(prompt, max(1, args.steps))
+        dt = time.perf_counter() - t0
     except (OSError, ValueError) as exc:
         print(f"xeno_mini_cpu: {exc}", file=sys.stderr)
         return 2
+    print(f"CPU_DECODE_STATS: steps={len(gen)} seconds={dt:.3f} tok_s={len(gen)/dt:.2f} "
+          f"(includes {len(prompt)}-token prefill; single process, machine-dependent)")
     print("GENERATED_TOKENS: " + ",".join(str(t) for t in gen))
     if args.decode:
         print("PROMPT_TEXT: " + repr(try_decode(prompt)))
