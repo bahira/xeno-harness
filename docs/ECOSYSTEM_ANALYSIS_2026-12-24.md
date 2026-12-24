@@ -189,3 +189,28 @@ python -m xeno_harness run --profile offline --repos-dir C:\Users\Yuri\Documents
 The 2026-12-24 snapshot JSON used for this registry is not committed (it is
 regenerable from `gh api graphql` with the query in `tools/refresh_registry.py`);
 the resulting pinned SHAs are in `xeno_harness/registry/repos.json`.
+
+## 8. v0.2.0 satellite/companion/papers expansion (2026-12-24)
+
+After the v0.1.0 survey, the companion, satellite and paper-corpus tiers were
+audited against pinned checkouts under `repos/`. The result is 45 additional
+executable gates (51 total: `quick` 6, `offline` 49, `full` 51), all run at
+least once through the harness:
+
+- papers: structural audit of `papers/` (44 PDFs, 29 notebooks, 232 cells) and
+  of `xeno-papers`; executable Heston pricing, Schrödinger flow, MPPI,
+  DS4.1-jewel and certified-gate scripts;
+- codex re-runs: five C programs from `xeno-codex-v8-repro` (OT, QUBO,
+  path-integral, diffusion, hyperbolic tree);
+- exact-search lab: five `xen0` module self-tests plus the full lab;
+- companions: `omega-inference` tests + read-count guard, `kernel-forge`,
+  three `brainlab` gates, three `experiments` gates, `browser-bot-mcp` units;
+- satellites: `xeno-dna`, `xeno-moe`, `xeno-quantum`, `xeno-gwt-swarm-d64`,
+  `xeno-selfspec`, nine `xeno-prototypes` features, `SpearVM` encoding,
+  `xeno-bench` Node codec, `xeno-showcase` link validator.
+
+The detailed per-repo evidence, observed headlines and the list of inspected
+but un-gated repos are in
+[`SATELLITE_AUDIT_2026-12-24.md`](SATELLITE_AUDIT_2026-12-24.md); the full gate
+catalogue is in [`GATES.md`](GATES.md). Remaining survey targets are the
+`research`/`archive` tiers and the GPU/model-dependent paths.

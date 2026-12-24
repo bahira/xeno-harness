@@ -18,7 +18,8 @@ REPOS_SCHEMA = "xeno-harness.repos.v1"
 GATES_SCHEMA = "xeno-harness.gates.v1"
 PROFILES = ("quick", "offline", "full")
 TIERS = ("core", "harness", "companion", "satellite", "research", "archive")
-ALLOWED_NEEDS = ("python", "git", "gcc", "g++", "bash", "powershell", "pytest", "numpy", "torch", "gh", "network")
+ALLOWED_NEEDS = ("python", "git", "gcc", "g++", "bash", "powershell", "node", "pytest", "numpy",
+                 "torch", "gh", "network")
 ALLOWED_PLATFORMS = ("linux", "darwin", "win32")
 
 _SHA_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -128,6 +129,12 @@ def validate_registry(repos_doc: dict, gates_doc: dict) -> list[str]:
             isinstance(cmd_win, list) and cmd_win and all(isinstance(a, str) for a in cmd_win)
         ):
             problems.append(f"{where}: cmd_windows must be a non-empty list of strings")
+        env = g.get("env")
+        if env is not None and not (
+            isinstance(env, dict) and all(isinstance(k, str) and k
+                                        and isinstance(v, str) for k, v in env.items())
+        ):
+            problems.append(f"{where}: env must be an object of string values")
         expect = g.get("expect")
         if not isinstance(expect, dict):
             problems.append(f"{where}: expect must be an object")
@@ -323,6 +330,7 @@ def detect_tools() -> dict[str, dict]:
     pw = shutil.which("pwsh") or shutil.which("powershell")
     tools["powershell"] = {"ok": pw is not None, "path": pw, "version": None}
     tools["gh"] = _version_of("gh")
+    tools["node"] = _version_of("node")
     for mod in ("pytest", "numpy", "torch"):
         tools[mod] = {"ok": importlib.util.find_spec(mod) is not None, "path": None, "version": None}
     tools["network"] = {"ok": False, "path": None, "version": None}
@@ -347,13 +355,19 @@ def gate_skip_reason(gate: dict, repo_map: dict, tools: dict, allow_network: boo
     return None
 
 
+def _render_arg(arg, ctx: dict) -> str:
+    s = str(arg)
+    for key, val in ctx.items():
+        s = s.replace("{" + key + "}", str(val))
+    return s
+
+
 def render_cmd(gate: dict, ctx: dict, plat: str | None = None) -> list[str]:
     plat = plat or platform_key()
     tmpl = gate.get("cmd_windows") if (plat == "win32" and gate.get("cmd_windows")) else gate["cmd"]
-    out = []
-    for arg in tmpl:
-        s = str(arg)
-        for key, val in ctx.items():
-            s = s.replace("{" + key + "}", str(val))
-        out.append(s)
-    return out
+    return [_render_arg(arg, ctx) for arg in tmpl]
+
+
+def render_env(gate: dict, ctx: dict) -> dict:
+    """Render the optional per-gate environment overrides with the same templates."""
+    return {str(k): _render_arg(v, ctx) for k, v in (gate.get("env") or {}).items()}

@@ -1,6 +1,6 @@
 {
   "schema": "xeno-harness.gates.v1",
-  "note": "Every gate maps to an existing, deterministic entry point in a pinned XENO repo. No gate re-implements a proof: the harness standardises execution, expectations and receipts. Profiles: quick = hermetic Python checks; offline = quick + local compiler benches; full = everything (network/model gates only with --allow-network).",
+  "note": "Every gate maps to an existing, deterministic entry point in a pinned XENO repo. No gate re-implements a proof: the harness standardises execution, expectations and receipts. Profiles: quick = dependency-free hermetic Python checks; offline = quick + local compiler/bench and numeric verification gates; full = everything (slow/network/model gates only with --allow-network).",
   "gates": [
     {
       "id": "xeno.claims_replay",
@@ -102,6 +102,829 @@
       "tags": ["bench", "build", "parity", "kernel", "xl"],
       "profiles": ["offline", "full"],
       "source": "bahira/xeno-lang bench/run_bench.py"
+    },
+    {
+      "id": "xeno.papers_audit",
+      "repo": "xeno",
+      "title": "Papers corpus: MD/PDF pairing, PDF sanity, notebook code-cell syntax",
+      "why": "Every paper PDF must be structurally readable (header, trailer, min size), every top-level PDF must have a source Markdown, every paper must pair or be listed, and every notebook code cell must compile (same rule as tests/test_notebooks_syntax.py).",
+      "cmd": ["{python}", "{harness}/xeno_harness/papers.py", "{repo}"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "papers audit: PASS \\(0 problem\\(s\\)\\)",
+        "output_not_regex": "papers audit: FAIL|^PROBLEM "
+      },
+      "timeout_s": 60,
+      "needs": ["python"],
+      "tags": ["papers", "pdf", "notebooks", "docs", "deterministic", "hermetic"],
+      "profiles": ["quick", "offline", "full"],
+      "source": "bahira/xeno papers/ + tests/test_notebooks_syntax.py (harness audit)"
+    },
+    {
+      "id": "xeno.certified_gate_demo",
+      "repo": "xeno",
+      "title": "Pairwise exact-certificate gate: noise never certified",
+      "why": "The ported brainlab/omega worst-case certificate must certify clear wins and refuse to certify pure noise, with the bootstrap as honest fallback.",
+      "cmd": ["{python}", "scripts/certified_gate.py", "--demo"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "pure noise\\s+certificate=UNCERTIFIED",
+        "output_not_regex": "clear A win\\s+certificate=(?!A>B)|clear B win\\s+certificate=(?!B>A)|Traceback|AssertionError"
+      },
+      "timeout_s": 60,
+      "needs": ["python", "numpy"],
+      "tags": ["claims", "certificate", "stats", "deterministic", "numeric"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno scripts/certified_gate.py (ported from bahira/brainlab gate.py)"
+    },
+    {
+      "id": "xeno.ds41_jewels",
+      "repo": "xeno",
+      "title": "DS4.1 mathematical jewels unit tests (10 tests)",
+      "why": "Exact integer/float jewel implementations (Philox, nibble split/join, Gumbel, Dinkelbach, RAS/TAGE drafter, prefix KV cache) must pass their committed unit suite.",
+      "cmd": ["{python}", "-m", "pytest", "-q", "tests/test_ds41_jewels.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "10 passed in \\d+(?:\\.\\d+)?s",
+        "output_not_regex": "\\d+ failed|\\d+ error"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "numpy", "pytest"],
+      "tags": ["math", "jewels", "unit-tests", "deterministic", "numeric"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno tests/test_ds41_jewels.py"
+    },
+    {
+      "id": "xeno.heston_pricing",
+      "repo": "xeno",
+      "title": "XENO-HESTON-COV pricing sanity (1M paths, seed 0)",
+      "why": "The repo re-implementation of the three exotic Heston prices must stay finite/positive and reproduce the pinned seed-0 prices; timings are reported, never asserted.",
+      "cmd": ["{python}", "scripts/xeno_heston_pricing.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Asian\\s+= 2\\.800928\\s+Barrier = 3\\.021362\\s+Vanilla = 4\\.192338",
+        "output_not_regex": "HESTON PRICING SANITY GATE: FAIL|Traceback"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "numpy"],
+      "tags": ["papers", "pricing", "numeric", "deterministic", "numpy"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno scripts/xeno_heston_pricing.py"
+    },
+    {
+      "id": "xeno.mppi_pendulum",
+      "repo": "xeno",
+      "title": "XENO-MPPI pendulum exact chunk pruning + closed loop",
+      "why": "Pruned and brute-force controls must agree to float noise, chunk opening must stay bounded, and the 50-step closed loop must reproduce the pinned trajectory; timings are never asserted.",
+      "cmd": ["{python}", "scripts/xeno_mppi_pendulum.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "closed loop 50 steps: theta \\+2\\.350 -> -1\\.665 rad",
+        "output_not_regex": "Traceback|nan"
+      },
+      "timeout_s": 900,
+      "needs": ["python", "numpy"],
+      "tags": ["papers", "mppi", "numeric", "deterministic", "numpy", "heavy"],
+      "profiles": ["full"],
+      "source": "bahira/xeno scripts/xeno_mppi_pendulum.py"
+    },
+    {
+      "id": "xen0.core",
+      "repo": "xen0",
+      "title": "XPv4 dual-bound search core self-test",
+      "why": "Exact Top-K must equal brute force with 0 bound violations on the shipped cases.",
+      "cmd": ["node", "xpv4-core.js"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "\\[selftest\\] PASS",
+        "output_not_regex": "bound violation [1-9]|Traceback"
+      },
+      "timeout_s": 60,
+      "needs": ["node"],
+      "tags": ["node", "self-test", "dual-bound", "exact-search", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xen0 xpv4-core.js"
+    },
+    {
+      "id": "xen0.m2",
+      "repo": "xen0",
+      "title": "M2 compressed-domain Top-K self-test",
+      "why": "Top-K on the compressed store must match brute force for K=1 and K=16 at the pinned decode ratio.",
+      "cmd": ["node", "xen0-lab/m2_compressed.js"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "\\[M2\\] K=16 exact match[\\s\\S]*decode ratio=0\\.332[\\s\\S]*\\[M2\\] PASS",
+        "output_not_regex": "Traceback|mismatch"
+      },
+      "timeout_s": 120,
+      "needs": ["node"],
+      "tags": ["node", "self-test", "compressed-index", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xen0 xen0-lab/m2_compressed.js"
+    },
+    {
+      "id": "xen0.m3",
+      "repo": "xen0",
+      "title": "M3 LP-optimal acquisition self-test",
+      "why": "The LP certificate must hold 2000/2000 and greedy must never be beaten over 720 permutations.",
+      "cmd": ["node", "xen0-lab/m3_acquisition.js"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "ratio 5\\.74 \\| impact 5\\.98 \\| random 7\\.02[\\s\\S]*\\[M3\\] PASS",
+        "output_not_regex": "greedy was beaten|Traceback"
+      },
+      "timeout_s": 60,
+      "needs": ["node"],
+      "tags": ["node", "self-test", "lp-optimal", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xen0 xen0-lab/m3_acquisition.js"
+    },
+    {
+      "id": "xen0.m4",
+      "repo": "xen0",
+      "title": "M4 kernel lifting self-test",
+      "why": "Numeric rank and reconstruction certificates must pass for every shipped lift.",
+      "cmd": ["node", "xen0-lab/m4_lifts.js"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "all lifting certificates PASS",
+        "output_not_regex": "Traceback"
+      },
+      "timeout_s": 60,
+      "needs": ["node"],
+      "tags": ["node", "self-test", "kernel-rank", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xen0 xen0-lab/m4_lifts.js"
+    },
+    {
+      "id": "xen0.m5",
+      "repo": "xen0",
+      "title": "M5 verifiable inference self-test",
+      "why": "An honest certificate must be accepted while every shipped cheater is rejected.",
+      "cmd": ["node", "xen0-lab/m5_verify.js"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "\\[M5\\] PASS",
+        "output_not_regex": "cheater.*ACCEPTED|Traceback"
+      },
+      "timeout_s": 120,
+      "needs": ["node"],
+      "tags": ["node", "self-test", "verification", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xen0 xen0-lab/m5_verify.js"
+    },
+    {
+      "id": "xen0.lab_all",
+      "repo": "xen0",
+      "title": "xen0 full lab M1-M6 suite",
+      "why": "The CI lab entry point must run all 7 modules with 0 skipped.",
+      "cmd": ["node", "xen0-lab/test_all.js"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "7 module\\(s\\) ran, 0 skipped",
+        "output_not_regex": "Traceback"
+      },
+      "timeout_s": 420,
+      "needs": ["node"],
+      "tags": ["node", "self-test", "full-lab", "heavy"],
+      "profiles": ["full"],
+      "source": "bahira/xen0 xen0-lab/test_all.js"
+    },
+    {
+      "id": "xeno-bench.js_codec",
+      "repo": "xeno-bench",
+      "title": "Node BF16 point-cloud decode benchmark",
+      "why": "Vendored fixtures must stay bit-exact for T1/T2 and the 577 KiB / 75.1% disk ratio must hold; timings are not asserted.",
+      "cmd": ["node", "bench_js.mjs"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "XENO T1\\s+577 KiB\\s+[\\d.]+ ms\\s+\\d+ exact[\\s\\S]*disk: 577 KiB vs 768 KiB \\(75\\.1%\\)",
+        "output_not_regex": "mismatch|Traceback"
+      },
+      "timeout_s": 180,
+      "needs": ["node"],
+      "tags": ["node", "benchmark", "bf16", "codec", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-bench bench_js.mjs"
+    },
+    {
+      "id": "browser-bot.units",
+      "repo": "browser-bot-mcp",
+      "title": "Browser-bot unit tests (Node test runner)",
+      "why": "Config splitting and job-store units must pass without the MCP SDK or network.",
+      "cmd": ["node", "--test", "test/units.test.mjs"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "pass 10\\b[\\s\\S]*fail 0\\b",
+        "output_not_regex": "not ok"
+      },
+      "timeout_s": 60,
+      "needs": ["node"],
+      "tags": ["node", "unit-tests", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/browser-bot-mcp test/units.test.mjs"
+    },
+    {
+      "id": "xeno-showcase.validate",
+      "repo": "xeno-showcase",
+      "title": "Showcase required files and local links validator",
+      "why": "The exact stdlib body of the repo's validate workflow must resolve every required file and local link.",
+      "cmd": ["{python}", "-c", "import pathlib, re, sys\nroot = pathlib.Path('.')\nrequired = ['README.md', 'index.html', 'LICENSE', 'docs/VERIFIED.md', 'docs/ROADMAP.md']\nmissing = [f for f in required if not (root / f).exists()]\nfor name in ['README.md', 'index.html']:\n    text = (root / name).read_text(encoding='utf-8')\n    links = re.findall(r'\\]\\(([^)\\s]+)\\)', text) if name.endswith('.md') else re.findall(r'(?:href|src)=\"([^\"]+)\"', text)\n    for link in links:\n        if link.startswith(('http://', 'https://', 'mailto:', '#', '//')):\n            continue\n        target = link.split('#')[0].split('?')[0]\n        if target and not (root / target).exists():\n            missing.append(f'{name} -> {link}')\nif missing:\n    print('Missing or broken:')\n    for m in missing:\n        print(' -', m)\n    sys.exit(1)\nprint('All required files and local links resolve.')"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "All required files and local links resolve\\."
+      },
+      "timeout_s": 30,
+      "needs": ["python"],
+      "tags": ["python", "stdlib", "docs-links", "deterministic", "hermetic"],
+      "profiles": ["quick", "offline", "full"],
+      "source": "bahira/xeno-showcase .github/workflows/validate.yml"
+    },
+    {
+      "id": "xeno-codex-v8-repro.ot",
+      "repo": "xeno-codex-v8-repro",
+      "title": "Entropic OT W2 re-run (6 steps)",
+      "why": "The 6-step Wasserstein flow must reproduce W2_eps 55.5882 -> 1.2832; timings and speedups are not asserted.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "test_ot.c",
+              "--cflags=-O3 -march=native -ffp-contract=off -fopenmp",
+              "--win-cflags=-Daligned_alloc(a,b)=malloc(b)", "--libs=-lm"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "W2_eps=55\\.5882[\\s\\S]*W2_eps=1\\.2832",
+        "output_not_regex": "Segmentation fault|error:"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "openmp", "exact-numeric", "ot"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-codex-v8-repro test_ot.c"
+    },
+    {
+      "id": "xeno-codex-v8-repro.qubo",
+      "repo": "xeno-codex-v8-repro",
+      "title": "QUBO 24Q-40Q re-run",
+      "why": "The 24Q optimum must match brute force exactly and the 40Q optimum must stay pinned.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "test_qubo40_v2.c",
+              "--cflags=-O3 -march=native -ffp-contract=off -fopenmp",
+              "--win-cflags=-Daligned_alloc(a,b)=malloc(b)", "--libs=-lm"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "E_min=-18\\.832984 \\(0x103c10\\)[\\s\\S]*EXACT_MATCH[\\s\\S]*E_min=-38\\.971696 \\(0xe132efb87d\\)",
+        "output_not_regex": "MISMATCH|Segmentation fault"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "openmp", "exact-numeric", "qubo"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-codex-v8-repro test_qubo40_v2.c"
+    },
+    {
+      "id": "xeno-codex-v8-repro.schrod",
+      "repo": "xeno-codex-v8-repro",
+      "title": "62D Feynman path-integral re-run",
+      "why": "Constructive, quadrature and destructive amplitudes must stay pinned and visibility must remain 0.999980.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "test_schrod.c",
+              "--cflags=-O3 -march=native -ffp-contract=off -fopenmp",
+              "--win-cflags=-Daligned_alloc(a,b)=malloc(b)", "--libs=-lm"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "I=\\s+200904\\.03[\\s\\S]*I=\\s+2\\.00[\\s\\S]*Interference Visibility V = 0\\.999980",
+        "output_not_regex": "Segmentation fault|error:"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "openmp", "exact-numeric", "schrodinger"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-codex-v8-repro test_schrod.c"
+    },
+    {
+      "id": "xeno-codex-v8-repro.diff",
+      "repo": "xeno-codex-v8-repro",
+      "title": "Diffusion denoiser + thermo re-run",
+      "why": "XPv4 and brute force must stay within float error at every step and the speciation peak must remain Cv=5.533 at step 6.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "test_diff.c",
+              "--cflags=-O3 -march=native -ffp-contract=off -fopenmp",
+              "--win-cflags=-Daligned_alloc(a,b)=malloc(b)", "--libs=-lm"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Cv=\\s+5\\.533[\\s\\S]*rel_err=[\\d.]+e-\\d+",
+        "output_not_regex": "Segmentation fault|error:"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "openmp", "exact-numeric", "diffusion"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-codex-v8-repro test_diff.c"
+    },
+    {
+      "id": "xeno-codex-v8-repro.hyp",
+      "repo": "xeno-codex-v8-repro",
+      "title": "Lorentz H^63 tree re-run",
+      "why": "Top-1 must stay 8/8 exact with the pinned maximum geodesic error; timings and chunk averages are not asserted.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "test_hyp.c",
+              "--cflags=-O3 -march=native -ffp-contract=off -fopenmp",
+              "--win-cflags=-Daligned_alloc(a,b)=malloc(b)", "--libs=-lm"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Top1 Exact=8/8[\\s\\S]*Geodesic Error=1\\.04e-03",
+        "output_not_regex": "Segmentation fault|error:"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "openmp", "exact-numeric", "hyperbolic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-codex-v8-repro test_hyp.c"
+    },
+    {
+      "id": "omega-inference.unittest",
+      "repo": "omega-inference",
+      "title": "omega-inference unit suite (27 tests)",
+      "why": "Exact integer certificates, margins and superpage bounds must pass against the pinned source tree (PYTHONPATH=src, not an installed copy).",
+      "cmd": ["{python}", "-m", "unittest", "discover", "-s", "tests"],
+      "env": {"PYTHONPATH": "src"},
+      "expect": {
+        "exit": 0,
+        "output_regex": "Ran 27 tests[\\s\\S]*\\bOK\\b",
+        "output_not_regex": "FAILED"
+      },
+      "timeout_s": 180,
+      "needs": ["python"],
+      "tags": ["unit-tests", "certificates", "exact-integer", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/omega-inference tests/ (README: python -m unittest discover -s tests)"
+    },
+    {
+      "id": "omega-inference.microbench_reads",
+      "repo": "omega-inference",
+      "title": "Read-count regression guard vs committed baseline",
+      "why": "Deterministic read counts (not timings) must not regress against benchmarks/core_baseline.json.",
+      "cmd": ["{python}", "benchmarks/core_microbench.py", "--baseline", "benchmarks/core_baseline.json", "--check"],
+      "env": {"PYTHONPATH": "src"},
+      "expect": {
+        "exit": 0,
+        "output_regex": "vs baseline:",
+        "output_not_regex": "REGRESSED"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "numpy"],
+      "tags": ["benchmark", "read-counts", "regression", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/omega-inference benchmarks/core_microbench.py"
+    },
+    {
+      "id": "kernel-forge.pytest",
+      "repo": "kernel-forge",
+      "title": "kernel-forge test suite (31 tests)",
+      "why": "Bernstein bounds, the bytecode VM, SE(3) certificates and the Lean/CUDA exporters must all pass.",
+      "cmd": ["{python}", "-m", "pytest", "-q"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "31 passed in [\\d.]+s",
+        "output_not_regex": "\\d+ failed|\\d+ error"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "pytest", "numpy"],
+      "tags": ["unit-tests", "certificates", "kernels", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/kernel-forge tests/ (README: python -m pytest -q)"
+    },
+    {
+      "id": "brainlab.gate_demo",
+      "repo": "brainlab",
+      "title": "Certified pairwise gate demo",
+      "why": "Clear wins must certify while pure noise must stay UNCERTIFIED (the anti-sycophancy property).",
+      "cmd": ["{python}", "gate.py", "--demo"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "pure noise\\s+certificate=UNCERTIFIED",
+        "output_not_regex": "Traceback|AssertionError"
+      },
+      "timeout_s": 60,
+      "needs": ["python", "numpy"],
+      "tags": ["claims", "certificate", "stats", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/brainlab gate.py --demo"
+    },
+    {
+      "id": "brainlab.xpv4",
+      "repo": "brainlab",
+      "title": "XPv4 exact top-k index vs brute force",
+      "why": "The XPv4 tree bounds and gradient finite differences must match the brute-force and analytic references.",
+      "cmd": ["{python}", "tests_xpv4.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "ALL CHECKS PASS",
+        "output_not_regex": "FAIL|Traceback"
+      },
+      "timeout_s": 60,
+      "needs": ["python", "numpy"],
+      "tags": ["xpv4", "exact-topk", "gradient-check", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/brainlab tests_xpv4.py"
+    },
+    {
+      "id": "brainlab.pytest_gates",
+      "repo": "brainlab",
+      "title": "Acceptance, data-hygiene and loop-retrofit gate tests (29 tests)",
+      "why": "The statistical gates that decide whether an improvement exceeds noise must pass their own unit tests.",
+      "cmd": ["{python}", "-m", "pytest", "-q", "tests_acceptance_gate.py",
+              "tests_data_hygiene_gate.py", "tests_loop_retrofit_gate.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "29 passed in [\\d.]+s",
+        "output_not_regex": "\\d+ failed|\\d+ error"
+      },
+      "timeout_s": 120,
+      "needs": ["python", "pytest", "numpy"],
+      "tags": ["unit-tests", "stats", "acceptance", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/brainlab tests_*_gate.py"
+    },
+    {
+      "id": "experiments.feed",
+      "repo": "experiments",
+      "title": "Experiment feed and README links validate",
+      "why": "Every experiment entry, report file and README link must resolve in the committed feed.",
+      "cmd": ["{python}", "docs/check_feed.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "feed ok: 114 experiments, 10 domains, 3 agents, all reports and README links resolve"
+      },
+      "timeout_s": 120,
+      "needs": ["python"],
+      "tags": ["docs", "feed", "links", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/experiments docs/check_feed.py (CI step)"
+    },
+    {
+      "id": "experiments.marginals",
+      "repo": "experiments",
+      "title": "Experiment feed marginals are consistent",
+      "why": "Per-domain and per-agent marginals recomputed from the feed must agree with the published counts.",
+      "cmd": ["{python}", "docs/marginals.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "all marginals consistent over 114 experiments"
+      },
+      "timeout_s": 60,
+      "needs": ["python"],
+      "tags": ["docs", "marginals", "deterministic", "hermetic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/experiments docs/marginals.py (CI step)"
+    },
+    {
+      "id": "experiments.pytest",
+      "repo": "experiments",
+      "title": "experiments test suite (12 tests)",
+      "why": "The feed parser and ecosystem invariants must pass their pytest suite.",
+      "cmd": ["{python}", "-m", "pytest", "-q", "tests"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "12 passed in [\\d.]+s",
+        "output_not_regex": "\\d+ failed|\\d+ error"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "pytest"],
+      "tags": ["unit-tests", "feed", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/experiments tests/ (CI: python -m pytest tests -q)"
+    },
+    {
+      "id": "xeno-dna.trinity",
+      "repo": "xeno-dna",
+      "title": "DNA storage heal + OLAP + cloak worlds",
+      "why": "The DNA round-trip must stay 973 nt to executable with 40/40 mutations healed (FP=0), and all three worlds must finish with RC=0.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "trinity.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--win-libs=-lpsapi", "--timeout", "600"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "\\[MONDE 1 - XENO-DNA-HEAL\\] 98376 nt DNA .*40/40 mutations healed[\\s\\S]*ALL WORLDS PASSED in [\\d.]+ s .*\\(RC=0\\)",
+        "output_not_regex": "Segmentation fault|FAILED"
+      },
+      "timeout_s": 720,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "openmp", "dna", "olap", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-dna trinity.c (README build + run)"
+    },
+    {
+      "id": "xeno-moe.zerocopy",
+      "repo": "xeno-moe",
+      "title": "ZeroCopy-MoE Top-2 routing exactness",
+      "why": "Top-2 expert routing must be exact on the shipped case; the measured speedup is machine-dependent and is not asserted.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "zerocopy_moe.c",
+              "--cflags=-O3 -march=native -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "180"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Top2_Match=2/2 EXACT",
+        "output_not_regex": "Segmentation fault|MISMATCH"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "openmp", "moe", "routing", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-moe zerocopy_moe.c (README build + run)"
+    },
+    {
+      "id": "xeno-quantum.top20",
+      "repo": "xeno-quantum",
+      "title": "20 quantum/compression miracles in one binary",
+      "why": "All 20 miracles must complete with RC=0, the compressed 20-qubit Hadamard state must stay unit norm, and Hoelder KV pruning must keep 8/8 recall.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "top20.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--win-libs=-lpsapi", "--timeout", "300"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "20/20 MIRACLES COMPLETE[\\s\\S]*EXIT RC = 0",
+        "output_not_regex": "Segmentation fault"
+      },
+      "timeout_s": 360,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "openmp", "quantum", "compression", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-quantum top20.c (README build + run)"
+    },
+    {
+      "id": "xeno-gwt-swarm-d64.irls",
+      "repo": "xeno-gwt-swarm-d64",
+      "title": "Robust IRLS Procrustes + GWT workspace",
+      "why": "IRLS must recover cos=0.99997 and the 4-observer workspace must beat the best solo score with RESULT: PASS.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "xp_gwt_swarm.c",
+              "--cflags=-O3 -march=native -Wall -Wextra", "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "cos\\(R, R_true\\)=0\\.99997[\\s\\S]*workspace\\(4 loops\\)=0\\.7626[\\s\\S]*RESULT: PASS",
+        "output_not_regex": "RESULT: FAIL|Segmentation fault"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "procrustes", "irls", "gwt", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-gwt-swarm-d64 xp_gwt_swarm.c (README build + run)"
+    },
+    {
+      "id": "xeno-selfspec.unified4k",
+      "repo": "xeno-selfspec",
+      "title": "Unified-4K self-spec prototype ratios",
+      "why": "The three weight regimes must keep their pinned compression ratios with memcmp=OK; throughput is machine-specific and not asserted.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "unified4k_selfspec.c",
+              "--cflags=-O3 -march=native -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "180"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Ratio=66\\.66%[\\s\\S]*Ratio=43\\.23%[\\s\\S]*memcmp=OK",
+        "output_not_regex": "Segmentation fault|memcmp=FAIL"
+      },
+      "timeout_s": 240,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "openmp", "unified4k", "selfspec", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-selfspec unified4k_selfspec.c"
+    },
+    {
+      "id": "xeno-prototypes.p01_encoder",
+      "repo": "xeno-prototypes",
+      "title": "#1 Repo-Forge AVX2 encoder round-trip",
+      "why": "The AVX2 v7 encoder must stay bit-identical to scalar (memcmp=OK); the speedup itself is machine-dependent.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "features/01_repo_forge_avx2_encoder.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Scalar=[\\d.]+ GB/s vs AVX2=[\\d.]+ GB/s[\\s\\S]*memcmp=OK \\(0\\)",
+        "output_not_regex": "Segmentation fault|memcmp=FAIL"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "avx2", "encoder", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-prototypes features/01_repo_forge_avx2_encoder.c"
+    },
+    {
+      "id": "xeno-prototypes.p02_ddp",
+      "repo": "xeno-prototypes",
+      "title": "#2 DDP gradient-sync compression ratio",
+      "why": "The gradient compression ratio must stay 75.05% with memcmp=OK; the AllReduce speedup is a network-model result and is not asserted.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "features/02_ddp_gradsync.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Ratio=75\\.05%[\\s\\S]*memcmp=OK \\(0\\)",
+        "output_not_regex": "Segmentation fault|memcmp=FAIL"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "avx2", "gradient-compression", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-prototypes features/02_ddp_gradsync.c"
+    },
+    {
+      "id": "xeno-prototypes.p03_voice_shield",
+      "repo": "xeno-prototypes",
+      "title": "#3 Adversarial voice shield (20/20, SNR gain)",
+      "why": "All 20 attacked samples must be scrubbed with 0 false positives while clean samples stay bit-exact and SNR goes 46.4 -> 169.0 dB.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "features/03_adversarial_voice_shield.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Scrubbed=20/20 \\(FP=0\\)[\\s\\S]*SNR: Attacked=46\\.4 dB -> Sanitized=169\\.0 dB",
+        "output_not_regex": "Segmentation fault|CleanSamplesBitExact=NO"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "audio", "sanitizer", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-prototypes features/03_adversarial_voice_shield.c"
+    },
+    {
+      "id": "xeno-prototypes.p04_fractal_tans",
+      "repo": "xeno-prototypes",
+      "title": "#4 Fractal-L1 tANS compression ratio",
+      "why": "The 4-table fractal tANS must keep the pinned ratio 55.96% -> 31.34% with memcmp=OK; decode speed is machine-specific.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "features/04_fractal_l1_tans.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Global_tANS=55\\.96% vs Fractal_4Table=31\\.34%[\\s\\S]*memcmp=OK \\(0\\)",
+        "output_not_regex": "Segmentation fault|memcmp=FAIL"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "tans", "compression", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-prototypes features/04_fractal_l1_tans.c"
+    },
+    {
+      "id": "xeno-prototypes.p05_bidir_tans",
+      "repo": "xeno-prototypes",
+      "title": "#5 Bidirectional tANS error isolation",
+      "why": "Segmented decoding must keep the pinned recovery 54.4% -> 93.8% with the single-segment isolation property.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "features/05_bidirectional_tans.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "1-Way Recovery=54\\.4%[\\s\\S]*BiDir-Segmented=93\\.8%",
+        "output_not_regex": "Segmentation fault"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "tans", "error-isolation", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-prototypes features/05_bidirectional_tans.c"
+    },
+    {
+      "id": "xeno-prototypes.p06_telemetry",
+      "repo": "xeno-prototypes",
+      "title": "#6 Piggyback telemetry (ratio, SNR, exact match)",
+      "why": "The hidden 256-byte telemetry must decode exactly through the compressed stream at the pinned ratio and SNR.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "features/06_piggyback_telemetry.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Comp=60\\.53%[\\s\\S]*SensorSNR=151\\.1 dB[\\s\\S]*TelemetryMatch=100% EXACT",
+        "output_not_regex": "Segmentation fault|memcmp=FAIL"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "telemetry", "compression", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-prototypes features/06_piggyback_telemetry.c"
+    },
+    {
+      "id": "xeno-prototypes.p07_kv_eviction",
+      "repo": "xeno-prototypes",
+      "title": "#7 KV semantic eviction recall (FIFO vs exponent-norm)",
+      "why": "Exponent-norm eviction must keep 10/10 recall where FIFO keeps 0/10 on the pinned workload.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "features/07_kv_semantic_eviction.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "FIFO_Recall@10=0/10 \\(0%\\) vs XENO_ExpNorm_Recall@10=10/10",
+        "output_not_regex": "Segmentation fault"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "kv-cache", "eviction", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-prototypes features/07_kv_semantic_eviction.c"
+    },
+    {
+      "id": "xeno-prototypes.p09_3dgs",
+      "repo": "xeno-prototypes",
+      "title": "#9 1M-splat Top7-3bit packer",
+      "why": "The 1M-splat packer must keep the pinned 73.00% ratio with memcmp=OK; encode/decode speeds are machine-specific.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "features/09_3dgs_1m_splats.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Raw=28\\.00 MB -> Top7-3Bit=20\\.44 MB \\(73\\.00%\\)[\\s\\S]*memcmp=OK \\(0\\)",
+        "output_not_regex": "Segmentation fault|memcmp=FAIL"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "avx2", "3dgs", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-prototypes features/09_3dgs_1m_splats.c"
+    },
+    {
+      "id": "xeno-prototypes.p10_subbotin",
+      "repo": "xeno-prototypes",
+      "title": "#10 8-way Subbotin range coder",
+      "why": "The 8-lane SIMD range coder must keep the pinned 38.09% ratio with memcmp=OK; speed ratios are machine-specific.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "features/10_subbotin_8way_simd.c",
+              "--cflags=-O3 -mavx2 -mbmi2 -mfma -ffp-contract=off -fopenmp",
+              "--libs=-lm", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "Ratio=38\\.09%[\\s\\S]*memcmp=OK \\(0\\)",
+        "output_not_regex": "Segmentation fault|memcmp=FAIL"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "avx2", "range-coder", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-prototypes features/10_subbotin_8way_simd.c"
+    },
+    {
+      "id": "xeno.schrodinger_flow",
+      "repo": "xeno",
+      "title": "XENO-SCHROEDINGER-FLOW exact chunk pruning",
+      "why": "Pruned Neff, D*, lnZ and entropy must equal the brute-force values for every sigma at D=16 and D=64; timings are not asserted.",
+      "cmd": ["{python}", "scripts/xeno_schrodinger_flow.py"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "N=65536 D=16 chunks=4096[\\s\\S]*0\\.250\\s+10511\\.19\\s+10511\\.19[\\s\\S]*N=65536 D=64 chunks=4096",
+        "output_not_regex": "Traceback"
+      },
+      "timeout_s": 300,
+      "needs": ["python", "numpy"],
+      "tags": ["papers", "schrodinger", "numeric", "deterministic", "numpy"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno scripts/xeno_schrodinger_flow.py"
+    },
+    {
+      "id": "xeno-papers.audit",
+      "repo": "xeno-papers",
+      "title": "xeno-papers corpus and notebook syntax audit",
+      "why": "Top-level paper Markdown and the T4 notebook code cells must stay readable and compilable.",
+      "cmd": ["{python}", "{harness}/xeno_harness/papers.py", "{repo}"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "papers audit: PASS \\(0 problem\\(s\\)\\)",
+        "output_not_regex": "papers audit: FAIL|^PROBLEM "
+      },
+      "timeout_s": 60,
+      "needs": ["python"],
+      "tags": ["papers", "notebooks", "docs", "deterministic", "hermetic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/xeno-papers papers + notebooks (harness audit)"
+    },
+    {
+      "id": "SpearVM.encoding",
+      "repo": "SpearVM",
+      "title": "SpearVM instruction encoding + execution smoke test",
+      "why": "The standalone C encoding test must print TOUS PASS with 0 failures; the Python suite needs native JIT libraries and is not gated.",
+      "cmd": ["{python}", "{harness}/tools/cc_run.py", "tests/test_encoding.c",
+              "--cflags=-O2 -mavx2 -static", "--timeout", "120"],
+      "expect": {
+        "exit": 0,
+        "output_regex": "TOUS PASS \\(0 echec\\(s\\)\\)",
+        "output_not_regex": "[1-9]\\d* echec"
+      },
+      "timeout_s": 180,
+      "needs": ["python", "gcc"],
+      "platforms": ["linux", "win32"],
+      "tags": ["c", "gcc", "encoding", "smoke-test", "deterministic"],
+      "profiles": ["offline", "full"],
+      "source": "bahira/SpearVM tests/test_encoding.c (Makefile: encoding target)"
     }
   ]
 }

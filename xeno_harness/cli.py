@@ -12,6 +12,7 @@ from pathlib import Path
 from . import __version__
 from .claims import census
 from .drift import local_drift, online_drift
+from .papers import audit_papers
 from .receipt import SCHEMA, utc_now, verify_receipt, write_receipt
 from .registry import (
     PROFILES, TIERS, RegistryError, detect_tools, discover_repos, gate_skip_reason,
@@ -127,7 +128,7 @@ def cmd_doctor(args) -> int:
     print(f"xeno-harness {__version__} | Python {platform.python_version()} | platform {platform_key()} "
           f"| {platform.platform()}")
     tool_bits = []
-    for name in ("git", "gcc", "g++", "bash", "powershell", "pytest", "numpy", "torch", "gh"):
+    for name in ("git", "gcc", "g++", "bash", "powershell", "node", "pytest", "numpy", "torch", "gh"):
         t = tools.get(name, {})
         tool_bits.append(f"{name}:{'ok' if t.get('ok') else 'MISSING'}")
     print("tools: " + "  ".join(tool_bits))
@@ -151,6 +152,9 @@ def cmd_doctor(args) -> int:
 
 def cmd_run(args) -> int:
     reg, roots, tools, repo_map = _ctx(args)
+    if args.jobs < 1:
+        print("xeno-harness: --jobs must be >= 1", file=sys.stderr)
+        return 2
     try:
         gates = select_gates(reg, args.profile, gate_ids=tuple(args.gate or ()),
                              tags=tuple(args.tag or ()), repos=tuple(args.repo or ()))
@@ -166,6 +170,7 @@ def cmd_run(args) -> int:
     results = run_gates(
         gates, repo_map=repo_map, tools=tools, allow_network=args.allow_network,
         timeout_scale=args.timeout_scale, harness_root=str(Path(__file__).resolve().parent.parent),
+        jobs=args.jobs,
     )
     elapsed = round(time.time() - t0, 3)
     finished = utc_now()
@@ -194,6 +199,7 @@ def cmd_run(args) -> int:
         "schema": SCHEMA,
         "harness_version": __version__,
         "profile": args.profile if not args.gate else "gates",
+        "jobs": args.jobs,
         "started_at": started,
         "finished_at": finished,
         "duration_s": elapsed,
@@ -312,6 +318,41 @@ def cmd_claims(args) -> int:
     return 1 if report["totals"]["problems"] else 0
 
 
+def cmd_papers(args) -> int:
+    reg, roots, tools, repo_map = _ctx(args)
+    name = args.repo_name
+    if name not in reg.repos:
+        print(f"xeno-harness: unknown repo {name!r}", file=sys.stderr)
+        return 2
+    found = repo_map.get(name)
+    if not found:
+        print(f"xeno-harness: repo '{name}' not checked out under searched roots", file=sys.stderr)
+        return 2
+    report = audit_papers(found["path"])
+    report["head"] = found["head"]
+    report["pin"] = reg.repos[name]["pinned_sha"]
+    report["pin_match"] = bool(found.get("pin_match"))
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        print(f"papers audit: {name} @ {found['head'][:10] or '?'} (pin_match={report['pin_match']}) | "
+              f"top md={report['top_md']} pdf={report['top_pdf']} pairs={len(report['pairs'])} "
+              f"md_only={len(report['md_only'])} pdf_only={len(report['pdf_only'])}")
+        print(f"pdfs checked={report['pdf_checked']} invalid={len(report['pdf_invalid'])} | "
+              f"duplicate copies identical={len(report['duplicates_identical'])} "
+              f"differ={len(report['duplicates_differ'])} | notebooks={report['notebooks_checked']} "
+              f"code_cells={report['code_cells_checked']} notebook_problems={len(report['notebook_problems'])}")
+        if report["md_only"]:
+            print("md only (no pdf): " + ", ".join(report["md_only"]))
+        if report["duplicates_differ"]:
+            print("copies differ between papers/ and papers/pdf/: " + ", ".join(report["duplicates_differ"]))
+        for p in report["problems"]:
+            print(f"PROBLEM {p}")
+        print(f"papers audit: {'PASS' if not report['problems'] else 'FAIL'} "
+              f"({len(report['problems'])} problem(s))")
+    return 0 if not report["problems"] else 1
+
+
 def cmd_selftest(args) -> int:
     checks = run_selftest()
     for c in checks:
@@ -362,6 +403,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--no-receipt", action="store_true")
     sp.add_argument("--allow-network", action="store_true", help="allow gates that need network")
     sp.add_argument("--timeout-scale", type=float, default=1.0)
+    sp.add_argument("--jobs", type=int, default=1,
+                    help="run up to N gates concurrently; results keep selection order")
     sp.add_argument("--verbose", "-v", action="store_true")
     sp.set_defaults(func=cmd_run)
 
@@ -382,6 +425,12 @@ def build_parser() -> argparse.ArgumentParser:
     add_repos_dir(sp)
     sp.add_argument("--json", action="store_true")
     sp.set_defaults(func=cmd_claims)
+
+    sp = sub.add_parser("papers", help="offline audit of a checkout's papers corpus (pairs, PDFs, notebooks)")
+    sp.add_argument("repo_name", nargs="?", default="xeno")
+    add_repos_dir(sp)
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_papers)
 
     sp = sub.add_parser("selftest", help="hermetic self-checks (no network, no repos, no compiler)")
     sp.set_defaults(func=cmd_selftest)

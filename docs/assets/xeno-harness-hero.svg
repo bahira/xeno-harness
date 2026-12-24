@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-label="xeno-harness: pinned registry to gate runner to SHA-256 receipt">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#131922"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#3fb950"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161b22"/>
+      <stop offset="1" stop-color="#11161d"/>
+    </linearGradient>
+    <style>
+      text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; }
+      @keyframes dash { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
+      @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+      @keyframes glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      .flow { stroke-dasharray: 8 6; animation: dash 1.2s linear infinite; }
+      .rev { animation-direction: reverse; }
+      .pulse { animation: pulse 2.4s ease-in-out infinite; }
+      .glow { animation: glow 3s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="338" rx="14" fill="url(#bg)" stroke="#30363d"/>
+  <rect x="1" y="1" width="958" height="5" rx="3" fill="url(#accent)"/>
+
+  <text x="40" y="52" font-size="27" font-weight="700" fill="#e6edf3">xeno-harness</text>
+  <text x="40" y="78" font-size="13.5" fill="#8b949e">Deterministic CPU control plane for the XENO ecosystem &#183; pinned provenance &#183; executable gates &#183; canonical SHA-256 receipts</text>
+
+  <!-- pipeline boxes -->
+  <g>
+    <rect x="40" y="106" width="250" height="148" rx="11" fill="url(#box)" stroke="#30363d"/>
+    <rect x="40" y="106" width="250" height="3" rx="1.5" fill="#22d3ee" opacity="0.8"/>
+    <text x="58" y="134" font-size="11" letter-spacing="1.6" fill="#8b949e">REGISTRY</text>
+    <text x="58" y="174" font-size="32" font-weight="700" fill="#22d3ee">91</text>
+    <text x="106" y="174" font-size="14" fill="#c9d1d9">pinned repos</text>
+    <text x="58" y="200" font-size="12" fill="#8b949e">6 tiers &#183; snapshot 2026-12-24</text>
+    <text x="58" y="220" font-size="12" fill="#8b949e">default-branch SHA per repo</text>
+    <text x="58" y="240" class="mono" font-size="11" fill="#6e7681">repos.json &#183; gates.json</text>
+  </g>
+
+  <g>
+    <rect x="355" y="106" width="250" height="148" rx="11" fill="url(#box)" stroke="#30363d"/>
+    <rect x="355" y="106" width="250" height="3" rx="1.5" fill="#3fb950" opacity="0.8"/>
+    <text x="373" y="134" font-size="11" letter-spacing="1.6" fill="#8b949e">GATE RUNNER</text>
+    <text x="373" y="174" font-size="32" font-weight="700" fill="#3fb950">51</text>
+    <text x="421" y="174" font-size="14" fill="#c9d1d9">executable gates</text>
+    <text x="373" y="200" font-size="12" fill="#8b949e">quick 6 &#183; offline 49 &#183; full 51</text>
+    <text x="373" y="220" font-size="12" fill="#8b949e">--jobs N &#183; private temp dirs</text>
+    <text x="373" y="240" class="mono" font-size="11" fill="#6e7681">SKIP, never FAIL, if repo/tool absent</text>
+  </g>
+
+  <g>
+    <rect x="670" y="106" width="250" height="148" rx="11" fill="url(#box)" stroke="#30363d"/>
+    <rect x="670" y="106" width="250" height="3" rx="1.5" fill="#a78bfa" opacity="0.8"/>
+    <text x="688" y="134" font-size="11" letter-spacing="1.6" fill="#8b949e">RECEIPT</text>
+    <text x="688" y="172" font-size="26" font-weight="700" fill="#a78bfa">SHA-256</text>
+    <text x="688" y="198" font-size="12" fill="#8b949e">canonical JSON &#183; sorted keys</text>
+    <text x="688" y="218" font-size="12" fill="#8b949e">hash, verdict, summary, repos</text>
+    <text x="688" y="238" class="mono" font-size="11" fill="#3fb950">verify offline &#183; tamper-evident</text>
+  </g>
+
+  <!-- animated connectors -->
+  <path d="M290 180 H355" stroke="#22d3ee" stroke-width="2" fill="none" class="flow"/>
+  <path d="M605 180 H670" stroke="#a78bfa" stroke-width="2" fill="none" class="flow rev"/>
+  <circle cx="322" cy="180" r="3.5" fill="#22d3ee" class="pulse"/>
+  <circle cx="638" cy="180" r="3.5" fill="#a78bfa" class="pulse"/>
+
+  <!-- bottom chips -->
+  <g font-size="12" fill="#c9d1d9">
+    <rect x="40" y="282" width="196" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text x="56" y="302">Python stdlib only</text>
+    <rect x="248" y="282" width="196" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text x="264" y="302">0 network by default</text>
+    <rect x="456" y="282" width="172" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text x="472" y="302">20 repos gated</text>
+    <rect x="640" y="282" width="280" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <text x="656" y="302">papers: 44 PDFs &#183; 29 notebooks &#183; 232 cells</text>
+  </g>
+</svg>

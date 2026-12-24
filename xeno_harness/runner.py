@@ -10,7 +10,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from .registry import gate_skip_reason, render_cmd
+from .registry import gate_skip_reason, render_cmd, render_env
 
 TAIL_CHARS = 1200
 
@@ -66,65 +66,81 @@ def evaluate_expect(expect: dict, rc: int, output: str) -> tuple[bool, str | Non
     return (not reasons), ("; ".join(reasons) if reasons else None), matched
 
 
+def _run_one(gate: dict, repo_map: dict, tools: dict, allow_network: bool,
+             timeout_scale: float, harness_root: str, python: str, tmpd: str) -> dict:
+    base = {"gate": gate["id"], "title": gate.get("title", ""), "repo": gate["repo"]}
+    reason = gate_skip_reason(gate, repo_map, tools, allow_network)
+    if reason:
+        return {**base, "status": "SKIP", "exit_code": None, "duration_s": 0.0, "reason": reason}
+
+    repo_dir = repo_map[gate["repo"]]["path"]
+    safe_id = re.sub(r"[^A-Za-z0-9_.-]", "_", gate["id"])
+    gate_tmp = Path(tmpd) / safe_id
+    gate_tmp.mkdir(parents=True, exist_ok=True)
+    ctx = {"python": python, "repo": repo_dir, "harness": harness_root, "tmp": str(gate_tmp)}
+    cmd = render_cmd(gate, ctx)
+    gate_env = render_env(gate, ctx)
+    if gate_env:
+        base["env"] = gate_env
+    timeout = float(gate.get("timeout_s", 120)) * float(timeout_scale)
+
+    env = os.environ.copy()
+    env.setdefault("PYTHONUTF8", "1")
+    env.setdefault("PYTHONIOENCODING", "utf-8")
+    env.update(gate_env)
+
+    t0 = time.perf_counter()
+    try:
+        p = subprocess.run(cmd, cwd=repo_dir, env=env, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=timeout)
+        dur = round(time.perf_counter() - t0, 3)
+        out = combined_output(p.stdout or "", p.stderr or "")
+        ok, why, matched = evaluate_expect(gate.get("expect", {}), p.returncode, out)
+        res = {**base, "status": "PASS" if ok else "FAIL", "exit_code": p.returncode,
+               "duration_s": dur, "cmd": cmd,
+               "output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
+               "output_bytes": len(out.encode("utf-8"))}
+        if matched:
+            res["matched"] = matched
+        if why:
+            res["reason"] = why
+            res["tail"] = tail(out)
+    except subprocess.TimeoutExpired as exc:
+        dur = round(time.perf_counter() - t0, 3)
+        out = combined_output(_as_text(exc.stdout), _as_text(exc.stderr))
+        res = {**base, "status": "FAIL", "exit_code": None, "duration_s": dur, "cmd": cmd,
+               "reason": f"timeout after {timeout:g}s",
+               "output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
+               "tail": tail(out)}
+    except OSError as exc:
+        dur = round(time.perf_counter() - t0, 3)
+        res = {**base, "status": "ERROR", "exit_code": None, "duration_s": dur,
+               "cmd": cmd, "reason": f"failed to launch: {exc}"}
+    return res
+
+
 def run_gates(gates: list[dict], *, repo_map: dict, tools: dict, allow_network: bool = False,
               timeout_scale: float = 1.0, harness_root: str | None = None,
-              python: str | None = None) -> list[dict]:
-    """Run each runnable gate; never raises for a failing gate."""
+              python: str | None = None, jobs: int = 1) -> list[dict]:
+    """Run each runnable gate; never raises for a failing gate.
+
+    ``jobs > 1`` runs up to that many gates concurrently in threads (each gate
+    is its own subprocess + temp dir). Results keep the selection order.
+    """
     python = python or sys.executable
     harness_root = str(harness_root or Path(__file__).resolve().parent.parent)
-    results: list[dict] = []
+    jobs = max(1, int(jobs or 1))
 
     with tempfile.TemporaryDirectory(prefix="xeno-harness-") as tmpd:
-        for gate in gates:
-            base = {"gate": gate["id"], "title": gate.get("title", ""), "repo": gate["repo"]}
-            reason = gate_skip_reason(gate, repo_map, tools, allow_network)
-            if reason:
-                results.append({**base, "status": "SKIP", "exit_code": None,
-                                "duration_s": 0.0, "reason": reason})
-                continue
+        def task(gate: dict) -> dict:
+            return _run_one(gate, repo_map, tools, allow_network, timeout_scale,
+                            harness_root, python, tmpd)
 
-            repo_dir = repo_map[gate["repo"]]["path"]
-            safe_id = re.sub(r"[^A-Za-z0-9_.-]", "_", gate["id"])
-            gate_tmp = Path(tmpd) / safe_id
-            gate_tmp.mkdir(parents=True, exist_ok=True)
-            ctx = {"python": python, "repo": repo_dir, "harness": harness_root, "tmp": str(gate_tmp)}
-            cmd = render_cmd(gate, ctx)
-            timeout = float(gate.get("timeout_s", 120)) * float(timeout_scale)
-
-            env = os.environ.copy()
-            env.setdefault("PYTHONUTF8", "1")
-            env.setdefault("PYTHONIOENCODING", "utf-8")
-
-            t0 = time.perf_counter()
-            try:
-                p = subprocess.run(cmd, cwd=repo_dir, env=env, capture_output=True, text=True,
-                                   encoding="utf-8", errors="replace", timeout=timeout)
-                dur = round(time.perf_counter() - t0, 3)
-                out = combined_output(p.stdout or "", p.stderr or "")
-                ok, why, matched = evaluate_expect(gate.get("expect", {}), p.returncode, out)
-                res = {**base, "status": "PASS" if ok else "FAIL", "exit_code": p.returncode,
-                       "duration_s": dur, "cmd": cmd,
-                       "output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
-                       "output_bytes": len(out.encode("utf-8"))}
-                if matched:
-                    res["matched"] = matched
-                if why:
-                    res["reason"] = why
-                    res["tail"] = tail(out)
-            except subprocess.TimeoutExpired as exc:
-                dur = round(time.perf_counter() - t0, 3)
-                out = combined_output(_as_text(exc.stdout), _as_text(exc.stderr))
-                res = {**base, "status": "FAIL", "exit_code": None, "duration_s": dur, "cmd": cmd,
-                       "reason": f"timeout after {timeout:g}s",
-                       "output_sha256": hashlib.sha256(out.encode("utf-8")).hexdigest(),
-                       "tail": tail(out)}
-            except OSError as exc:
-                dur = round(time.perf_counter() - t0, 3)
-                res = {**base, "status": "ERROR", "exit_code": None, "duration_s": dur,
-                       "cmd": cmd, "reason": f"failed to launch: {exc}"}
-            results.append(res)
-
-    return results
+        if jobs == 1 or len(gates) <= 1:
+            return [task(g) for g in gates]
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=min(jobs, len(gates))) as pool:
+            return list(pool.map(task, gates))
 
 
 def summarize(results: list[dict]) -> dict:

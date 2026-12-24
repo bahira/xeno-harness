@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .claims import validate_claims_doc
 from .drift import compare_pin
+from .papers import audit_papers
 from .receipt import SCHEMA, canonical_bytes, sign_receipt, verify_receipt
 from .registry import load_registry, render_cmd, select_gates
 from .runner import run_gates, summarize, verdict_of
@@ -68,6 +69,51 @@ def _runner_checks(add) -> None:
     add("runner: verdict FAIL when a gate fails", verdict_of(summary) == "FAIL", verdict_of(summary))
     add("runner: verdict INCOMPLETE when all skipped",
         verdict_of(summarize([by["s.skip_repo"]])) == "INCOMPLETE", "")
+
+    par = [
+        {**base, "id": f"p.g{i}", "cmd": [py, "-c", f"import time; time.sleep(0.05); print('P{i}')"],
+         "expect": {"exit": 0, "output_regex": f"P{i}"}}
+        for i in range(4)
+    ]
+    with tempfile.TemporaryDirectory(prefix="xeno-harness-selftest-") as td:
+        repo_map = {"fake": {"name": "fake", "path": td, "head": "0" * 40, "dirty": False, "pin_match": True}}
+        pres = run_gates(par, repo_map=repo_map, tools=tools, jobs=4)
+    add("runner: parallel jobs keep order and all pass",
+        [r["gate"] for r in pres] == [f"p.g{i}" for i in range(4)]
+        and all(r["status"] == "PASS" for r in pres),
+        ",".join(r["status"] for r in pres))
+
+
+def _papers_checks(add) -> None:
+    def pdf() -> bytes:
+        body = b"%PDF-1.4\n" + b"x" * 1024 + b"\n%%EOF\n"
+        return body
+
+    with tempfile.TemporaryDirectory(prefix="xeno-harness-selftest-") as td:
+        papers = Path(td) / "papers"
+        (papers / "pdf").mkdir(parents=True)
+        (papers / "notebooks").mkdir()
+        (papers / "a.md").write_text("# a\n", encoding="utf-8")
+        (papers / "a.pdf").write_bytes(pdf())
+        (papers / "pdf" / "a.pdf").write_bytes(pdf())
+        (papers / "notebooks" / "n.ipynb").write_text(json.dumps(
+            {"cells": [{"cell_type": "code", "source": ["x = 1 + 1\n"]}]}), encoding="utf-8")
+        rep = audit_papers(td)
+        add("papers: clean fixture passes",
+            rep["problems"] == [] and rep["pairs"] == ["a"]
+            and rep["duplicates_identical"] == ["a"] and rep["code_cells_checked"] == 1,
+            json.dumps(rep["problems"]))
+
+        (papers / "b.pdf").write_bytes(b"not a pdf")
+        (papers / "c.pdf").write_bytes(pdf())
+        (papers / "notebooks" / "bad.ipynb").write_text(json.dumps(
+            {"cells": [{"cell_type": "code", "source": ["def (:\n"]}]}), encoding="utf-8")
+        bad = audit_papers(td)
+        add("papers: broken pdf, unpaired pdf and syntax-error notebook detected",
+            any("b.pdf" in p and "too small" in p for p in bad["problems"])
+            and any("c.pdf" in p and "no matching" in p for p in bad["problems"])
+            and any("bad.ipynb" in p for p in bad["problems"]),
+            str(len(bad["problems"])) + " problems")
 
 
 def _receipt_checks(add) -> None:
@@ -149,5 +195,6 @@ def run_selftest() -> list[dict]:
     _runner_checks(add)
     _receipt_checks(add)
     _claims_checks(add)
+    _papers_checks(add)
     _drift_and_render_checks(add)
     return checks

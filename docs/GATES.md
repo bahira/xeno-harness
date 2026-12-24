@@ -3,9 +3,8 @@
 Gates live in `xeno_harness/registry/gates.json` (`schema:
 xeno-harness.gates.v1`) and are validated on every load by
 `xeno_harness.registry.validate_registry` (unique ids, known repo, non-empty
-profiles/cmd, compilable regexes, allowed `needs`/`platforms`, positive
-timeout). A gate is a declarative wrapper around an existing script — the
-harness itself contains no proof logic.
+profiles/cmd, compilable regexes, allowed `needs`/`platforms`, string `env`,
+positive timeout).
 
 ## Fields
 
@@ -17,6 +16,7 @@ harness itself contains no proof logic.
 | `source` | where the underlying proof lives |
 | `cmd` | argv after `{python}`, `{repo}`, `{harness}`, `{tmp}` substitution |
 | `cmd_windows` | optional Windows override (used for `bench_repro.ps1`) |
+| `env` | optional environment overrides, rendered with the same placeholders |
 | `expect.exit` | expected return code (default 0) |
 | `expect.output_regex` | regex searched over combined stdout+stderr (MULTILINE) |
 | `expect.output_not_regex` | regex that must not match |
@@ -34,10 +34,11 @@ harness itself contains no proof logic.
    `SKIP` with a reason. `network` is never considered present unless
    `--allow-network` is given.
 3. Each gate runs with `cwd` = the repo checkout, a private `{tmp}` directory,
-   and `PYTHONUTF8=1`. Output is captured; on pass the line matching
-   `output_regex` is stored as `matched`. On fail the reason plus a ≤1200-char
-   tail are stored.
-4. Receipts store the full combined output SHA-256 and byte count, not the
+   `PYTHONUTF8=1`, and any rendered `env` overrides. `--jobs N` runs up to N
+   gates concurrently; results keep selection order.
+4. Output is captured; on pass the line matching `output_regex` is stored as
+   `matched`. On fail the reason plus a ≤1200-char tail are stored.
+5. Receipts store the full combined output SHA-256 and byte count, not the
    full logs.
 
 Statuses per gate: `PASS`, `FAIL` (bad exit code, unmatched/forbidden regex,
@@ -45,56 +46,77 @@ timeout), `ERROR` (could not launch), `SKIP` (not runnable). Run verdict:
 `FAIL` if any `FAIL`/`ERROR`, else `PASS` if any `PASS`, else `INCOMPLETE`.
 `run` exits 0 only on `PASS`.
 
-## Current gates
+## Current gates (v0.2.0, 51)
 
-### `xeno.claims_replay` — `xeno` — profiles: quick, offline, full
+Profiles: `quick` = 6 dependency-free Python gates (~1.2 s), `offline` = 49,
+`full` = 51 (the two heavy gates take minutes under load). Observed on
+2026-12-24 on Windows 10 / Python 3.10.4 / MinGW gcc 15.2 / Node 24.13 unless
+stated otherwise.
 
-- Command: `{python} scripts/claims_replay.py`
-- Expect: exit 0, output `claims_replay: \d+/\d+ checks passed`
-- Observed (2026-12-24): `claims_replay: 9/9 checks passed`
+### Core and harness
 
-### `xeno.claims_manifests` — `xeno` — profiles: quick, offline, full
+- `xeno.claims_replay` (`xeno`; quick/offline/full) → `claims_replay: 9/9 checks passed`.
+- `xeno.claims_manifests` (`xeno`; quick/offline/full) → `OK: 18 claims verified across 2 manifest(s)`; `claims` cross-checks the same rules.
+- `xeno-audit-cli.budget_receipt` (`xeno-audit-cli`; quick/offline/full) → `PASS: xeno_audit.py v0.3.0 Information Budget + SHA-256 receipt verified.` (`pytest` collects 0 tests there; the script is run directly).
+- `xeno-lang.verify_codex` (`xeno-lang`; quick/offline/full) → `31/31 checks pass`, no `[FAIL]` line.
+- `xeno.bench_repro` (`xeno`; offline/full; gcc) → `ALL 4 SUITES VERIFIED - 0 misses, bit-exact vs oracle` via `bench_repro.sh` / `bench_repro.ps1`; speedups printed but not asserted.
+- `xeno-lang.run_bench_rope` (`xeno-lang`; offline/full; gcc, g++) → `parity failures: 0` for `rope_f32`, 1 trial; timings not asserted.
 
-- Command: `{python} tests/test_bench_regression.py`
-- Expect: exit 0, output `OK: \d+ claims verified across \d+ manifest`
-- Observed: `OK: 18 claims verified across 2 manifest(s)`
-- Independent cross-check: `xeno-harness claims --repos-dir ...` re-validates
-  the same schema/range/uniqueness rules and counts 18 entries in 2 files.
+### Papers and `xeno` scripts
 
-### `xeno-audit-cli.budget_receipt` — `xeno-audit-cli` — profiles: quick, offline, full
+- `xeno.papers_audit` (`xeno`; quick/offline/full) → `papers audit: PASS (0 problem(s))`: 44 PDFs valid, 7 MD/PDF pairs, 29 notebooks / 232 code cells compile. Duplicate copies that differ (`XENOTRUEPAPER`, `XPv4`) are reported, not failed (top-level originals vs formatted `papers/pdf/`).
+- `xeno.heston_pricing` (`xeno`; offline/full; numpy) → `Asian = 2.800928  Barrier = 3.021362  Vanilla = 4.192338` and `HESTON PRICING SANITY GATE: PASS` (1M paths, seed 0).
+- `xeno.schrodinger_flow` (`xeno`; offline/full; numpy) → D=16/D=64 tables with `0.250 10511.19 10511.19`; pruned Neff, D*, lnZ and entropy match brute force; timings not asserted.
+- `xeno.ds41_jewels` (`xeno`; offline/full; numpy, pytest) → `10 passed` for the DS4.1 jewel unit suite.
+- `xeno.certified_gate_demo` (`xeno`; offline/full; numpy) → clear wins certify and `pure noise certificate=UNCERTIFIED`.
+- `xeno.mppi_pendulum` (`xeno`; full; numpy) → `closed loop 50 steps: theta +2.350 -> -1.665 rad`; pruned == brute force to float noise; timings not asserted.
 
-- Command: `{python} tests/test_audit_budget.py`
-- Note: `pytest` collects 0 tests from this file (script-style `main()`), so
-  the gate runs the file directly.
-- Expect: exit 0, output `PASS: xeno_audit.py .*SHA-256 receipt verified`
-- Observed: `PASS: xeno_audit.py v0.3.0 Information Budget + SHA-256 receipt verified.`
+### xen0, xeno-bench, browser-bot, showcase, SpearVM
 
-### `xeno-lang.verify_codex` — `xeno-lang` — profiles: quick, offline, full
+- `xen0.core` (offline/full; node) → `[selftest] PASS`, 0 bound violations.
+- `xen0.m2` → `[M2] K=16 exact match ... decode ratio=0.332 ... [M2] PASS`.
+- `xen0.m3` → `ratio 5.74 | impact 5.98 | random 7.02` and `[M3] PASS` (LP certificate 2000/2000, greedy never beaten).
+- `xen0.m4` → `all lifting certificates PASS`.
+- `xen0.m5` → `[M5] PASS` (honest certificate accepted, cheaters rejected).
+- `xen0.lab_all` (full; node) → `7 module(s) ran, 0 skipped` (the 161 s CI lab entry point).
+- `xeno-bench.js_codec` (offline/full; node) → `XENO T1 577 KiB ... exact` and `disk: 577 KiB vs 768 KiB (75.1%)`; timings not asserted.
+- `browser-bot.units` (offline/full; node) → `pass 10`, `fail 0` from `node --test test/units.test.mjs`.
+- `xeno-showcase.validate` (quick/offline/full) → `All required files and local links resolve.` (exact stdlib body of `validate.yml`).
+- `SpearVM.encoding` (offline/full; gcc) → `=== TOUS PASS (0 echec(s)) ===` for `tests/test_encoding.c`.
 
-- Command: `{python} bench/verify_codex.py`
-- Expect: exit 0, output `\d+/\d+ checks pass`, and no line starting `[FAIL]`
-- Observed: `31/31 checks pass`
+### xeno-codex-v8-repro (5 C re-runs)
 
-### `xeno.bench_repro` — `xeno` — profiles: offline, full — needs: gcc
+All use `tools/cc_run.py`, build in `{tmp}`, and add the MinGW-only
+`-Daligned_alloc(a,b)=malloc(b)` shim on Windows (all loads are `loadu`, all
+buffers are `free()`d). WSL Ubuntu gcc 13.3 compiled all five without the shim
+and reproduced the OT W2 chain.
 
-- Command (POSIX): `bash bench_repro.sh`
-- Command (Windows): `powershell -NoProfile -ExecutionPolicy Bypass -File bench_repro.ps1`
-- Expect: exit 0, output `ALL (?:4 )?SUITES VERIFIED - 0 misses, bit-exact vs oracle`,
-  and not `NOT VERIFIED|BUILD-FAIL`
-- Observed (Windows, 26.7 s wall via the harness): `ALL 4 SUITES VERIFIED - 0 misses, bit-exact vs oracle`.
-  Suites: XPv4 CPU in-RAM, XPv4 mmap 1M/2M, Vocab Horizon LM-head, `xeno_py`
-  XPv4 Python test. Headline speedups are printed by the script but **not**
-  asserted by this gate.
+- `xeno-codex-v8-repro.ot` → `W2_eps=55.5882 ... W2_eps=1.2832`; speedups not asserted.
+- `xeno-codex-v8-repro.qubo` → `E_min=-18.832984 (0x103c10)`, `EXACT_MATCH`, `E_min=-38.971696 (0xe132efb87d)`.
+- `xeno-codex-v8-repro.schrod` → `I=200904.03`, `I=2.00`, `Interference Visibility V = 0.999980`.
+- `xeno-codex-v8-repro.diff` → `Cv=5.533` at step 6 and a positive float error on every `rel_err`.
+- `xeno-codex-v8-repro.hyp` → `Top1 Exact=8/8`, `Geodesic Error=1.04e-03`; timings/chunk averages not asserted.
 
-### `xeno-lang.run_bench_rope` — `xeno-lang` — profiles: offline, full — needs: gcc, g++
+### Companions
 
-- Command: `{python} bench/run_bench.py --trials 1 --rounds 1 --no-native --kernel rope_f32 --report {tmp}/xeno_lang_results_50.md`
-- Expect: exit 0, output `parity failures: 0`, not `parity failures: [1-9]`
-- Observed: `parity failures: 0` (compiles XL, C base and equal-flags C
-  variants; 31.7 s wall via the harness). Timings are not asserted. The script
-  expects its parent directory to look like a XENO repo for `REPO` discovery;
-  it ran with the local checkout layout and may need a root override on other
-  machines — this is an untested portability caveat.
+- `omega-inference.unittest` (offline/full; `env PYTHONPATH=src`) → `Ran 27 tests ... OK` against the pinned source tree, not an installed copy.
+- `omega-inference.microbench_reads` (offline/full; numpy, same env) → `vs baseline:` with no `REGRESSED` read count.
+- `kernel-forge.pytest` (offline/full; pytest, numpy) → `31 passed` (README badges 20/20 and 22/22 are stale).
+- `brainlab.gate_demo` (offline/full; numpy) → `pure noise certificate=UNCERTIFIED`.
+- `brainlab.xpv4` (offline/full; numpy) → `ALL CHECKS PASS`.
+- `brainlab.pytest_gates` (offline/full; pytest, numpy) → `29 passed` for acceptance, data-hygiene and loop-retrofit gates.
+- `experiments.feed` (offline/full) → `feed ok: 114 experiments, 10 domains, 3 agents, all reports and README links resolve`.
+- `experiments.marginals` (offline/full) → `all marginals consistent over 114 experiments`.
+- `experiments.pytest` (offline/full; pytest) → `12 passed`.
+
+### Satellites
+
+- `xeno-dna.trinity` (offline/full; gcc) → `40/40 mutations healed` and `ALL WORLDS PASSED ... (RC=0)`; ~21–54 s.
+- `xeno-moe.zerocopy` (offline/full; gcc) → `Top2_Match=2/2 EXACT`; the printed speedup is not asserted (0.73–0.79× here, a loss).
+- `xeno-quantum.top20` (offline/full; gcc) → `20/20 MIRACLES COMPLETE ... EXIT RC = 0`.
+- `xeno-gwt-swarm-d64.irls` (offline/full; gcc) → `cos(R, R_true)=0.99997`, `workspace(4 loops)=0.7626`, `RESULT: PASS`.
+- `xeno-selfspec.unified4k` (offline/full; gcc) → `Ratio=66.66%`, `Ratio=43.23%`, `memcmp=OK`; throughput not asserted.
+- `xeno-prototypes.p01_encoder` … `p10_subbotin` (9 gates; offline/full; gcc) → the pinned ratio/exactness lines (`memcmp=OK`, 75.05 %, 31.34 %, 93.8 %, 60.53 %, 10/10 recall, 73.00 %, 38.09 %, ...). `#8` is POSIX-only and is not gated; throughput and speedups are not asserted.
 
 ## Adding a gate
 
@@ -104,4 +126,5 @@ timeout), `ERROR` (could not launch), `SKIP` (not runnable). Run verdict:
 3. `python -m xeno_harness selftest` and `python -m unittest discover -s tests`
    (schema validation runs on load).
 4. Run the gate: `python -m xeno_harness run --gate <id> --repos-dir ... -v`.
-5. Update this file, the README table, and `CHANGELOG.md`.
+5. Update this file, `docs/SATELLITE_AUDIT_2026-12-24.md`, the README counts and
+   `CHANGELOG.md`.

@@ -5,4 +5,4 @@ relevant repo, executable gates mapped to existing proof scripts, claim-drift
 checks and SHA-256 receipts.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

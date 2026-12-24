@@ -56,11 +56,18 @@ def main() -> int:
     ap.add_argument("--profile", default="quick", choices=("quick", "offline", "full", "all"))
     ap.add_argument("--gate", action="append", default=[])
     ap.add_argument("--tier", action="append", default=[])
+    ap.add_argument("--repo", action="append", default=[])
     ap.add_argument("--registry-dir", default=None)
     args = ap.parse_args()
 
     reg = load_registry(args.registry_dir)
-    if args.tier:
+    if args.repo:
+        unknown = [n for n in args.repo if n not in reg.repos]
+        if unknown:
+            print(f"unknown repo(s): {', '.join(unknown)}", file=sys.stderr)
+            return 2
+        names = sorted(set(args.repo))
+    elif args.tier:
         names = sorted(r["name"] for r in reg.repo_list if r["tier"] in args.tier)
     else:
         gates = select_gates(reg, args.profile, gate_ids=tuple(args.gate))

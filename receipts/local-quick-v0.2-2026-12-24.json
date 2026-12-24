@@ -1,0 +1,150 @@
+{
+  "schema": "xeno-harness.receipt.v1",
+  "harness_version": "0.2.0",
+  "profile": "quick",
+  "jobs": 1,
+  "started_at": "2026-12-24T13:42:46Z",
+  "finished_at": "2026-12-24T13:42:48Z",
+  "duration_s": 1.801,
+  "host": {
+    "platform": "win32",
+    "platform_detail": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64",
+    "python": "3.10.4",
+    "cpu_count": 4
+  },
+  "registry": {
+    "snapshot_date": "2026-12-24",
+    "repos_sha256": "a7874198a7c22564a160d54e39a109ebee59b4a598df8e06b3766cb057ac99a6",
+    "gates_sha256": "e4526d0dcb118960f5b018df3c36ed49b5a902f09ab877e0bb5e8e230d869a0b"
+  },
+  "repos": {
+    "xeno": {
+      "head": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "pin": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "pin_match": true,
+      "dirty": false
+    },
+    "xeno-audit-cli": {
+      "head": "0a4d83963e9db6cbd9fc4827e0b762a8659dbacd",
+      "pin": "0a4d83963e9db6cbd9fc4827e0b762a8659dbacd",
+      "pin_match": true,
+      "dirty": false
+    },
+    "xeno-lang": {
+      "head": "b86e349bb8c5ccb79002dc4339f70651b329b1f3",
+      "pin": "9a1173f014d0333e9dba0c567c919b7e00e7b9ba",
+      "pin_match": false,
+      "dirty": true
+    },
+    "xeno-showcase": {
+      "head": "5976713aa5a0ff2ab5fb8d59e54cd891d5861904",
+      "pin": "5976713aa5a0ff2ab5fb8d59e54cd891d5861904",
+      "pin_match": true,
+      "dirty": false
+    }
+  },
+  "results": [
+    {
+      "gate": "xeno.claims_replay",
+      "title": "Docs-to-manifest claim drift (9 pinned headline numbers)",
+      "repo": "xeno",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.132,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "scripts/claims_replay.py"
+      ],
+      "output_sha256": "ef7f0178fd7c8b54f6c269915d337a2e7897439c8b209e43557bf4e8a58841be",
+      "output_bytes": 773,
+      "matched": "claims_replay: 9/9 checks passed"
+    },
+    {
+      "gate": "xeno.claims_manifests",
+      "title": "Claims manifest schema, ranges and uniqueness",
+      "repo": "xeno",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.149,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "tests/test_bench_regression.py"
+      ],
+      "output_sha256": "9c9970837a9284506479537083917c7ac4659a8dc9a08c29ba66f18e9c2decd1",
+      "output_bytes": 44,
+      "matched": "OK: 18 claims verified across 2 manifest(s)"
+    },
+    {
+      "gate": "xeno-audit-cli.budget_receipt",
+      "title": "Information-budget audit + SHA-256 receipt tamper test",
+      "repo": "xeno-audit-cli",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.68,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "tests/test_audit_budget.py"
+      ],
+      "output_sha256": "cd9c8a2f2654144f700fe8038e79f957752d4d2eefd05f08660cd54ca02e139e",
+      "output_bytes": 74,
+      "matched": "PASS: xeno_audit.py v0.3.0 Information Budget + SHA-256 receipt verified."
+    },
+    {
+      "gate": "xeno-lang.verify_codex",
+      "title": "Codex arithmetic claims (31 exact checks)",
+      "repo": "xeno-lang",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.458,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "bench/verify_codex.py"
+      ],
+      "output_sha256": "eeb3c244aca994289fd3b4436e181709c4b76e9c2f2e004ffde153f55ddf75c5",
+      "output_bytes": 2133,
+      "matched": "31/31 checks pass"
+    },
+    {
+      "gate": "xeno.papers_audit",
+      "title": "Papers corpus: MD/PDF pairing, PDF sanity, notebook code-cell syntax",
+      "repo": "xeno",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.282,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "C:\\Users\\Yuri\\Documents\\xeno-harness/xeno_harness/papers.py",
+        "C:\\Users\\Yuri\\Documents\\XENO-2765"
+      ],
+      "output_sha256": "5aa9b1cc9f2bfd665cfee3f1341efe6038288384cfab2cf9e763f0edc0495b2c",
+      "output_bytes": 221,
+      "matched": "papers audit: PASS (0 problem(s))"
+    },
+    {
+      "gate": "xeno-showcase.validate",
+      "title": "Showcase required files and local links validator",
+      "repo": "xeno-showcase",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.093,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "-c",
+        "import pathlib, re, sys\nroot = pathlib.Path('.')\nrequired = ['README.md', 'index.html', 'LICENSE', 'docs/VERIFIED.md', 'docs/ROADMAP.md']\nmissing = [f for f in required if not (root / f).exists()]\nfor name in ['README.md', 'index.html']:\n    text = (root / name).read_text(encoding='utf-8')\n    links = re.findall(r'\\]\\(([^)\\s]+)\\)', text) if name.endswith('.md') else re.findall(r'(?:href|src)=\"([^\"]+)\"', text)\n    for link in links:\n        if link.startswith(('http://', 'https://', 'mailto:', '#', '//')):\n            continue\n        target = link.split('#')[0].split('?')[0]\n        if target and not (root / target).exists():\n            missing.append(f'{name} -> {link}')\nif missing:\n    print('Missing or broken:')\n    for m in missing:\n        print(' -', m)\n    sys.exit(1)\nprint('All required files and local links resolve.')"
+      ],
+      "output_sha256": "efbb5690c38e7a36ac82c95c8bcaeab47e003105f16fe44eec4bbfcf38a3364e",
+      "output_bytes": 44,
+      "matched": "All required files and local links resolve."
+    }
+  ],
+  "summary": {
+    "pass": 6,
+    "fail": 0,
+    "skip": 0,
+    "error": 0,
+    "total": 6
+  },
+  "verdict": "PASS",
+  "receipt_sha256": "5584ed88b159f3433ab91ed5f0b71d4cf689bda44547d7f4cc920fd4a8f5194a"
+}

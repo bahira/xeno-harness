@@ -2,7 +2,37 @@
 
 All notable changes to `xeno-harness` are documented here.
 
-## 0.1.0 — 2026-12-24
+## 0.2.0 - 2026-12-24
+
+Satellite, companion and paper-corpus expansion.
+
+- 45 new executable gates (51 total; `quick` 6, `offline` 49, `full` 51):
+  papers corpus audit (`xeno`, `xeno-papers`), Heston pricing, Schroedinger
+  flow, MPPI pendulum, DS4.1 jewels, certified pairwise gate, 6 xen0 modules,
+  xeno-bench Node codec, browser-bot units, showcase link validator, 5
+  xeno-codex-v8-repro C re-runs, omega-inference tests + read-count guard,
+  kernel-forge, 3 brainlab gates, 3 experiments gates, xeno-dna, xeno-moe,
+  xeno-quantum, xeno-gwt-swarm-d64, xeno-selfspec, SpearVM encoding and 9
+  xeno-prototypes feature gates.
+- `run --jobs N` runs selected gates concurrently; results keep selection
+  order and the receipt records `jobs`.
+- Per-gate `env` overrides, rendered with the same `{python}`/`{repo}`/
+  `{harness}`/`{tmp}` templates as commands, and recorded in the result.
+- `tools/cc_run.py`: compile-and-run helper for standalone C gate sources
+  (builds in a private temp dir, adds Windows-only flags when needed).
+- `papers` CLI command and `xeno_harness/papers.py`: MD/PDF pairing, PDF
+  header/trailer/size sanity, duplicate-copy SHA-256 comparison and notebook
+  code-cell compilation.
+- `node` is detected as a tool; `tools/checkout_pinned.py --repo NAME` fetches
+  or checks named repos.
+- Animated/static SVG assets (`docs/assets/xeno-harness-{hero,dashboard,terminal}.svg`)
+  embedded in the README: pipeline hero, verified dashboard, terminal excerpt.
+- 20 stdlib unit tests and 29 hermetic selftest checks.
+- Evidence receipts regenerated for v0.2.0: `local-quick` (6/6),
+  `local-offline` (49/49, `--jobs 2`) and `local-full-heavy` (2/2); all
+  SHA-256 hashes verify. The v0.1.0 receipts remain as historical evidence.
+
+## 0.1.0 - 2026-12-24
 
 Initial public release.
 

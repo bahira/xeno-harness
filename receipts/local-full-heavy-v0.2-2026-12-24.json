@@ -1,0 +1,76 @@
+{
+  "schema": "xeno-harness.receipt.v1",
+  "harness_version": "0.2.0",
+  "profile": "gates",
+  "jobs": 2,
+  "started_at": "2026-12-24T13:47:11Z",
+  "finished_at": "2026-12-24T13:47:34Z",
+  "duration_s": 22.421,
+  "host": {
+    "platform": "win32",
+    "platform_detail": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64",
+    "python": "3.10.4",
+    "cpu_count": 4
+  },
+  "registry": {
+    "snapshot_date": "2026-12-24",
+    "repos_sha256": "a7874198a7c22564a160d54e39a109ebee59b4a598df8e06b3766cb057ac99a6",
+    "gates_sha256": "e4526d0dcb118960f5b018df3c36ed49b5a902f09ab877e0bb5e8e230d869a0b"
+  },
+  "repos": {
+    "xen0": {
+      "head": "beea574e5fdcb7caf6357b2cfcc10c12bc8c6739",
+      "pin": "beea574e5fdcb7caf6357b2cfcc10c12bc8c6739",
+      "pin_match": true,
+      "dirty": false
+    },
+    "xeno": {
+      "head": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "pin": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "pin_match": true,
+      "dirty": false
+    }
+  },
+  "results": [
+    {
+      "gate": "xeno.mppi_pendulum",
+      "title": "XENO-MPPI pendulum exact chunk pruning + closed loop",
+      "repo": "xeno",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 22.371,
+      "cmd": [
+        "C:\\Python310\\python.exe",
+        "scripts/xeno_mppi_pendulum.py"
+      ],
+      "output_sha256": "6f57d0f45b9885b39ad308f35f6305ddb6036246b4020f5a8b5bff35b09283d7",
+      "output_bytes": 443,
+      "matched": "closed loop 50 steps: theta +2.350 -> -1.665 rad (min |theta| 0.0173), 21.1 ms/step"
+    },
+    {
+      "gate": "xen0.lab_all",
+      "title": "xen0 full lab M1-M6 suite",
+      "repo": "xen0",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 15.948,
+      "cmd": [
+        "node",
+        "xen0-lab/test_all.js"
+      ],
+      "output_sha256": "ed9c6b1afcf0e300597886fc428d133bd16002924f349407366d0023376ed97f",
+      "output_bytes": 3408,
+      "matched": "7 module(s) ran, 0 skipped"
+    }
+  ],
+  "summary": {
+    "pass": 2,
+    "fail": 0,
+    "skip": 0,
+    "error": 0,
+    "total": 2
+  },
+  "verdict": "PASS",
+  "receipt_sha256": "1128a72755cdbcfb9cf36ef8a7a186f59cac6b8f5e2ca373906781e974f102a0"
+}

@@ -18,14 +18,15 @@ object, so whitespace-only edits keep the hash valid while any semantic edit
 | Field | Content |
 |---|---|
 | `schema` | `xeno-harness.receipt.v1` |
-| `harness_version` | package version that produced the receipt (`0.1.0`) |
+| `harness_version` | package version that produced the receipt (`0.2.0`) |
 | `profile` | profile name, or `gates` when `--gate` was used |
+| `jobs` | concurrency requested with `--jobs` (1 = serial) |
 | `started_at`, `finished_at` | UTC timestamps (`%Y-%m-%dT%H:%M:%SZ`) |
 | `duration_s` | wall time in seconds |
 | `host` | `platform` (linux/darwin/win32), `platform_detail`, `machine`, `python`, `cpu_count` |
 | `registry` | `snapshot_date`, SHA-256 of `repos.json` and `gates.json` as loaded |
 | `repos` | for each repo touched by a selected gate: local `head`, registry `pin`, `pin_match` (bool), `dirty` (tracked files modified) |
-| `results` | one entry per selected gate: `gate`, `title`, `repo`, `status`, `exit_code`, `duration_s`, `cmd` (rendered argv), `output_sha256`, `output_bytes`, and `reason`/`tail` on failure or `reason` on skip, `matched` on regex hit |
+| `results` | one entry per selected gate: `gate`, `title`, `repo`, `status`, `exit_code`, `duration_s`, `cmd` (rendered argv), `env` when the gate declares it, `output_sha256`, `output_bytes`, and `reason`/`tail` on failure or `reason` on skip, `matched` on regex hit |
 | `summary` | counts: `pass`, `fail`, `skip`, `error`, `total` |
 | `verdict` | `PASS`, `FAIL`, or `INCOMPLETE` |
 | `receipt_sha256` | canonical SHA-256 as described above |
@@ -33,8 +34,9 @@ object, so whitespace-only edits keep the hash valid while any semantic edit
 ## Verify
 
 ```bash
-python -m xeno_harness verify receipts/local-quick-2026-12-24.json
-python -m xeno_harness verify receipts/local-offline-2026-12-24.json --require-pass
+python -m xeno_harness verify receipts/local-quick-v0.2-2026-12-24.json
+python -m xeno_harness verify receipts/local-offline-v0.2-2026-12-24.json --require-pass
+python -m xeno_harness verify receipts/local-full-heavy-v0.2-2026-12-24.json --require-pass
 ```
 
 `verify` re-computes the hash and prints the verdict/summary. Exit code 0
