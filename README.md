@@ -78,10 +78,10 @@ Exit codes: `run` returns 0 only if no gate failed/errored and at least one
 passed (`PASS`); `verify` returns 1 on a bad hash (and on non-PASS verdict with
 `--require-pass`); `claims` returns 1 when a manifest is out of range.
 
-## Local evidence (2026-12-24)
+## Evidence (2026-12-24)
 
-Windows 10, Python 3.10.4, MinGW gcc 15.2.0, against local checkouts in
-`C:\Users\Yuri\Documents`:
+Local run — Windows 10, Python 3.10.4, MinGW gcc 15.2.0, against local
+checkouts in `C:\Users\Yuri\Documents`:
 
 | Evidence | Result |
 |---|---|
@@ -89,12 +89,21 @@ Windows 10, Python 3.10.4, MinGW gcc 15.2.0, against local checkouts in
 | `python -m xeno_harness selftest` | 26/26 checks passed |
 | `run --profile quick` → `receipts/local-quick-2026-12-24.json` | PASS 4/4 in 1.12 s, hash valid |
 | `run --profile offline` → `receipts/local-offline-2026-12-24.json` | PASS 6/6 in 59.33 s, hash valid |
-| `verify` on both receipts | `receipt sha256 valid` |
+| `verify` on both local receipts | `receipt sha256 valid` |
 
-Caveat recorded in both receipts: `xeno-audit-cli` and `xeno-lang` local
-checkouts were older than the pinned snapshot SHAs, so `pin_match` is `false`
-for them (their gates were also re-run at the pinned SHAs via
-`tools/checkout_pinned.py` and passed; `xeno` matched the pin).
+CI — [workflow run 51585264009](https://github.com/bahira/xeno-harness/actions/runs/51585264009)
+on commit `22c719e`:
+
+| Job | Result |
+|---|---|
+| `selftest` matrix: ubuntu-latest py3.12, windows-latest py3.9, windows-latest py3.12 | all green (selftest + 14 unit tests) |
+| `quick-pinned` (ubuntu, py3.12): fetched the 3 repos at pinned SHAs, ran `quick`, verified receipt | PASS 4/4 in 0.33 s; archived as `receipts/ci-quick-2026-12-24.json`; all `pin_match: true` |
+
+Caveat recorded in the local receipts: `xeno-audit-cli` and `xeno-lang`
+local checkouts were older than the pinned snapshot SHAs, so `pin_match` is
+`false` for them (`xeno` matched the pin). The CI receipt closes that gap for
+the `quick` profile on Linux at the pinned SHAs; the `offline` compiled gates
+were only verified locally on Windows.
 
 ## Repository layout
 

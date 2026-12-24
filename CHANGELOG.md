@@ -17,6 +17,9 @@ Initial public release.
   `claims`, `selftest`.
 - `tools/checkout_pinned.py` fetches profile repos at pinned SHAs.
 - 14 stdlib unit tests, 26 hermetic selftest checks, GitHub Actions CI
-  (Ubuntu + Windows selftest/unit tests, Ubuntu pinned quick-profile run).
-- Local evidence receipts: `receipts/local-quick-2026-12-24.json` (4/4 PASS)
-  and `receipts/local-offline-2026-12-24.json` (6/6 PASS).
+  (selftest + unit tests on Ubuntu py3.12 and Windows py3.9/py3.12; pinned
+  quick-profile run on Ubuntu; run 51585264009 green).
+- Evidence receipts: `receipts/local-quick-2026-12-24.json` (4/4 PASS),
+  `receipts/local-offline-2026-12-24.json` (6/6 PASS) and
+  `receipts/ci-quick-2026-12-24.json` (CI artifact, Linux, quick at pinned
+  SHAs, 4/4 PASS).

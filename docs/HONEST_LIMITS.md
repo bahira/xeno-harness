@@ -42,20 +42,23 @@ should weigh before citing anything from this repo.
   `drift` with `drift --online`. Archived repos (`xeno-kv`, `xeno-u`,
   `xnt-gpu`) are catalogued for provenance only.
 - **Local evidence ran against local checkouts, not all at pinned SHAs.**
-  `pin_match` is `false` in the committed receipts for `xeno-audit-cli`
+  `pin_match` is `false` in the committed local receipts for `xeno-audit-cli`
   (local `6e5194547a` vs pin `0a4d83963e`) and `xeno-lang` (local `b86e349bb8`
-  vs pin `9a1173f014`); their gates were separately fetched at the pinned SHAs
-  and passed, but that run did not produce a committed receipt. `xeno` matched
-  the pin (`4abebbd9c1`). Other local checkouts found by `doctor` showed drift
-  and were not investigated.
+  vs pin `9a1173f014`); `xeno` matched the pin (`4abebbd9c1`). The committed CI
+  receipt `receipts/ci-quick-2026-12-24.json` (Ubuntu, Python 3.12.16) ran the
+  four `quick` gates at the pinned SHAs with `pin_match: true` for all three
+  repos. The two compiled `offline` gates were only run locally on Windows
+  against `xeno` at its pin and the drifted local `xeno-lang`; they have not
+  been run at pinned SHAs on Linux. Other local checkouts found by `doctor`
+  showed drift and were not investigated.
 - **Repo discovery is name-based** (directory name or `local_aliases`, with
   `origin` remote checked). Two clones of the same repo in different roots,
   or a clone under another name without an alias, are handled first-match /
   missed respectively.
 - **Windows-first caveat.** The `xeno.bench_repro` gate was verified locally
-  on Windows via `bench_repro.ps1` (26.7 s) and against the Python gates on
-  Windows. The POSIX branch (`bash bench_repro.sh`) and Linux CI were not run
-  in this local session; CI is expected to exercise the quick profile only.
+  on Windows via `bench_repro.ps1` (26.7 s) and all four `quick` gates ran on
+  Windows and Ubuntu. The POSIX branch (`bash bench_repro.sh`) was not run in
+  this session; Linux CI covers the `quick` profile only.
 - **`xeno-lang.run_bench_rope` portability is unverified** beyond the local
   Windows checkout layout; `run_bench.py` resolves a sibling `REPO` path and
   may need adjustment on other layouts.
@@ -81,7 +84,12 @@ should weigh before citing anything from this repo.
   pytest/numpy/torch importable, `gh` authenticated as `bahira`.
 - `python -m unittest` ran 14 tests; `selftest` ran 26 checks; both are
   hermetic (no network, no external repos, no compiler required).
+- Online registry commands (`tools/refresh_registry.py` without `--snapshot`,
+  and `drift --online`) were not exercised end-to-end in this session; the
+  snapshot JSON was taken separately and fed via `--snapshot`. Treat online
+  mode as untested code until a run is recorded.
 - Not verified in this session: macOS, Linux execution of the compiled gates,
-  Python 3.9 vs 3.13 (CI matrix covers what it covers once green), and
-  install via `pip install -e .` (the console-script entry point is declared
-  but was not exercised locally; `python -m xeno_harness` was used).
+  Python 3.13+, and install via `pip install -e .` (the console-script entry
+  point is declared but was not exercised locally; `python -m xeno_harness`
+  was used). CI covers Ubuntu 26.04 py3.12 and Windows py3.9/py3.12 for
+  selftest + unit tests, and Ubuntu 26.04 py3.12 for the `quick` profile.

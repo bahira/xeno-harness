@@ -121,7 +121,9 @@ Six gates, all wrapping existing scripts; no target repo was modified.
 Profiles: `quick` (first 4, hermetic, ~1 s), `offline` (all 6, ~1 min),
 `full` (today identical to offline; placeholder for network/model gates).
 Evidence receipts: `receipts/local-quick-2026-12-24.json`,
-`receipts/local-offline-2026-12-24.json`.
+`receipts/local-offline-2026-12-24.json`, and the CI artifact
+`receipts/ci-quick-2026-12-24.json` (Linux, Python 3.12.16, quick profile at
+pinned SHAs: 4/4 PASS, `pin_match: true` for xeno, xeno-audit-cli, xeno-lang).
 
 ## 5. Why these gates and not others
 
