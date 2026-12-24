@@ -5,8 +5,9 @@ All notable changes to `xeno-harness` are documented here.
 ## Unreleased
 
 - Registry pins refreshed from GitHub on 2026-12-24 (`xeno-arch` `ea8c652`,
-  `xeno-jepa` `e7bf726`); `xeno-harness` itself is now excluded from the
-  registry so the harness never pins itself.
+  `xeno-jepa` `e7bf726`, then `experiments` `c3c48f2` and the new satellite
+  `xeno-codex`); `xeno-harness` itself is excluded from the registry so the
+  harness never pins itself.
 - 8 new gates (59 total; `quick` 7, `offline` 57, `full` 59): 6 `xeno-jepa`
   CPU gates (native JEPA scalar/AVX2, XPv4 world memory, native dispatch,
   Lie transport/rollout, Procrustes invariance) and 2 `xeno-arch` gates

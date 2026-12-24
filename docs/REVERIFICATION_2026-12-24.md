@@ -30,7 +30,7 @@ Environment unless stated otherwise: Windows 10, Python 3.10.4, MinGW gcc/g++
 | `pip install -e .` | **VERIFIED** with modern pip/setuptools: `xeno-harness 0.2.0`, selftest 29/29 | `editable_install.log` |
 | `xeno-arch` / `xeno-jepa` gates | **VERIFIED on Windows through the harness**: 8/8 PASS at the refreshed pins (`xeno-arch ea8c652`, `xeno-jepa e7bf726`). The 6 `xeno-jepa` C gates were not re-run on Linux here; upstream CI covers Ubuntu. | `xeno_arch_pin_*.log`, `xeno_jepa_*.log` |
 | Python 3.13+ | **PARTIAL**: 3.13 verified (20 tests OK, selftest 29/29); the 3.14 launcher points to a missing interpreter | `python_versions.log` |
-| Online registry refresh and `drift --online` | **VERIFIED**: refresh 16.2 s found 92 repos including the harness; the harness is now excluded so the registry stays at 91. Drift: 89 match / 2 drift (`xeno-arch`, `xeno-jepa`, both refreshed). | `refresh_registry_online.log`, `drift_online.json` |
+| Online registry refresh and `drift --online` | **VERIFIED**: refresh 16.2 s found 92 repos including the harness; the harness is excluded and a later refresh added `xeno-codex`, so the registry now has 92 repos. At the time of that check: 89 match / 2 drift (`xeno-arch`, `xeno-jepa`, both refreshed). The last check found 1 drift (`experiments`, refreshed). | `refresh_registry_online.log`, `drift_online.json`, `drift_online_before_refresh.json` |
 | `xeno_agentic_code.jsonl` | **VERIFIED** integrity: 255 records, 0 malformed, unique ids, 4 categories | `xeno_agentic_code_jsonl.log` |
 
 ## Details
@@ -109,8 +109,9 @@ Editable install works with current pip 26 + setuptools 80.9. A fresh venv's
 bundled setuptools 58.1 silently produced an `UNKNOWN-0.0.0` package (no PEP 660
 hook); exposing the newer setuptools fixed it. `refresh_registry.py` online mode
 found `xeno-harness` itself as a new repository; it is now explicitly excluded
-(the harness must not pin itself), keeping the registry at 91 repos. Two repos
-had moved (`xeno-arch`, `xeno-jepa`) and their pins were refreshed.
+(the harness must not pin itself). The registry then had 91 repos; a later
+refresh added `xeno-codex` (92) and moved `experiments`. Two repos had moved
+earlier (`xeno-arch`, `xeno-jepa`) and their pins were refreshed.
 
 ### `xeno-arch` and `xeno-jepa` at HEAD
 

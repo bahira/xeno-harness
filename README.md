@@ -12,7 +12,7 @@ existing proof script (the harness never re-implements a proof), and every run
 writes a canonical SHA-256 receipt you can verify offline.
 
 - **Python stdlib only** (3.9+), no runtime dependencies, no network by default.
-- **91 pinned repos** in `xeno_harness/registry/repos.json` (snapshot 2026-12-24).
+- **92 pinned repos** in `xeno_harness/registry/repos.json` (snapshot 2026-12-24).
 - **59 executable gates** in `xeno_harness/registry/gates.json` over 22 repos:
   `quick` 7, `offline` 57, `full` 59.
 - **Receipts** use canonical JSON (sorted keys, compact) + SHA-256, the same
@@ -121,9 +121,9 @@ repo's `head`/`pin_match`/`dirty`):
 |---|---|
 | `python -m unittest discover -s tests` | 20 tests OK |
 | `python -m xeno_harness selftest` | 29/29 checks passed |
-| `run --profile quick --repos-dir repos --jobs 4` → `receipts/local-quick-v0.2-2026-12-24.json` | PASS 7/7 in 2.04 s, hash valid |
-| `run --profile offline --repos-dir repos --jobs 2` → `receipts/local-offline-v0.2-2026-12-24.json` | PASS 57/57 in 776.56 s, hash valid |
-| heavy gates (`xeno.mppi_pendulum`, `xen0.lab_all`) → `receipts/local-full-heavy-v0.2-2026-12-24.json` | PASS 2/2 in 66.84 s, hash valid |
+| `run --profile quick --repos-dir repos --jobs 4` → `receipts/local-quick-v0.2-2026-12-24.json` | PASS 7/7 in 0.99 s, hash valid |
+| `run --profile offline --repos-dir repos --jobs 2` → `receipts/local-offline-v0.2-2026-12-24.json` | PASS 57/57 in 365.27 s, hash valid |
+| heavy gates (`xeno.mppi_pendulum`, `xen0.lab_all`) → `receipts/local-full-heavy-v0.2-2026-12-24.json` | PASS 2/2 in 25.75 s, hash valid |
 | CI quick-pinned (Ubuntu py3.12, run `51605642918`, 6-gate predecessor) → `receipts/ci-quick-v0.2-2026-12-24.json` | PASS 6/6 in 0.356 s; all 4 repos `pin_match: true` |
 
 CI runs the hermetic selftest + unit tests on Ubuntu py3.12 and Windows
@@ -148,8 +148,8 @@ docs/                    ecosystem analysis, satellite audit, gate catalogue, re
 
 This is a thin verification control plane, not a new benchmark, not a
 performance claim, and not a consolidation of the existing bench scripts. 59
-gates exist today over 22 repositories; 91 repos are catalogued but the other
-69 have pinned provenance only, no executable gate. Gates assert deterministic
+gates exist today over 22 repositories; 92 repos are catalogued but the other
+70 have pinned provenance only, no executable gate. Gates assert deterministic
 outputs (exact matches, ratios, counts, certificates), never speedups or
 timings. Read [docs/HONEST_LIMITS.md](docs/HONEST_LIMITS.md) and the ecosystem
 analysis [docs/ECOSYSTEM_ANALYSIS_2026-12-24.md](docs/ECOSYSTEM_ANALYSIS_2026-12-24.md).

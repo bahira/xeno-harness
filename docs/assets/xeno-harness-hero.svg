@@ -37,7 +37,7 @@
     <rect x="40" y="106" width="250" height="148" rx="11" fill="url(#box)" stroke="#30363d"/>
     <rect x="40" y="106" width="250" height="3" rx="1.5" fill="#22d3ee" opacity="0.8"/>
     <text x="58" y="134" font-size="11" letter-spacing="1.6" fill="#8b949e">REGISTRY</text>
-    <text x="58" y="174" font-size="32" font-weight="700" fill="#22d3ee">91</text>
+    <text x="58" y="174" font-size="32" font-weight="700" fill="#22d3ee">92</text>
     <text x="106" y="174" font-size="14" fill="#c9d1d9">pinned repos</text>
     <text x="58" y="200" font-size="12" fill="#8b949e">6 tiers &#183; snapshot 2026-12-24</text>
     <text x="58" y="220" font-size="12" fill="#8b949e">default-branch SHA per repo</text>

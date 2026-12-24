@@ -12,12 +12,12 @@
     "research",
     "archive"
   ],
-  "count": 91,
+  "count": 92,
   "tier_counts": {
     "core": 17,
     "harness": 7,
     "companion": 10,
-    "satellite": 8,
+    "satellite": 9,
     "research": 46,
     "archive": 3
   },
@@ -28,11 +28,11 @@
       "tier": "core",
       "pinned_sha": "4abebbd9c162432e2bea32b4db427c24fd980919",
       "branch": "main",
-      "pushed_at": "2026-12-23",
+      "pushed_at": "2026-12-24",
       "archived": false,
       "language": "C",
       "stars": 2,
-      "size_kb": 182780,
+      "size_kb": 182848,
       "homepage": "https://bahira.github.io/xeno/",
       "description": "Bit-exact lossless BF16 compression, XPv4 out-of-core mmap retrieval, XENO-OS transparent VFS (Linux/Windows + XL bridge), CUDA sm_75 kernels & Lean 4 proofs.",
       "local_aliases": [
@@ -50,7 +50,7 @@
       "archived": false,
       "language": "Python",
       "stars": 1,
-      "size_kb": 1372,
+      "size_kb": 1386,
       "homepage": "",
       "description": "Silicon-native AI architectures, XENO-VTRAIN verified training, XIB-v1/v2/v3 benchmarks, XL v1.6 showdown & XENO x SOMA synergies"
     },
@@ -394,7 +394,7 @@
       "name": "experiments",
       "url": "https://github.com/bahira/experiments",
       "tier": "companion",
-      "pinned_sha": "8995b7cf8d21dfc0cdbaeadeef86eef04657a21a",
+      "pinned_sha": "c3c48f2ad5b3995ea124da61ea2eec3cdc1e61aa",
       "branch": "main",
       "pushed_at": "2026-12-24",
       "archived": false,
@@ -515,6 +515,20 @@
       "size_kb": 34,
       "homepage": "https://bahira.github.io/xeno/",
       "description": "Omarchy Shell plugin (Quickshell bar widget & panel), Arch PKGBUILD, and MCP launcher for XENO BF16 & XPv4."
+    },
+    {
+      "name": "xeno-codex",
+      "url": "https://github.com/bahira/xeno-codex",
+      "tier": "satellite",
+      "pinned_sha": "00aaa87280a6230926a04c0d29261120343d2617",
+      "branch": "main",
+      "pushed_at": "2026-12-24",
+      "archived": false,
+      "language": "Lean",
+      "stars": 0,
+      "size_kb": 0,
+      "homepage": "",
+      "description": "Verified Lean 4 core codex for XENO/SuperPage/Bernstein invariants (23 theorems, zero Mathlib, zero sorry)"
     },
     {
       "name": "xeno-dna",

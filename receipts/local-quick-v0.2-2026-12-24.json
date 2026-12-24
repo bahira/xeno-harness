@@ -3,9 +3,9 @@
   "harness_version": "0.2.0",
   "profile": "quick",
   "jobs": 4,
-  "started_at": "2026-12-24T16:12:23Z",
-  "finished_at": "2026-12-24T16:12:25Z",
-  "duration_s": 2.039,
+  "started_at": "2026-12-24T17:38:03Z",
+  "finished_at": "2026-12-24T17:38:04Z",
+  "duration_s": 0.988,
   "host": {
     "platform": "win32",
     "platform_detail": "Windows-10-10.0.19045-SP0",
@@ -15,7 +15,7 @@
   },
   "registry": {
     "snapshot_date": "2026-12-24",
-    "repos_sha256": "4144fb86b20f1f36f213704deb05c9eb36e2aa1c1f34f33c320338cede896162",
+    "repos_sha256": "31ad070f973e628aae453d715d45deb3172df3cddcaa9c6e5166aa824f640a24",
     "gates_sha256": "193fa3a803b217bab094183b5079c268d355793de194dc2814df896da6b3bf1b"
   },
   "repos": {
@@ -57,7 +57,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.306,
+      "duration_s": 0.194,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/claims_replay.py"
@@ -72,7 +72,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.281,
+      "duration_s": 0.185,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tests/test_bench_regression.py"
@@ -87,7 +87,7 @@
       "repo": "xeno-audit-cli",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 1.814,
+      "duration_s": 0.894,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tests/test_audit_budget.py"
@@ -102,7 +102,7 @@
       "repo": "xeno-lang",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 1.927,
+      "duration_s": 0.923,
       "cmd": [
         "C:\\Python310\\python.exe",
         "bench/verify_codex.py"
@@ -117,7 +117,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 1.408,
+      "duration_s": 0.606,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/xeno_harness/papers.py",
@@ -133,7 +133,7 @@
       "repo": "xeno-showcase",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.521,
+      "duration_s": 0.223,
       "cmd": [
         "C:\\Python310\\python.exe",
         "-c",
@@ -149,7 +149,7 @@
       "repo": "xeno-arch",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 1.179,
+      "duration_s": 0.55,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tools/plato_donor_bridge.py",
@@ -168,5 +168,5 @@
     "total": 7
   },
   "verdict": "PASS",
-  "receipt_sha256": "505d19c2787004ee833814821cbe87213a79ab38a6847fbcd9c09b9ecdcc828c"
+  "receipt_sha256": "7375094ec7dea0d46646edbd50fb7e5da8ada0fb0408fef528ec10ad33a3f5a9"
 }

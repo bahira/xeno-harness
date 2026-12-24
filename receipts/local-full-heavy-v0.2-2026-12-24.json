@@ -3,9 +3,9 @@
   "harness_version": "0.2.0",
   "profile": "gates",
   "jobs": 2,
-  "started_at": "2026-12-24T16:12:37Z",
-  "finished_at": "2026-12-24T16:13:43Z",
-  "duration_s": 66.844,
+  "started_at": "2026-12-24T17:38:09Z",
+  "finished_at": "2026-12-24T17:38:35Z",
+  "duration_s": 25.755,
   "host": {
     "platform": "win32",
     "platform_detail": "Windows-10-10.0.19045-SP0",
@@ -15,7 +15,7 @@
   },
   "registry": {
     "snapshot_date": "2026-12-24",
-    "repos_sha256": "4144fb86b20f1f36f213704deb05c9eb36e2aa1c1f34f33c320338cede896162",
+    "repos_sha256": "31ad070f973e628aae453d715d45deb3172df3cddcaa9c6e5166aa824f640a24",
     "gates_sha256": "193fa3a803b217bab094183b5079c268d355793de194dc2814df896da6b3bf1b"
   },
   "repos": {
@@ -39,14 +39,14 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 66.802,
+      "duration_s": 25.734,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/xeno_mppi_pendulum.py"
       ],
-      "output_sha256": "7f09e420dfda25d5aa90cfe8dd5808d82e3df8321c71d94f8eb48699528944e4",
+      "output_sha256": "7f3ff31ea88439b7c296fe6f55b279e7f4451b1f959a2e1c12838fabdde5bd16",
       "output_bytes": 443,
-      "matched": "closed loop 50 steps: theta +2.350 -> -1.665 rad (min |theta| 0.0173), 29.4 ms/step"
+      "matched": "closed loop 50 steps: theta +2.350 -> -1.665 rad (min |theta| 0.0173), 26.4 ms/step"
     },
     {
       "gate": "xen0.lab_all",
@@ -54,13 +54,13 @@
       "repo": "xen0",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 50.942,
+      "duration_s": 16.638,
       "cmd": [
         "node",
         "xen0-lab/test_all.js"
       ],
-      "output_sha256": "58a2ad8a58a3886d2dbb819c72d3e2368994d147a7b2f47a619ad9fdbfbae9b0",
-      "output_bytes": 3409,
+      "output_sha256": "b57a5618e9b699262e0cedef8bf3d2bbe5abdcf592e29e457f8af26b2ebf7cf7",
+      "output_bytes": 3408,
       "matched": "7 module(s) ran, 0 skipped"
     }
   ],
@@ -72,5 +72,5 @@
     "total": 2
   },
   "verdict": "PASS",
-  "receipt_sha256": "1bd6bdbe392a921a0220e649b7e4ad0cf943ba4972ff007ccc0ca277974c539c"
+  "receipt_sha256": "78ca25fcf24c2d725548f68d6e770dfa078d93008617a92bf552a93343ca4518"
 }

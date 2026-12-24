@@ -1,0 +1,652 @@
+﻿{
+  "mode": "online",
+  "counts": {
+    "match": 92
+  },
+  "rows": [
+    {
+      "name": "xeno",
+      "tier": "core",
+      "pinned": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "remote_head": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "state": "match"
+    },
+    {
+      "name": "xeno-arch",
+      "tier": "core",
+      "pinned": "ea8c652c04d0ed4a168f24f1aee93393d572d107",
+      "remote_head": "ea8c652c04d0ed4a168f24f1aee93393d572d107",
+      "state": "match"
+    },
+    {
+      "name": "xeno-browser",
+      "tier": "core",
+      "pinned": "031813ec37e51a06eafaa4e087280e9731c0ad6c",
+      "remote_head": "031813ec37e51a06eafaa4e087280e9731c0ad6c",
+      "state": "match"
+    },
+    {
+      "name": "xeno-cli",
+      "tier": "core",
+      "pinned": "97230551e9d75ebd31a2cf8ef3d7043dac5258e3",
+      "remote_head": "97230551e9d75ebd31a2cf8ef3d7043dac5258e3",
+      "state": "match"
+    },
+    {
+      "name": "xeno-db",
+      "tier": "core",
+      "pinned": "177592e2fdd62fbdc64a2c0e3d24c221d02c9581",
+      "remote_head": "177592e2fdd62fbdc64a2c0e3d24c221d02c9581",
+      "state": "match"
+    },
+    {
+      "name": "xeno-exact-numerics",
+      "tier": "core",
+      "pinned": "7dcdae066f886d504e0dd754b5c55c76a9c3aebd",
+      "remote_head": "7dcdae066f886d504e0dd754b5c55c76a9c3aebd",
+      "state": "match"
+    },
+    {
+      "name": "xeno-jepa",
+      "tier": "core",
+      "pinned": "e7bf7260d372a5b10d5ebadc10bec68818515bd6",
+      "remote_head": "e7bf7260d372a5b10d5ebadc10bec68818515bd6",
+      "state": "match"
+    },
+    {
+      "name": "xeno-kernel",
+      "tier": "core",
+      "pinned": "5690b288afd0adde623f6946c0fe201e1e303973",
+      "remote_head": "5690b288afd0adde623f6946c0fe201e1e303973",
+      "state": "match"
+    },
+    {
+      "name": "xeno-lang",
+      "tier": "core",
+      "pinned": "9a1173f014d0333e9dba0c567c919b7e00e7b9ba",
+      "remote_head": "9a1173f014d0333e9dba0c567c919b7e00e7b9ba",
+      "state": "match"
+    },
+    {
+      "name": "xeno-llamacpp",
+      "tier": "core",
+      "pinned": "515c629a5f8ec8ac9588b6f49d7db0ef0aa4ca6d",
+      "remote_head": "515c629a5f8ec8ac9588b6f49d7db0ef0aa4ca6d",
+      "state": "match"
+    },
+    {
+      "name": "xeno-osfs",
+      "tier": "core",
+      "pinned": "4dcaf96079af22b48a726cfa3209de61a9e5f549",
+      "remote_head": "4dcaf96079af22b48a726cfa3209de61a9e5f549",
+      "state": "match"
+    },
+    {
+      "name": "xeno-photon",
+      "tier": "core",
+      "pinned": "1b2f8c890c67221d1d668daf833c39694daad7b6",
+      "remote_head": "1b2f8c890c67221d1d668daf833c39694daad7b6",
+      "state": "match"
+    },
+    {
+      "name": "xeno-unified4k",
+      "tier": "core",
+      "pinned": "6267de0399c70c04d04c26805aca854abdc7ad9f",
+      "remote_head": "6267de0399c70c04d04c26805aca854abdc7ad9f",
+      "state": "match"
+    },
+    {
+      "name": "xeno-video",
+      "tier": "core",
+      "pinned": "49fe3122a7011da5a69532a8e4640065666964b1",
+      "remote_head": "49fe3122a7011da5a69532a8e4640065666964b1",
+      "state": "match"
+    },
+    {
+      "name": "xeno-zcomp",
+      "tier": "core",
+      "pinned": "96e122ad4cea167416668469a16fccfadd8850d7",
+      "remote_head": "96e122ad4cea167416668469a16fccfadd8850d7",
+      "state": "match"
+    },
+    {
+      "name": "xenocc",
+      "tier": "core",
+      "pinned": "8cf0ff263df4db93232f28aeaae84fd5f9540187",
+      "remote_head": "8cf0ff263df4db93232f28aeaae84fd5f9540187",
+      "state": "match"
+    },
+    {
+      "name": "xenocodec",
+      "tier": "core",
+      "pinned": "9f1319cc646b512617ab6d5b69cd5896ef538eb9",
+      "remote_head": "9f1319cc646b512617ab6d5b69cd5896ef538eb9",
+      "state": "match"
+    },
+    {
+      "name": "xen0",
+      "tier": "harness",
+      "pinned": "beea574e5fdcb7caf6357b2cfcc10c12bc8c6739",
+      "remote_head": "beea574e5fdcb7caf6357b2cfcc10c12bc8c6739",
+      "state": "match"
+    },
+    {
+      "name": "xeno-audit-cli",
+      "tier": "harness",
+      "pinned": "0a4d83963e9db6cbd9fc4827e0b762a8659dbacd",
+      "remote_head": "0a4d83963e9db6cbd9fc4827e0b762a8659dbacd",
+      "state": "match"
+    },
+    {
+      "name": "xeno-bench",
+      "tier": "harness",
+      "pinned": "08cd8b15f554a940f1fa728d9fe4eb32fe960a69",
+      "remote_head": "08cd8b15f554a940f1fa728d9fe4eb32fe960a69",
+      "state": "match"
+    },
+    {
+      "name": "xeno-codex-v8-repro",
+      "tier": "harness",
+      "pinned": "c8466e16b01f5635612c62e01965e199e8f08922",
+      "remote_head": "c8466e16b01f5635612c62e01965e199e8f08922",
+      "state": "match"
+    },
+    {
+      "name": "xeno-monetization-hub",
+      "tier": "harness",
+      "pinned": "667f4429b53c840533e858381240453092d682d6",
+      "remote_head": "667f4429b53c840533e858381240453092d682d6",
+      "state": "match"
+    },
+    {
+      "name": "xeno-papers",
+      "tier": "harness",
+      "pinned": "ef66b958a06954e0ac22f15b7bd9aab1afa98390",
+      "remote_head": "ef66b958a06954e0ac22f15b7bd9aab1afa98390",
+      "state": "match"
+    },
+    {
+      "name": "xeno-showcase",
+      "tier": "harness",
+      "pinned": "5976713aa5a0ff2ab5fb8d59e54cd891d5861904",
+      "remote_head": "5976713aa5a0ff2ab5fb8d59e54cd891d5861904",
+      "state": "match"
+    },
+    {
+      "name": "brainlab",
+      "tier": "companion",
+      "pinned": "031383105406abd99ddafc80939b92a8ce884d1f",
+      "remote_head": "031383105406abd99ddafc80939b92a8ce884d1f",
+      "state": "match"
+    },
+    {
+      "name": "browser-bot-mcp",
+      "tier": "companion",
+      "pinned": "f3da09733e00aff6cdc37bbf8f16bafa0e375c71",
+      "remote_head": "f3da09733e00aff6cdc37bbf8f16bafa0e375c71",
+      "state": "match"
+    },
+    {
+      "name": "experiments",
+      "tier": "companion",
+      "pinned": "c3c48f2ad5b3995ea124da61ea2eec3cdc1e61aa",
+      "remote_head": "c3c48f2ad5b3995ea124da61ea2eec3cdc1e61aa",
+      "state": "match"
+    },
+    {
+      "name": "kernel-forge",
+      "tier": "companion",
+      "pinned": "b637ce888f249a02e7c22302dfeb679f365d1f13",
+      "remote_head": "b637ce888f249a02e7c22302dfeb679f365d1f13",
+      "state": "match"
+    },
+    {
+      "name": "omega-inference",
+      "tier": "companion",
+      "pinned": "ecfa825cc497ca2326820a193693c59bf7f89742",
+      "remote_head": "ecfa825cc497ca2326820a193693c59bf7f89742",
+      "state": "match"
+    },
+    {
+      "name": "penspear",
+      "tier": "companion",
+      "pinned": "260f45e4675b0c06a17880078729fafcbc5df6ab",
+      "remote_head": "260f45e4675b0c06a17880078729fafcbc5df6ab",
+      "state": "match"
+    },
+    {
+      "name": "pomerado",
+      "tier": "companion",
+      "pinned": "1f1136b51cd3b12b0d0c1f11cc80bc355d9f2202",
+      "remote_head": "1f1136b51cd3b12b0d0c1f11cc80bc355d9f2202",
+      "state": "match"
+    },
+    {
+      "name": "SpearVM",
+      "tier": "companion",
+      "pinned": "606e29d500c3dbc409d85abd5c5dff7cc815d340",
+      "remote_head": "606e29d500c3dbc409d85abd5c5dff7cc815d340",
+      "state": "match"
+    },
+    {
+      "name": "superspear",
+      "tier": "companion",
+      "pinned": "417ffb9f2564b7362124b19c22ebed284a86d649",
+      "remote_head": "417ffb9f2564b7362124b19c22ebed284a86d649",
+      "state": "match"
+    },
+    {
+      "name": "TensorFold",
+      "tier": "companion",
+      "pinned": "28e5c7077f609df9541387b050c6d9b0ff8f330c",
+      "remote_head": "28e5c7077f609df9541387b050c6d9b0ff8f330c",
+      "state": "match"
+    },
+    {
+      "name": "omarchy-xeno",
+      "tier": "satellite",
+      "pinned": "abc8cacc5a100c27570ef34879d127d5dec83140",
+      "remote_head": "abc8cacc5a100c27570ef34879d127d5dec83140",
+      "state": "match"
+    },
+    {
+      "name": "xeno-codex",
+      "tier": "satellite",
+      "pinned": "00aaa87280a6230926a04c0d29261120343d2617",
+      "remote_head": "00aaa87280a6230926a04c0d29261120343d2617",
+      "state": "match"
+    },
+    {
+      "name": "xeno-dna",
+      "tier": "satellite",
+      "pinned": "658b631fb862219534d384e10db60bf1e61c73d5",
+      "remote_head": "658b631fb862219534d384e10db60bf1e61c73d5",
+      "state": "match"
+    },
+    {
+      "name": "xeno-gpu",
+      "tier": "satellite",
+      "pinned": "6a430e8bd26b43b3c9efc41882b9be4b812d5991",
+      "remote_head": "6a430e8bd26b43b3c9efc41882b9be4b812d5991",
+      "state": "match"
+    },
+    {
+      "name": "xeno-gwt-swarm-d64",
+      "tier": "satellite",
+      "pinned": "57701fbccf1c26482204d5e63d30d11b77398788",
+      "remote_head": "57701fbccf1c26482204d5e63d30d11b77398788",
+      "state": "match"
+    },
+    {
+      "name": "xeno-moe",
+      "tier": "satellite",
+      "pinned": "11f50cd625790d8f9fe7a85f8dbf87781a9a64af",
+      "remote_head": "11f50cd625790d8f9fe7a85f8dbf87781a9a64af",
+      "state": "match"
+    },
+    {
+      "name": "xeno-prototypes",
+      "tier": "satellite",
+      "pinned": "78b2431239c9844a61a8b13382ada67d358d03b5",
+      "remote_head": "78b2431239c9844a61a8b13382ada67d358d03b5",
+      "state": "match"
+    },
+    {
+      "name": "xeno-quantum",
+      "tier": "satellite",
+      "pinned": "8a3aa5d23dd05faa2017070e1fa9fc203d6a0d68",
+      "remote_head": "8a3aa5d23dd05faa2017070e1fa9fc203d6a0d68",
+      "state": "match"
+    },
+    {
+      "name": "xeno-selfspec",
+      "tier": "satellite",
+      "pinned": "f5ecd59160b62f61f7becb6ba50a44274ba26902",
+      "remote_head": "f5ecd59160b62f61f7becb6ba50a44274ba26902",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-avx512",
+      "tier": "research",
+      "pinned": "4af73565354784d70ef851d5f332fa81678bf5c2",
+      "remote_head": "4af73565354784d70ef851d5f332fa81678bf5c2",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-coulomb",
+      "tier": "research",
+      "pinned": "321850ca4e86865e1e40932827b4bfb5957986cf",
+      "remote_head": "321850ca4e86865e1e40932827b4bfb5957986cf",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-crispr",
+      "tier": "research",
+      "pinned": "b09cacea7b13d5b390a2a7b4fe816811aaea41c9",
+      "remote_head": "b09cacea7b13d5b390a2a7b4fe816811aaea41c9",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-crispr-d128",
+      "tier": "research",
+      "pinned": "fb85e37e6eb0cd6251a267b3deff2c628879fe00",
+      "remote_head": "fb85e37e6eb0cd6251a267b3deff2c628879fe00",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-cuda-d128",
+      "tier": "research",
+      "pinned": "2152867f9495ab032447485a94e836439d4335b8",
+      "remote_head": "2152867f9495ab032447485a94e836439d4335b8",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-d128",
+      "tier": "research",
+      "pinned": "fe7486196be78343e94e735cfb5f8c12d7bd7c2c",
+      "remote_head": "fe7486196be78343e94e735cfb5f8c12d7bd7c2c",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-exact-vec-d128",
+      "tier": "research",
+      "pinned": "1615ecbe358ed01fee7aaad36212bf0a586e3246",
+      "remote_head": "1615ecbe358ed01fee7aaad36212bf0a586e3246",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-exact-vecdb",
+      "tier": "research",
+      "pinned": "aa55285c97c63aee5d389efec926da5ffd96ba65",
+      "remote_head": "aa55285c97c63aee5d389efec926da5ffd96ba65",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-fgt-63d",
+      "tier": "research",
+      "pinned": "93d9b3b217409389e3384b6312ead603106926ea",
+      "remote_head": "93d9b3b217409389e3384b6312ead603106926ea",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-fgt-d128",
+      "tier": "research",
+      "pinned": "13b7d6c681e5f9dbc9c4cd8028943fbf8e8fcb1e",
+      "remote_head": "13b7d6c681e5f9dbc9c4cd8028943fbf8e8fcb1e",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-grain-audio",
+      "tier": "research",
+      "pinned": "24cf0f958aed8370184b125b3a1d64a01c2923a7",
+      "remote_head": "24cf0f958aed8370184b125b3a1d64a01c2923a7",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-grain-audio-d128",
+      "tier": "research",
+      "pinned": "f650eacaac2f68b08b7f0f287dec07d430d6f5d8",
+      "remote_head": "f650eacaac2f68b08b7f0f287dec07d430d6f5d8",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-hopfield-d128",
+      "tier": "research",
+      "pinned": "10468f1b2c949d9ff24b309c3834e023833923a7",
+      "remote_head": "10468f1b2c949d9ff24b309c3834e023833923a7",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-hopfield-thermo",
+      "tier": "research",
+      "pinned": "775088915592af996250e5a92c1159516ddbe8ef",
+      "remote_head": "775088915592af996250e5a92c1159516ddbe8ef",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-ising-20q",
+      "tier": "research",
+      "pinned": "8cb2c68a383104404613934b8cbd1bd6c8950bde",
+      "remote_head": "8cb2c68a383104404613934b8cbd1bd6c8950bde",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-kv-router",
+      "tier": "research",
+      "pinned": "75c5197c864473659d91bc112592e7250792ff10",
+      "remote_head": "75c5197c864473659d91bc112592e7250792ff10",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-kvrouter-d128",
+      "tier": "research",
+      "pinned": "c7be2c458196af69955a0fd5d48b4d32acdcf538",
+      "remote_head": "c7be2c458196af69955a0fd5d48b4d32acdcf538",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-lattice-d128",
+      "tier": "research",
+      "pinned": "8d2af6b72672bcb157a471e901578c6da0d6e10f",
+      "remote_head": "8d2af6b72672bcb157a471e901578c6da0d6e10f",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-lattice-sieve",
+      "tier": "research",
+      "pinned": "32d20deb694e3930ce7c1219c074bbea4bb24c3b",
+      "remote_head": "32d20deb694e3930ce7c1219c074bbea4bb24c3b",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-lattice-sieve-d128",
+      "tier": "research",
+      "pinned": "29bb9f9e5ada8912b2a7d20de0c227daa67861d9",
+      "remote_head": "29bb9f9e5ada8912b2a7d20de0c227daa67861d9",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-moe-d128",
+      "tier": "research",
+      "pinned": "f669f9829c74a1ba5203e6f78741d0a537e8fa75",
+      "remote_head": "f669f9829c74a1ba5203e6f78741d0a537e8fa75",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-omp",
+      "tier": "research",
+      "pinned": "c64606dd4b8b69eaa4941d0a94b91e4ef49302a2",
+      "remote_head": "c64606dd4b8b69eaa4941d0a94b91e4ef49302a2",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-omp-d128",
+      "tier": "research",
+      "pinned": "f6e39114db814041ca0c19a8533b89df68533edb",
+      "remote_head": "f6e39114db814041ca0c19a8533b89df68533edb",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-plato-d128",
+      "tier": "research",
+      "pinned": "0ba6840d8f6f019930c07fe2508de1ec429b4406",
+      "remote_head": "0ba6840d8f6f019930c07fe2508de1ec429b4406",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-plato-telepathy",
+      "tier": "research",
+      "pinned": "4de505e70304eecebd7a7727697fa630964fa9bd",
+      "remote_head": "4de505e70304eecebd7a7727697fa630964fa9bd",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-policy-brain",
+      "tier": "research",
+      "pinned": "9ee5269f41bdc3f080d971bc421a0d54309c6f07",
+      "remote_head": "9ee5269f41bdc3f080d971bc421a0d54309c6f07",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-policy-d128",
+      "tier": "research",
+      "pinned": "12a2d214dca872f54852eef0070269a4bf8e044a",
+      "remote_head": "12a2d214dca872f54852eef0070269a4bf8e044a",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-quantum-d128",
+      "tier": "research",
+      "pinned": "9b5ee249b26ce692d7e92600ce60ac3d7ee95711",
+      "remote_head": "9b5ee249b26ce692d7e92600ce60ac3d7ee95711",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-qubo-verify",
+      "tier": "research",
+      "pinned": "e648ef4b374a9d5a84a1154a8e0ebabe64d565eb",
+      "remote_head": "e648ef4b374a9d5a84a1154a8e0ebabe64d565eb",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-reasoner-6hop",
+      "tier": "research",
+      "pinned": "3c23c4f461566096d88207f3fcbbd8fa2ee5992d",
+      "remote_head": "3c23c4f461566096d88207f3fcbbd8fa2ee5992d",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-reasoner-d128",
+      "tier": "research",
+      "pinned": "a240795cb01eba4843ff91f1c68e160ed8f398dc",
+      "remote_head": "a240795cb01eba4843ff91f1c68e160ed8f398dc",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-rocs",
+      "tier": "research",
+      "pinned": "1ea7064a83659d04eb5c8ea61ca184cac757ab39",
+      "remote_head": "1ea7064a83659d04eb5c8ea61ca184cac757ab39",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-rocs-d128",
+      "tier": "research",
+      "pinned": "5ea86978bc0aadbd8dddfa94b33472fa0baff81d",
+      "remote_head": "5ea86978bc0aadbd8dddfa94b33472fa0baff81d",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-shannon-d128",
+      "tier": "research",
+      "pinned": "4fe2eb23b115e609b75cf4ba23067f10d7b75f37",
+      "remote_head": "4fe2eb23b115e609b75cf4ba23067f10d7b75f37",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-shannon-map",
+      "tier": "research",
+      "pinned": "a1bfefbb3e42e99beee507b86709bc2ae6fd21e3",
+      "remote_head": "a1bfefbb3e42e99beee507b86709bc2ae6fd21e3",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-sharpe",
+      "tier": "research",
+      "pinned": "123abf220833e149c9d7cd223fce5bcc787b818a",
+      "remote_head": "123abf220833e149c9d7cd223fce5bcc787b818a",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-sharpe-d128",
+      "tier": "research",
+      "pinned": "7c2a2a4c85eacf1c2ef99ffa48b71747b98a0c93",
+      "remote_head": "7c2a2a4c85eacf1c2ef99ffa48b71747b98a0c93",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-sonar-3d",
+      "tier": "research",
+      "pinned": "09be70dd91d996a171158d545189229ef7c398e2",
+      "remote_head": "09be70dd91d996a171158d545189229ef7c398e2",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-sonar-d128",
+      "tier": "research",
+      "pinned": "41ba83997491c0c50bcc1aa803925e6299cca6d7",
+      "remote_head": "41ba83997491c0c50bcc1aa803925e6299cca6d7",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-splat-ray",
+      "tier": "research",
+      "pinned": "55114b8f712ed94e5e8c9fcce9d33bf99ee2cdf7",
+      "remote_head": "55114b8f712ed94e5e8c9fcce9d33bf99ee2cdf7",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-splatray-d128",
+      "tier": "research",
+      "pinned": "2eebbc1fd044e8762a3709436761b061bd03736f",
+      "remote_head": "2eebbc1fd044e8762a3709436761b061bd03736f",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-symreg",
+      "tier": "research",
+      "pinned": "416dd52c1367eeef2482c1ab0e9a44cb878e9a42",
+      "remote_head": "416dd52c1367eeef2482c1ab0e9a44cb878e9a42",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-symreg-d128",
+      "tier": "research",
+      "pinned": "864a9c231f3cdca788cf62e2f21557ee33c42b42",
+      "remote_head": "864a9c231f3cdca788cf62e2f21557ee33c42b42",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-tristream-d128",
+      "tier": "research",
+      "pinned": "e4a2e396098619bd8dc0e5aebee4ba687b1537b3",
+      "remote_head": "e4a2e396098619bd8dc0e5aebee4ba687b1537b3",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-xenosort",
+      "tier": "research",
+      "pinned": "b58d42d02d93f2f6c2fee402506e962a15367466",
+      "remote_head": "b58d42d02d93f2f6c2fee402506e962a15367466",
+      "state": "match"
+    },
+    {
+      "name": "xpv4-xenosort-d128",
+      "tier": "research",
+      "pinned": "43b9c5c90c3778ef698fe056ace5328ffba76bd6",
+      "remote_head": "43b9c5c90c3778ef698fe056ace5328ffba76bd6",
+      "state": "match"
+    },
+    {
+      "name": "xeno-kv",
+      "tier": "archive",
+      "pinned": "e0cad9cc07cdece84836ae84c4fd7257d0105122",
+      "remote_head": "e0cad9cc07cdece84836ae84c4fd7257d0105122",
+      "state": "match"
+    },
+    {
+      "name": "xeno-u",
+      "tier": "archive",
+      "pinned": "f84fd9968137fb1e346419ab72ec19200c14103c",
+      "remote_head": "f84fd9968137fb1e346419ab72ec19200c14103c",
+      "state": "match"
+    },
+    {
+      "name": "xnt-gpu",
+      "tier": "archive",
+      "pinned": "65fea1499255c0fe1afa096d3d765b894f8dffbd",
+      "remote_head": "65fea1499255c0fe1afa096d3d765b894f8dffbd",
+      "state": "match"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ should weigh before citing anything from this repo.
   `xeno-showcase`, `xeno-codex-v8-repro`, `omega-inference`, `kernel-forge`,
   `brainlab`, `experiments`, `xeno-dna`, `xeno-moe`, `xeno-quantum`,
   `xeno-gwt-swarm-d64`, `xeno-selfspec`, `xeno-prototypes`, `SpearVM`,
-  `xeno-papers`, `xeno-arch`, `xeno-jepa`). The other 69 catalogued repos have
+  `xeno-papers`, `xeno-arch`, `xeno-jepa`). The other 70 catalogued repos have
   pinned provenance only, no executable gate. No claim is made that the
   un-gated repos build, pass their tests, or are reproducible.
 - **The harness is a control plane, not a proof.** It does not re-derive any
@@ -36,7 +36,7 @@ should weigh before citing anything from this repo.
 
 ## Registry limits
 
-- **91 of 268 account repos selected by heuristic.** `tools/refresh_registry.py`
+- **92 of 268 account repos selected by heuristic.** `tools/refresh_registry.py`
   picks repos whose name matches a prefix regex or whose description/topics
   match `XENO`, `XPv4`, `bit-exact lossless BF16`, `BF16 compression`. The
   `bahira` profile repo is excluded, as is `xeno-harness` itself (a harness
@@ -151,7 +151,7 @@ should weigh before citing anything from this repo.
   hermetic (no network, no external repos, no compiler required).
 - Online registry commands were exercised end-to-end on 2026-12-24:
   `refresh_registry.py` (online GraphQL, 16.2 s) found 92 repos including
-  `xeno-harness` itself; the harness is excluded so the registry remains at 91.
+  `xeno-harness` itself; the harness is excluded so the registry stays at 92.
   `drift --online` reported 89 match / 2 drift (`xeno-arch`, `xeno-jepa`,
   since refreshed). Refresh the registry deliberately when pins should move.
 - Not verified: macOS, GPU/CUDA execution, `TensorFold`, the full `SpearVM`

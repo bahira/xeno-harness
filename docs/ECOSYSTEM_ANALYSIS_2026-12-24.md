@@ -46,6 +46,11 @@ excluded. Result: **91 of 268** repos, all with a non-empty default-branch SHA
 and non-empty description in the snapshot. Tier assignment is a curated map in
 the same script; archived repos are always `archive`.
 
+> Later refresh note (2026-12-24): the registry now has **92** repos
+> (`xeno-codex` was added as a satellite) and `xeno-harness` is excluded from
+> selection. The table below is the v0.1.0 snapshot and is kept as the survey
+> that drove the first release.
+
 | Tier | Count | Repos |
 |---|---|---|
 | core | 17 | xeno, xeno-arch, xeno-browser, xeno-cli, xeno-db, xeno-exact-numerics, xeno-jepa, xeno-kernel, xeno-lang, xeno-llamacpp, xeno-osfs, xeno-photon, xeno-unified4k, xeno-video, xeno-zcomp, xenocc, xenocodec |
