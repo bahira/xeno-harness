@@ -3,9 +3,9 @@
   "harness_version": "0.2.0",
   "profile": "quick",
   "jobs": 4,
-  "started_at": "2026-12-24T17:38:03Z",
-  "finished_at": "2026-12-24T17:38:04Z",
-  "duration_s": 0.988,
+  "started_at": "2026-12-24T21:32:06Z",
+  "finished_at": "2026-12-24T21:32:15Z",
+  "duration_s": 8.755,
   "host": {
     "platform": "win32",
     "platform_detail": "Windows-10-10.0.19045-SP0",
@@ -15,13 +15,13 @@
   },
   "registry": {
     "snapshot_date": "2026-12-24",
-    "repos_sha256": "31ad070f973e628aae453d715d45deb3172df3cddcaa9c6e5166aa824f640a24",
+    "repos_sha256": "d8e05a5c65c9458e31ec67565ef75b0d400ec2a48264841e15faf0fb070a05c0",
     "gates_sha256": "193fa3a803b217bab094183b5079c268d355793de194dc2814df896da6b3bf1b"
   },
   "repos": {
     "xeno": {
-      "head": "4abebbd9c162432e2bea32b4db427c24fd980919",
-      "pin": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "head": "9c2a6cc2ec36aca989ac8770f42096c96420238c",
+      "pin": "9c2a6cc2ec36aca989ac8770f42096c96420238c",
       "pin_match": true,
       "dirty": false
     },
@@ -57,7 +57,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.194,
+      "duration_s": 6.038,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/claims_replay.py"
@@ -72,7 +72,7 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.185,
+      "duration_s": 5.815,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tests/test_bench_regression.py"
@@ -87,7 +87,7 @@
       "repo": "xeno-audit-cli",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.894,
+      "duration_s": 7.879,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tests/test_audit_budget.py"
@@ -102,7 +102,7 @@
       "repo": "xeno-lang",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.923,
+      "duration_s": 6.968,
       "cmd": [
         "C:\\Python310\\python.exe",
         "bench/verify_codex.py"
@@ -117,14 +117,14 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.606,
+      "duration_s": 1.683,
       "cmd": [
         "C:\\Python310\\python.exe",
         "C:\\Users\\Yuri\\Documents\\xeno-harness/xeno_harness/papers.py",
-        "C:\\Users\\Yuri\\Documents\\XENO-2765"
+        "C:\\Users\\Yuri\\Documents\\xeno-harness\\repos\\xeno"
       ],
-      "output_sha256": "5aa9b1cc9f2bfd665cfee3f1341efe6038288384cfab2cf9e763f0edc0495b2c",
-      "output_bytes": 221,
+      "output_sha256": "49bae7cf8e888933faeebafaa31d8541a4fc84aeac9c5f7099ace246e2a236ed",
+      "output_bytes": 216,
       "matched": "papers audit: PASS (0 problem(s))"
     },
     {
@@ -133,7 +133,7 @@
       "repo": "xeno-showcase",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.223,
+      "duration_s": 0.845,
       "cmd": [
         "C:\\Python310\\python.exe",
         "-c",
@@ -149,7 +149,7 @@
       "repo": "xeno-arch",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 0.55,
+      "duration_s": 1.648,
       "cmd": [
         "C:\\Python310\\python.exe",
         "tools/plato_donor_bridge.py",
@@ -168,5 +168,5 @@
     "total": 7
   },
   "verdict": "PASS",
-  "receipt_sha256": "7375094ec7dea0d46646edbd50fb7e5da8ada0fb0408fef528ec10ad33a3f5a9"
+  "receipt_sha256": "33239931b9713e4592c458a74b56e03d8376f80f6c288377ebc2fc207fa7e45e"
 }

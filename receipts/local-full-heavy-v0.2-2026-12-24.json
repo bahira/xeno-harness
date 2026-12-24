@@ -2,10 +2,10 @@
   "schema": "xeno-harness.receipt.v1",
   "harness_version": "0.2.0",
   "profile": "gates",
-  "jobs": 2,
-  "started_at": "2026-12-24T17:38:09Z",
-  "finished_at": "2026-12-24T17:38:35Z",
-  "duration_s": 25.755,
+  "jobs": 1,
+  "started_at": "2026-12-24T21:39:19Z",
+  "finished_at": "2026-12-24T21:41:09Z",
+  "duration_s": 110.099,
   "host": {
     "platform": "win32",
     "platform_detail": "Windows-10-10.0.19045-SP0",
@@ -15,7 +15,7 @@
   },
   "registry": {
     "snapshot_date": "2026-12-24",
-    "repos_sha256": "31ad070f973e628aae453d715d45deb3172df3cddcaa9c6e5166aa824f640a24",
+    "repos_sha256": "d8e05a5c65c9458e31ec67565ef75b0d400ec2a48264841e15faf0fb070a05c0",
     "gates_sha256": "193fa3a803b217bab094183b5079c268d355793de194dc2814df896da6b3bf1b"
   },
   "repos": {
@@ -26,8 +26,8 @@
       "dirty": false
     },
     "xeno": {
-      "head": "4abebbd9c162432e2bea32b4db427c24fd980919",
-      "pin": "4abebbd9c162432e2bea32b4db427c24fd980919",
+      "head": "9c2a6cc2ec36aca989ac8770f42096c96420238c",
+      "pin": "9c2a6cc2ec36aca989ac8770f42096c96420238c",
       "pin_match": true,
       "dirty": false
     }
@@ -39,14 +39,14 @@
       "repo": "xeno",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 25.734,
+      "duration_s": 76.28,
       "cmd": [
         "C:\\Python310\\python.exe",
         "scripts/xeno_mppi_pendulum.py"
       ],
-      "output_sha256": "7f3ff31ea88439b7c296fe6f55b279e7f4451b1f959a2e1c12838fabdde5bd16",
+      "output_sha256": "ff3b4dc160a0bad02d49ebbcfc5dde2118490fbdd5462e0197071b374b9b0c43",
       "output_bytes": 443,
-      "matched": "closed loop 50 steps: theta +2.350 -> -1.665 rad (min |theta| 0.0173), 26.4 ms/step"
+      "matched": "closed loop 50 steps: theta +2.350 -> -1.665 rad (min |theta| 0.0173), 68.9 ms/step"
     },
     {
       "gate": "xen0.lab_all",
@@ -54,12 +54,12 @@
       "repo": "xen0",
       "status": "PASS",
       "exit_code": 0,
-      "duration_s": 16.638,
+      "duration_s": 33.797,
       "cmd": [
         "node",
         "xen0-lab/test_all.js"
       ],
-      "output_sha256": "b57a5618e9b699262e0cedef8bf3d2bbe5abdcf592e29e457f8af26b2ebf7cf7",
+      "output_sha256": "f9cd6fc8a5a44a6521b8770851264aff675b1cd47cf88a91d62172874b8cba2b",
       "output_bytes": 3408,
       "matched": "7 module(s) ran, 0 skipped"
     }
@@ -72,5 +72,5 @@
     "total": 2
   },
   "verdict": "PASS",
-  "receipt_sha256": "78ca25fcf24c2d725548f68d6e770dfa078d93008617a92bf552a93343ca4518"
+  "receipt_sha256": "af16b24c90e2c6428d6b4587bd5493e5789efe0cb54394e60e62ca05930b1c8a"
 }

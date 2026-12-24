@@ -4,6 +4,12 @@ All notable changes to `xeno-harness` are documented here.
 
 ## Unreleased
 
+- Registry refreshed from GitHub on 2026-12-24 (93 repos: `xeno-olap-wasm`
+  added; 7 pins moved to their default-branch heads) and the three local
+  receipts (`quick` 7/7, `offline` 57/57, `full-heavy` 2/2) regenerated and
+  re-verified against it. `drift --online` can still report movement right
+  after: the registry is a snapshot, not a claim of latest.
+
 - Registry pins refreshed from GitHub on 2026-12-24 (`xeno-arch` `ea8c652`,
   `xeno-jepa` `e7bf726`, then `experiments` `c3c48f2` and the new satellite
   `xeno-codex`); `xeno-harness` itself is excluded from the registry so the
