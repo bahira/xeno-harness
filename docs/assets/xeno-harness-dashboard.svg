@@ -26,7 +26,7 @@
   <rect x="1" y="1" width="958" height="5" rx="3" fill="url(#accent)"/>
 
   <text x="40" y="48" font-size="24" font-weight="700" fill="#e6edf3">xeno-harness &#183; verified gate dashboard</text>
-  <text x="40" y="72" font-size="12.5" fill="#8b949e">2026-12-24 &#183; Windows 10 &#183; Python 3.10.4 &#183; MinGW gcc 15.2.0 &#183; Node 24.13.0 &#183; every number comes from a gate run or receipt, not from this drawing</text>
+  <text x="40" y="72" font-size="12.5" fill="#8b949e">2026-12-24 &#183; Windows 10 &#183; py3.10.4 &#183; MinGW gcc 15.2 &#183; Node 24.13 &#183; every number comes from a gate run or receipt</text>
 
   <!-- KPI cards -->
   <g>

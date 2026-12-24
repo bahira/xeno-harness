@@ -79,7 +79,7 @@
     <text x="264" y="302">0 network by default</text>
     <rect x="456" y="282" width="172" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
     <text x="472" y="302">20 repos gated</text>
-    <rect x="640" y="282" width="280" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+    <rect x="640" y="282" width="300" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
     <text x="656" y="302">papers: 44 PDFs &#183; 29 notebooks &#183; 232 cells</text>
   </g>
 </svg>

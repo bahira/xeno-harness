@@ -78,7 +78,7 @@ stated otherwise.
 - `xen0.m3` → `ratio 5.74 | impact 5.98 | random 7.02` and `[M3] PASS` (LP certificate 2000/2000, greedy never beaten).
 - `xen0.m4` → `all lifting certificates PASS`.
 - `xen0.m5` → `[M5] PASS` (honest certificate accepted, cheaters rejected).
-- `xen0.lab_all` (full; node) → `7 module(s) ran, 0 skipped` (the 161 s CI lab entry point).
+- `xen0.lab_all` (full; node) → `7 module(s) ran, 0 skipped` (the full lab entry point).
 - `xeno-bench.js_codec` (offline/full; node) → `XENO T1 577 KiB ... exact` and `disk: 577 KiB vs 768 KiB (75.1%)`; timings not asserted.
 - `browser-bot.units` (offline/full; node) → `pass 10`, `fail 0` from `node --test test/units.test.mjs`.
 - `xeno-showcase.validate` (quick/offline/full) → `All required files and local links resolve.` (exact stdlib body of `validate.yml`).
