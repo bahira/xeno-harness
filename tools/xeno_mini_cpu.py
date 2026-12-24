@@ -14,6 +14,7 @@ Usage:
   python tools/xeno_mini_cpu.py MODEL.xeno --tokens 1 --steps 10
   python tools/xeno_mini_cpu.py MODEL.xeno --tokens 1 --steps 5 --decode
   python tools/xeno_mini_cpu.py MODEL.xeno --selftest
+  python tools/xeno_mini_cpu.py MODEL.xeno --verify-crc
 """
 from __future__ import annotations
 
@@ -40,6 +41,38 @@ def read_header(raw: bytes) -> dict:
     if hdr["magic"] != b"XENOV1\x00\x00":
         raise ValueError(f"not a XENOV1 container: {hdr['magic']!r}")
     return hdr
+
+
+def _crc32c_table() -> list[int]:
+    table = []
+    for i in range(256):
+        c = i
+        for _ in range(8):
+            c = (c >> 1) ^ 0x82F63B78 if c & 1 else c >> 1
+        table.append(c)
+    return table
+
+
+_CRC32C_TABLE = _crc32c_table()
+
+
+def crc32c(data) -> int:
+    """Castagnoli CRC32C (poly 0x82F63B78), the .xeno container seal."""
+    c = 0xFFFFFFFF
+    table = _CRC32C_TABLE
+    for x in memoryview(data).cast("B"):
+        c = table[(c ^ x) & 0xFF] ^ (c >> 8)
+    return c ^ 0xFFFFFFFF
+
+
+def verify_crc(path: str | Path) -> dict:
+    """Recompute the payload CRC32C and compare it with the header field."""
+    raw = Path(path).read_bytes()
+    hdr = read_header(raw)
+    payload = memoryview(raw)[64:]
+    got = crc32c(payload)
+    return {"stored": hdr["payload_crc32c"], "computed": got, "ok": hdr["payload_crc32c"] == got,
+            "freivalds61": hdr["payload_freivalds61"], "payload_bytes": len(payload)}
 
 
 def layer_bytes(hdr: dict) -> int:
@@ -354,9 +387,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--xvm-rr", type=int, default=0, metavar="K",
                     help="emulate the XVM round-robin pool with K streams sharing one weight bank")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--verify-crc", action="store_true", help="recompute the payload CRC32C and compare with the header")
     args = ap.parse_args(argv)
     if args.selftest:
         return selftest(args.model)
+    if args.verify_crc:
+        try:
+            info = verify_crc(args.model)
+        except (OSError, ValueError) as exc:
+            print(f"xeno_mini_cpu: {exc}", file=sys.stderr)
+            return 2
+        print(f"CRC32C payload: stored={info['stored']:#010x} computed={info['computed']:#010x} "
+              f"{'PASS' if info['ok'] else 'FAIL'}")
+        print(f"Freivalds61 (stored, not recomputed here): {info['freivalds61']:#018x}")
+        return 0 if info["ok"] else 1
     try:
         prompt = parse_tokens(args.tokens)
     except ValueError as exc:
